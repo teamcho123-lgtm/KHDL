@@ -12,14 +12,16 @@ ecapa_hub: speechbrain/spkrec-ecapa-voxceleb
 ecapa_savedir: pretrained_models/spkrec-ecapa-voxceleb
 
 enable_emotion: true
+emotion_gpu_checkpoint_path: results/emotion_bilingual_gpu/1986/emotion_classifier.pt
+emotion_checkpoint_path: results/emotion_visec_wav2vec2/1986/emotion_classifier.pt
 emotion_hub: speechbrain/emotion-recognition-wav2vec2-IEMOCAP
 emotion_savedir: pretrained_models/emotion-recognition-wav2vec2-IEMOCAP
 emotion_pymodule_file: custom_interface.py
 emotion_classname: CustomEncoderWav2vec2Classifier
 
-# Stress/arousal proxy inference trained on Vietnamese ViSEC (nguyenvulebinh/wav2vec2-base-vietnamese-250h + 5D acoustics).
-stress_hparams: configs/hparams_train_visec.yaml
-stress_checkpoint_dir: results/stress_wav2vec2_visec/1986/save
+# Stress/arousal proxy inference fine-tuned on Colab T4 GPU with Vietnamese ViSEC (84.75% test acc, 83.56% macro F1).
+stress_hparams: configs/hparams_train_visec_gpu.yaml
+stress_checkpoint_dir: results/stress_wav2vec2_visec_gpu/1986/save
 
 baseline_dir: data/baseline_profiles
 # Cross-emotion speaker verification threshold when user_id is explicitly claimed (0.50 separates

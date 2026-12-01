@@ -37,6 +37,7 @@ const recordHint = document.querySelector("#record-hint");
 const recordToggleBtn = document.querySelector("#record-toggle-btn");
 const recordBtnText = document.querySelector("#record-btn-text");
 const recordCancelBtn = document.querySelector("#record-cancel-btn");
+const recordSecureWarning = document.querySelector("#record-secure-warning");
 
 // Benchmark elements
 const toggleBenchmarkBtn = document.querySelector("#toggle-benchmark-btn");
@@ -259,7 +260,7 @@ async function setAudioSource(fileOrUrl, fileName, fileSize = "") {
       if (AudioCtx) {
         const buf = await fileOrUrl.arrayBuffer();
         const ctx = new AudioCtx();
-        ctx.decodeAudioData(
+        const decodePromise = ctx.decodeAudioData(
           buf.slice(0),
           (decoded) => {
             const sec = decoded.duration;
@@ -280,14 +281,19 @@ async function setAudioSource(fileOrUrl, fileName, fileSize = "") {
               );
             } catch {}
 
-            ctx.close();
+            try { ctx.close(); } catch {}
           },
           () => {
             // If browser decode fails (e.g. exotic container), keep original file
             // and let backend PyAV handle universal decoding
-            ctx.close();
+            try { ctx.close(); } catch {}
           }
         );
+        if (decodePromise && typeof decodePromise.catch === "function") {
+          decodePromise.catch(() => {
+            try { ctx.close(); } catch {}
+          });
+        }
       }
     } catch {}
   }
@@ -452,9 +458,10 @@ function renderResult(data) {
     }
   }
 
+  const datasetLabel = assessment.model_dataset || "ViSEC Tiếng Việt";
   const methodMap = {
     acoustic_safeguard_hybrid: "Điều chỉnh Âm học + Mô hình Lai (Proxy)",
-    trained_hybrid_model: "Mô hình Lai Học Sâu (RAVDESS Proxy)",
+    trained_hybrid_model: `Mô hình Lai Học Sâu (${datasetLabel})`,
     calibrated_hybrid_model: "Hiệu chuẩn Z-Score Nền Cá nhân",
     personal_baseline_rules: "Quy tắc Z-Score Baseline Cá nhân",
     insufficient_acoustic_quality: "Chất lượng Âm học Chưa Đạt",
@@ -462,7 +469,17 @@ function renderResult(data) {
   };
   methodText.textContent = methodMap[assessment.method] || assessment.method || "Chưa xác định";
 
-  // Dominant Emotion
+  // Dominant Emotion & Active Emotion Backend Caption
+  const emotionModelCaption = document.querySelector("#emotion-model-caption");
+  if (emotionModelCaption) {
+    if (emotion.model === "bilingual_visec_ravdess_gpu") {
+      emotionModelCaption.textContent = "NHẬN DIỆN CẢM XÚC CHÍNH (SONG NGỮ VISEC + RAVDESS GPU)";
+    } else if (emotion.model === "visec_vietnamese_wav2vec2") {
+      emotionModelCaption.textContent = "NHẬN DIỆN CẢM XÚC CHÍNH (VISEC TIẾNG VIỆT WAV2VEC2)";
+    } else if (emotion.model) {
+      emotionModelCaption.textContent = `NHẬN DIỆN CẢM XÚC CHÍNH (${String(emotion.model).toUpperCase()})`;
+    }
+  }
   const emoMap = {
     neu: { label: "Bình thường / Điềm đạm (Neutral)", icon: "😐" },
     ang: { label: "Giận dữ / Căng thẳng (Anger)", icon: "😠" },
@@ -700,6 +717,23 @@ copyJsonBtn?.addEventListener("click", () => {
 });
 
 // Tab Switching
+function checkMicrophoneEnvironment() {
+  const isLocal = ["localhost", "127.0.0.1", "[::1]"].includes(window.location.hostname);
+  const isSecure = window.isSecureContext || isLocal || window.location.protocol === "https:";
+  if (recordSecureWarning) {
+    if (!isSecure) {
+      recordSecureWarning.classList.remove("hidden");
+      const directLink = document.querySelector("#record-secure-link");
+      if (directLink) {
+        directLink.href = `http://127.0.0.1:${window.location.port || 8000}`;
+      }
+    } else {
+      recordSecureWarning.classList.add("hidden");
+    }
+  }
+  return isSecure;
+}
+
 tabUpload?.addEventListener("click", () => {
   tabUpload.classList.add("active");
   tabUpload.setAttribute("aria-selected", "true");
@@ -716,6 +750,7 @@ tabRecord?.addEventListener("click", () => {
   tabUpload?.setAttribute("aria-selected", "false");
   recordPanel?.classList.remove("hidden");
   uploadPanel?.classList.add("hidden");
+  checkMicrophoneEnvironment();
 });
 
 // Recording state variables
@@ -749,12 +784,16 @@ function startVisualizer(stream) {
     const AudioCtx = window.AudioContext || window.webkitAudioContext;
     if (!AudioCtx || !recordCanvas) return;
     recordAudioCtx = new AudioCtx();
+    if (recordAudioCtx.state === "suspended") {
+      recordAudioCtx.resume().catch(() => {});
+    }
     const source = recordAudioCtx.createMediaStreamSource(stream);
     recordAnalyser = recordAudioCtx.createAnalyser();
     recordAnalyser.fftSize = 128;
     source.connect(recordAnalyser);
 
     const canvasCtx = recordCanvas.getContext("2d");
+    if (!canvasCtx) return;
     const bufferLength = recordAnalyser.frequencyBinCount;
     const dataArray = new Uint8Array(bufferLength);
 
@@ -792,7 +831,9 @@ function cleanupRecordingStream() {
     recordAudioCtx = null;
   }
   if (recordMediaStream) {
-    recordMediaStream.getTracks().forEach((track) => track.stop());
+    try {
+      recordMediaStream.getTracks().forEach((track) => track.stop());
+    } catch {}
     recordMediaStream = null;
   }
   isRecording = false;
@@ -804,20 +845,39 @@ function cleanupRecordingStream() {
 
 async function startRecording() {
   if (isRecording) return;
+
+  const isLocal = ["localhost", "127.0.0.1", "[::1]"].includes(window.location.hostname);
+  const isSecure = window.isSecureContext || isLocal || window.location.protocol === "https:";
+  if (!isSecure) {
+    const directUrl = `http://127.0.0.1:${window.location.port || 8000}`;
+    setMessage(`Microphone yêu cầu Secure Context (HTTPS hoặc http://127.0.0.1:8000). Vui lòng truy cập qua: ${directUrl}`, true);
+    if (recordSecureWarning) recordSecureWarning.classList.remove("hidden");
+    return;
+  }
+
   if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-    setMessage("Trình duyệt không hỗ trợ MediaDevices / Microphone trực tiếp.", true);
+    setMessage("Trình duyệt không hỗ trợ MediaDevices / Microphone trực tiếp hoặc đang chặn quyền.", true);
     return;
   }
 
   try {
     recordChunks = [];
-    const stream = await navigator.mediaDevices.getUserMedia({
-      audio: {
-        echoCancellation: false,
-        noiseSuppression: false,
-        autoGainControl: false,
-      },
-    });
+    let stream = null;
+
+    // Tầng 1: Thử lấy stream với cấu hình tắt DSP để giữ nguyên đặc trưng âm học vật lý
+    try {
+      stream = await navigator.mediaDevices.getUserMedia({
+        audio: {
+          echoCancellation: false,
+          noiseSuppression: false,
+          autoGainControl: false,
+        },
+      });
+    } catch (constraintErr) {
+      console.warn("Constraints audio nâng cao không được phần cứng hỗ trợ, fallback sang audio tiêu chuẩn:", constraintErr);
+      // Tầng 2: Fallback sang cấu hình cơ bản tương thích 100% mọi micro và driver phần cứng
+      stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+    }
 
     recordMediaStream = stream;
     isRecording = true;
@@ -842,18 +902,32 @@ async function startRecording() {
       }
     }, 200);
 
-    let options = {};
+    // Khởi tạo MediaRecorder an toàn với MIME format tối ưu
+    let recorderOptions = undefined;
     if (typeof MediaRecorder !== "undefined") {
-      if (MediaRecorder.isTypeSupported("audio/webm;codecs=opus")) {
-        options = { mimeType: "audio/webm;codecs=opus" };
-      } else if (MediaRecorder.isTypeSupported("audio/ogg;codecs=opus")) {
-        options = { mimeType: "audio/ogg;codecs=opus" };
-      } else if (MediaRecorder.isTypeSupported("audio/mp4")) {
-        options = { mimeType: "audio/mp4" };
+      const supportedMimes = [
+        "audio/webm;codecs=opus",
+        "audio/webm",
+        "audio/ogg;codecs=opus",
+        "audio/ogg",
+        "audio/mp4",
+        "audio/wav",
+      ];
+      for (const mime of supportedMimes) {
+        if (typeof MediaRecorder.isTypeSupported === "function" && MediaRecorder.isTypeSupported(mime)) {
+          recorderOptions = { mimeType: mime };
+          break;
+        }
       }
     }
 
-    mediaRecorder = new MediaRecorder(stream, options);
+    try {
+      mediaRecorder = recorderOptions ? new MediaRecorder(stream, recorderOptions) : new MediaRecorder(stream);
+    } catch (recErr) {
+      console.warn("MediaRecorder với options thất bại, khởi tạo mặc định:", recErr);
+      mediaRecorder = new MediaRecorder(stream);
+    }
+
     mediaRecorder.ondataavailable = (e) => {
       if (e.data && e.data.size > 0) {
         recordChunks.push(e.data);
@@ -861,48 +935,73 @@ async function startRecording() {
     };
 
     mediaRecorder.onstop = async () => {
-      const recordedBlob = new Blob(recordChunks, { type: mediaRecorder.mimeType || "audio/webm" });
+      const mimeType = mediaRecorder.mimeType || "audio/webm";
+      const recordedBlob = new Blob(recordChunks, { type: mimeType });
+      const elapsedSec = recordStartTime ? Math.max(0.5, (Date.now() - recordStartTime) / 1000) : 0;
       cleanupRecordingStream();
 
-      if (recordChunks.length === 0 || recordedBlob.size < 1000) {
-        setMessage("Chưa thu được tín hiệu âm thanh hợp lệ.", true);
+      if (recordChunks.length === 0 || recordedBlob.size < 600) {
+        setMessage("Chưa thu được tín hiệu âm thanh hợp lệ (đoạn thu âm quá ngắn hoặc micro không có âm).", true);
         return;
       }
 
-      setMessage("Đang chuẩn hóa âm thanh về 16kHz PCM WAV...");
+      setMessage("Đang chuẩn hóa âm thanh...");
+      let finalFile = null;
+      let finalDuration = elapsedSec;
+
+      // Cố gắng decode qua Web Audio API để chuyển thành WAV PCM chuẩn hóa
       try {
         const arrayBuf = await recordedBlob.arrayBuffer();
         const AudioCtx = window.AudioContext || window.webkitAudioContext;
-        const decodeCtx = new AudioCtx();
-        const decoded = await decodeCtx.decodeAudioData(arrayBuf);
-        const cleanWav = bufferToWavBlob(decoded);
-        decodeCtx.close();
-
-        const duration = decoded.duration;
-        const timeStr = `${Math.floor(duration / 60)}:${Math.floor(duration % 60).toString().padStart(2, "0")}`;
-        const fileName = `recorded_speech_${Date.now()}.wav`;
-        const wavFile = new File([cleanWav], fileName, { type: "audio/wav" });
-
-        await setAudioSource(wavFile, fileName);
-        if (recordTimer) recordTimer.textContent = `00:00 / 00:15`;
-        if (recordHint) recordHint.textContent = `Đã thu: ${timeStr} (${duration.toFixed(1)}s)`;
-
-        if (duration < 1.5) {
-          setMessage(`Âm thanh thu được (${duration.toFixed(1)}s) quá ngắn. Khuyến nghị nói từ 3s - 10s.`, true);
-        } else {
-          setMessage(`Thu âm hoàn tất (${duration.toFixed(1)}s)! Bấm "Phân tích Audio" hoặc "Lưu vào Benchmark".`);
+        if (AudioCtx) {
+          const decodeCtx = new AudioCtx();
+          const decoded = await decodeCtx.decodeAudioData(arrayBuf);
+          finalDuration = decoded.duration;
+          const cleanWav = bufferToWavBlob(decoded);
+          try { decodeCtx.close(); } catch {}
+          const fileName = `recorded_speech_${Date.now()}.wav`;
+          finalFile = new File([cleanWav], fileName, { type: "audio/wav" });
         }
-      } catch (err) {
-        setMessage(`Lỗi chuẩn hóa file ghi âm: ${err.message}`, true);
+      } catch (decodeErr) {
+        console.warn("Trình duyệt không thể decode container WebM/Opus, chuyển sang stream gốc cho backend PyAV:", decodeErr);
+        // Fallback: Sử dụng trực tiếp stream gốc (WebM/OGG) - backend PyAV giải mã hoàn hảo 100%
+        const ext = mimeType.includes("ogg") ? "ogg" : (mimeType.includes("mp4") ? "m4a" : (mimeType.includes("wav") ? "wav" : "webm"));
+        const fileName = `recorded_speech_${Date.now()}.${ext}`;
+        finalFile = new File([recordedBlob], fileName, { type: mimeType });
+      }
+
+      if (!finalFile) {
+        finalFile = new File([recordedBlob], `recorded_speech_${Date.now()}.webm`, { type: recordedBlob.type || "audio/webm" });
+      }
+
+      await setAudioSource(finalFile, finalFile.name);
+      if (recordTimer) recordTimer.textContent = "00:00 / 00:15";
+      const m = Math.floor(finalDuration / 60);
+      const s = Math.floor(finalDuration % 60);
+      const timeStr = `${m}:${s.toString().padStart(2, "0")}`;
+      if (recordHint) recordHint.textContent = `Đã thu: ${timeStr} (${finalDuration.toFixed(1)}s)`;
+
+      if (finalDuration < 1.5) {
+        setMessage(`Âm thanh thu được (${finalDuration.toFixed(1)}s) hơi ngắn. Khuyến nghị nói từ 3s - 10s để phân tích chính xác nhất.`, true);
+      } else {
+        setMessage(`Thu âm hoàn tất (${finalDuration.toFixed(1)}s)! Bấm "Phân tích Audio" hoặc "Lưu vào Benchmark".`);
       }
     };
 
     mediaRecorder.start(200);
   } catch (err) {
     cleanupRecordingStream();
-    let msg = `Không thể kích hoạt Microphone: ${err.message}`;
+    let msg = `Không thể kích hoạt Microphone: ${err.message || err.name}`;
     if (err.name === "NotAllowedError" || err.name === "PermissionDeniedError") {
-      msg = "Quyền truy cập Microphone bị từ chối. Vui lòng cho phép quyền mic trên trình duyệt.";
+      msg = "Quyền truy cập Microphone bị từ chối. Vui lòng bấm vào biểu tượng Ổ khóa / Cài đặt trang trên thanh địa chỉ trình duyệt để Cho phép (Allow) Microphone.";
+    } else if (err.name === "NotFoundError" || err.name === "DevicesNotFoundError") {
+      msg = "Không tìm thấy thiết bị Microphone. Vui lòng kiểm tra lại micro hoặc tai nghe của bạn.";
+    } else if (err.name === "NotReadableError" || err.name === "TrackStartError") {
+      msg = "Microphone đang bị ứng dụng khác sử dụng hoặc bị hệ điều hành chặn truy cập.";
+    } else if (err.name === "OverconstrainedError") {
+      msg = "Microphone không hỗ trợ cấu hình âm thanh yêu cầu. Vui lòng thử lại.";
+    } else if (err.name === "SecurityError") {
+      msg = "Trình duyệt chặn truy cập Microphone do bảo mật. Vui lòng truy cập qua http://127.0.0.1:8000";
     }
     setMessage(msg, true);
   }
@@ -911,7 +1010,11 @@ async function startRecording() {
 function stopRecording() {
   if (!isRecording) return;
   if (mediaRecorder && mediaRecorder.state !== "inactive") {
-    mediaRecorder.stop();
+    try {
+      mediaRecorder.stop();
+    } catch {
+      cleanupRecordingStream();
+    }
   } else {
     cleanupRecordingStream();
   }
@@ -921,7 +1024,7 @@ function cancelRecording() {
   if (mediaRecorder && mediaRecorder.state !== "inactive") {
     mediaRecorder.ondataavailable = null;
     mediaRecorder.onstop = null;
-    mediaRecorder.stop();
+    try { mediaRecorder.stop(); } catch {}
   }
   recordChunks = [];
   cleanupRecordingStream();
@@ -939,6 +1042,7 @@ recordToggleBtn?.addEventListener("click", () => {
 });
 
 recordCancelBtn?.addEventListener("click", cancelRecording);
+checkMicrophoneEnvironment();
 
 // Benchmark Toggle & Stats
 async function loadBenchmarkStats() {

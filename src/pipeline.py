@@ -17,6 +17,7 @@ import torchaudio
 import yaml
 
 from src.acoustic_extractor import AcousticExtractor
+from src.emotion_model import VietnameseEmotionModel
 from src.enhancer import AudioEnhancer
 from src.speaker_calibrator import SpeakerCalibrator
 from src.stress_model import StressModel
@@ -40,6 +41,8 @@ class StressAnalysisPipeline:
         emotion_hub: str = "speechbrain/emotion-recognition-wav2vec2-IEMOCAP",
         emotion_savedir: str = "pretrained_models/emotion-recognition-wav2vec2-IEMOCAP",
         enable_emotion: bool = True,
+        emotion_gpu_checkpoint_path: Optional[str] = None,
+        emotion_checkpoint_path: Optional[str] = None,
         emotion_pymodule_file: str = "custom_interface.py",
         emotion_classname: str = "CustomEncoderWav2vec2Classifier",
         stress_hparams: Optional[str] = None,
@@ -81,33 +84,56 @@ class StressAnalysisPipeline:
 
         self.enable_emotion = bool(enable_emotion)
         self.emotion_model = None
+        self.emotion_backend: Optional[str] = None
         self.emotion_load_error = None
         if self.enable_emotion:
-            try:
-                from speechbrain.inference.interfaces import foreign_class
-
-                strategy_kwargs = {}
-                if sys.platform == "win32":
+            for candidate_ckpt in (emotion_gpu_checkpoint_path, emotion_checkpoint_path):
+                if candidate_ckpt and os.path.isfile(candidate_ckpt):
                     try:
-                        from speechbrain.utils.fetching import LocalStrategy
-                        strategy_kwargs["local_strategy"] = LocalStrategy.COPY
-                    except Exception:
-                        pass
+                        self.emotion_model = VietnameseEmotionModel(
+                            checkpoint_path=candidate_ckpt,
+                            device=self.device,
+                        )
+                        self.emotion_backend = self.emotion_model.model_name
+                        break
+                    except Exception as exc:
+                        self.emotion_load_error = str(exc)
+                        logger.exception(
+                            "Could not load emotion checkpoint %s; trying next fallback",
+                            candidate_ckpt,
+                        )
 
-                self.emotion_model = foreign_class(
-                    source=emotion_hub,
-                    savedir=emotion_savedir,
-                    pymodule_file=emotion_pymodule_file,
-                    classname=emotion_classname,
-                    run_opts={"device": self.device},
-                    **strategy_kwargs,
-                )
-            except Exception as exc:
-                self.emotion_load_error = str(exc)
-                logger.exception("Could not load the configured emotion model")
+            if self.emotion_model is None and emotion_hub:
+                try:
+                    from speechbrain.inference.interfaces import foreign_class
+
+                    strategy_kwargs = {}
+                    if sys.platform == "win32":
+                        try:
+                            from speechbrain.utils.fetching import LocalStrategy
+                            strategy_kwargs["local_strategy"] = LocalStrategy.COPY
+                        except Exception:
+                            pass
+
+                    self.emotion_model = foreign_class(
+                        source=emotion_hub,
+                        savedir=emotion_savedir,
+                        pymodule_file=emotion_pymodule_file,
+                        classname=emotion_classname,
+                        run_opts={"device": self.device},
+                        **strategy_kwargs,
+                    )
+                    self.emotion_backend = "iemocap_wav2vec2"
+                except Exception as exc:
+                    self.emotion_load_error = str(exc)
+                    logger.exception("Could not load the configured emotion model")
 
         self.stress_model = None
         self.stress_load_error = None
+        stress_hint = f"{stress_hparams or ''} {stress_checkpoint_dir or ''}".lower()
+        self.stress_dataset_label = (
+            "ViSEC Tiếng Việt" if "visec" in stress_hint else "RAVDESS"
+        )
         if stress_hparams and stress_checkpoint_dir:
             try:
                 self.stress_model = StressModel(
@@ -149,6 +175,8 @@ class StressAnalysisPipeline:
             emotion_hub=config.get("emotion_hub"),
             emotion_savedir=path_value("emotion_savedir"),
             enable_emotion=config.get("enable_emotion", True),
+            emotion_gpu_checkpoint_path=path_value("emotion_gpu_checkpoint_path"),
+            emotion_checkpoint_path=path_value("emotion_checkpoint_path"),
             emotion_pymodule_file=config.get(
                 "emotion_pymodule_file", "custom_interface.py"
             ),
@@ -457,9 +485,37 @@ class StressAnalysisPipeline:
                     logger.warning("Skipping invalid baseline profile: %s", filename)
         return profiles
 
-    def _classify_emotion(self, audio_path: str):
+    def _classify_emotion(
+        self,
+        audio_path: str,
+        waveform: Optional[torch.Tensor] = None,
+        acoustic_features: Optional[np.ndarray] = None,
+    ):
         if self.emotion_model is None:
             return None
+
+        iemocap_mapping = {
+            "neu": "neutral",
+            "ang": "angry",
+            "hap": "happy",
+            "sad": "sad",
+        }
+
+        if isinstance(self.emotion_model, VietnameseEmotionModel):
+            if waveform is None:
+                sig, sr = sf.read(audio_path, dtype="float32", always_2d=True)
+                waveform = torch.from_numpy(sig.mean(axis=1).copy())
+                if sr != self.sample_rate:
+                    waveform = torchaudio.functional.resample(
+                        waveform, orig_freq=sr, new_freq=self.sample_rate
+                    )
+            res = self.emotion_model.predict(
+                waveform, acoustic_features=acoustic_features, sample_rate=self.sample_rate
+            )
+            label = res.get("label")
+            res["standard_label"] = iemocap_mapping.get(str(label), str(label)) if label is not None else None
+            return res
+
         try:
             probabilities, _, _, labels = self.emotion_model.classify_file(audio_path)
         except Exception:
@@ -482,12 +538,6 @@ class StressAnalysisPipeline:
         probability_labels = [
             str(index_to_label.get(index, index)) for index in range(len(probabilities))
         ]
-        iemocap_mapping = {
-            "neu": "neutral",
-            "ang": "angry",
-            "hap": "happy",
-            "sad": "sad",
-        }
         mapped_label = iemocap_mapping.get(str(label), str(label)) if label is not None else None
 
         return {
@@ -498,6 +548,7 @@ class StressAnalysisPipeline:
                 name: round(float(probability.item()), 4)
                 for name, probability in zip(probability_labels, probabilities)
             },
+            "model": self.emotion_backend or "iemocap_wav2vec2",
         }
 
     def analyze(
@@ -558,10 +609,21 @@ class StressAnalysisPipeline:
                         speaker_info["verified"] = False
                         speaker_info["similarity_score"] = round(best_score, 3)
 
+            feature_vec: Optional[np.ndarray] = None
+            if quality["all_valid"]:
+                valid_feats = {k: float(v) for k, v in raw_metrics.items() if v is not None}
+                feature_vec = self.acoustic_extractor.get_feature_vector(
+                    effective_wav, features=valid_feats
+                )
+
             emotion = None
             if self.emotion_model is not None:
                 try:
-                    emotion = self._classify_emotion(effective_wav)
+                    emotion = self._classify_emotion(
+                        effective_wav,
+                        waveform=waveform,
+                        acoustic_features=feature_vec,
+                    )
                 except Exception:
                     logger.exception("Emotion inference failed for request %s", request_id)
 
@@ -631,11 +693,7 @@ class StressAnalysisPipeline:
                     "không áp dụng bộ lọc âm học hoặc mô hình lai."
                 )
 
-            if self.stress_model is not None and quality["all_valid"]:
-                valid_feats = {k: float(v) for k, v in raw_metrics.items() if v is not None}
-                feature_vec = self.acoustic_extractor.get_feature_vector(
-                    effective_wav, features=valid_feats
-                )
+            if self.stress_model is not None and quality["all_valid"] and feature_vec is not None:
                 prediction = self.stress_model.predict(
                     waveform, feature_vec, sample_rate=self.sample_rate
                 )
@@ -644,12 +702,29 @@ class StressAnalysisPipeline:
 
                 if baseline is not None and speaker_info.get("verified") is not False:
                     avg_z = float(np.mean(z_scores)) if z_scores else 0.0
-                    if avg_z <= 1.0:
-                        dampening = 0.85 + 0.15 * max(-1.0, min(1.0, avg_z))
-                        calibrated_score = model_score * dampening
+                    peak_z = float(max(z_scores)) if z_scores else 0.0
+                    elevated_count = sum(1 for z in z_scores if z >= self.zscore_alert_threshold)
+
+                    if avg_z <= 0.6 and elevated_count == 0:
+                        # Stable voice near personal baseline: suppress cross-domain / high-pitch false alarms
+                        dampening = 0.70 + 0.25 * max(-1.0, min(1.0, avg_z / 0.6))
+                        if model_score >= self.stress_threshold:
+                            calibrated_score = min(model_score * 0.35 * dampening, 34.0)
+                        else:
+                            calibrated_score = model_score * dampening
                     else:
-                        z_boost = 100.0 / (1.0 + np.exp(-1.5 * (avg_z - 1.5)))
-                        calibrated_score = 0.50 * model_score + 0.50 * z_boost
+                        # Clear physiological deviation relative to personal calm baseline
+                        effective_z = 0.65 * max(avg_z, 0.0) + 0.35 * max(peak_z, 0.0)
+                        z_boost = 100.0 / (1.0 + np.exp(-2.2 * (effective_z - 1.05)))
+                        if model_score >= z_boost:
+                            calibrated_score = 0.65 * model_score + 0.35 * z_boost
+                        elif elevated_count >= 1 or avg_z >= 0.85:
+                            calibrated_score = max(
+                                0.25 * model_score + 0.75 * z_boost, z_boost * 0.90
+                            )
+                        else:
+                            calibrated_score = 0.50 * model_score + 0.50 * z_boost
+
                     stress_score = round(float(np.clip(calibrated_score, 0.0, 100.0)), 1)
                     scoring_method = "calibrated_hybrid_model"
                     match_info = (
@@ -662,15 +737,16 @@ class StressAnalysisPipeline:
                     )
                 else:
                     # Uncalibrated Acoustic Safeguard: ONLY runs when ALL 4 physical measurements
-                    # succeeded (non-null, positive, voiced_fraction >= 0.30) and all 4 lie within
-                    # normal physiological limits.
+                    # succeeded (non-null, positive, voiced_fraction >= 0.30). Only dampens obvious
+                    # false-positive stress on physiologically calm voices; never forces upward stress
+                    # scores without a personal baseline (prevents Vietnamese tonal/jitter false alarms).
                     f0_val = float(raw_metrics["f0_mean"])
                     f0_std_val = float(raw_metrics.get("f0_std", 0.0))
                     jitter_val = float(raw_metrics["jitter_percent"])
                     shimmer_val = float(raw_metrics["shimmer_percent"])
                     hnr_val = float(raw_metrics["hnr_db"])
 
-                    # Broadened F0 range (75.0-320.0 Hz) to cover both male (85-180Hz) and female (165-300Hz),
+                    # Broadened F0 range (75.0-320.0 Hz) covers male (85-180Hz) & female (165-300Hz),
                     # with pitch stability check (f0_std <= 35.0 Hz) to prevent stressed voices slipping through.
                     is_pitch_calm = (75.0 <= f0_val <= 320.0) and (f0_std_val <= 35.0)
                     is_jitter_calm = 0.05 <= jitter_val <= 2.2
@@ -696,9 +772,21 @@ class StressAnalysisPipeline:
                     else:
                         stress_score = round(model_score, 1)
                         scoring_method = "trained_hybrid_model"
+                        if (
+                            model_score < self.stress_threshold
+                            and is_voiced_sufficient
+                            and jitter_val > 2.2
+                            and shimmer_val > 12.0
+                            and hnr_val < 10.0
+                        ):
+                            explanations.append(
+                                f"Lưu ý tham khảo: Các chỉ số thanh quản đo được khá cao/ồn "
+                                f"(Jitter={jitter_val:.2f}%, Shimmer={shimmer_val:.2f}%, HNR={hnr_val:.1f}dB); "
+                                f"hãy đăng ký Baseline cá nhân để hệ thống chuẩn hóa Z-Score chính xác theo đặc trưng giọng riêng của bạn."
+                            )
 
                 explanations.append(
-                    f"Mô hình phân loại (huấn luyện trên nhãn cảm xúc RAVDESS) dự đoán nhóm '{prediction['predicted_label']}'."
+                    f"Mô hình phân loại (huấn luyện trên tập {self.stress_dataset_label}) dự đoán nhóm '{prediction['predicted_label']}'."
                 )
             elif baseline is not None and z_scores:
                 average_z = max(0.0, float(np.mean(z_scores)))
@@ -721,12 +809,13 @@ class StressAnalysisPipeline:
                 explanations.append(
                     "Chưa có mô hình đã huấn luyện hoặc baseline cá nhân; không thể ước lượng mức độ căng thẳng."
                 )
-            # Acoustic Safeguard for Emotion Classification:
-            # IEMOCAP is an English acting model that often misclassifies calm, steady,
-            # low-F0 speaking voices (common in Vietnamese conversation) as 'sad' due to
-            # cross-lingual acoustic shift. When all physical glottal measurements confirm
-            # a calm, stable physiological state, calibrate 'sad' to 'neutral' with honest XAI.
-            if emotion is not None and quality.get("all_valid"):
+
+            # Acoustic Safeguard for Emotion Classification (only applies when falling back to English IEMOCAP)
+            if (
+                emotion is not None
+                and self.emotion_backend == "iemocap_wav2vec2"
+                and quality.get("all_valid")
+            ):
                 f0_val = float(raw_metrics.get("f0_mean") or 0.0)
                 f0_std_val = float(raw_metrics.get("f0_std") or 0.0)
                 jitter_val = float(raw_metrics.get("jitter_percent") or 0.0)
@@ -755,7 +844,6 @@ class StressAnalysisPipeline:
                     emotion["standard_label"] = "neutral"
                     emotion["adjusted_by_safeguard"] = True
 
-                    # Calibrate probability distribution so 'neu' is dominant
                     old_probs = emotion.get("probabilities", {})
                     sad_weight = float(old_probs.get("sad", 1.0))
                     neu_weight = float(old_probs.get("neu", 0.0))
@@ -803,6 +891,7 @@ class StressAnalysisPipeline:
                     "stress_score": stress_score,
                     "confidence": confidence,
                     "method": scoring_method,
+                    "model_dataset": self.stress_dataset_label,
                     "construct": "acted_emotion_arousal_proxy",
                     "analyzed_duration_seconds": analyzed_duration,
                 },

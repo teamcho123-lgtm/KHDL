@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Phân tích Cảm xúc & Ước lượng Căng thẳng Giọng nói (Arousal Proxy)</title>
-    <link rel="stylesheet" href="style.css?v=2.3" />
+    <link rel="stylesheet" href="style.css?v=2.5" />
   </head>
   <body>
     <main class="shell">
@@ -63,6 +63,10 @@
 
           <!-- PHẦN 2: THU ÂM TRỰC TIẾP QUA MICROPHONE -->
           <div id="record-panel" class="tab-panel hidden">
+            <div id="record-secure-warning" class="record-warning-banner hidden" role="alert">
+              ⚠️ Trình duyệt chặn quyền Microphone trên địa chỉ này (yêu cầu Secure Context). Vui lòng mở lại trang web tại:
+              <a href="http://127.0.0.1:8000" id="record-secure-link">http://127.0.0.1:8000</a> để kích hoạt Micro.
+            </div>
             <div class="field">
               <label>Ghi âm Microphone (Khuyến nghị 3s - 10s)</label>
               <div class="record-container">
@@ -134,6 +138,7 @@
               <span>👤</span> Đăng ký Baseline
             </button>
           </div>
+          <p id="message" class="message" role="status" aria-live="polite"></p>
           <div style="margin-top:8px;">
             <button id="delete-baseline-button" class="secondary" type="button" style="width:100%;min-height:36px;font-size:0.8rem;">
               🗑️ Xóa Baseline của User ID này
@@ -193,8 +198,6 @@
               <span>💾</span> Xác nhận Lưu vào Benchmark
             </button>
           </div>
-
-          <p id="message" class="message" role="status" aria-live="polite"></p>
         </aside>
 
         <!-- BẢNG HIỂN THỊ KẾT QUẢ PHÂN TÍCH -->
@@ -243,7 +246,7 @@
 
               <!-- CẢM XÚC DỰ ĐOÁN & XÁC SUẤT -->
               <div class="emotion-card">
-                <span class="card-caption">NHẬN DIỆN CẢM XÚC CHÍNH (IEMOCAP WAV2VEC2)</span>
+                <span id="emotion-model-caption" class="card-caption">NHẬN DIỆN CẢM XÚC CHÍNH (VISEC TIẾNG VIỆT WAV2VEC2)</span>
                 <div class="dominant-emotion">
                   <span id="emotion-icon" class="emotion-icon">😐</span>
                   <div>
@@ -376,6 +379,6 @@
       </footer>
     </main>
 
-    <script src="app.js?v=2.3" defer></script>
+    <script src="app.js?v=2.5" defer></script>
   </body>
 </html>
