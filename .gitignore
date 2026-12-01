@@ -12,8 +12,10 @@ __pycache__/
 # Datasets, generated manifests, and user voice profiles.
 /data/raw/
 /data/manifests/
+/data/manifests_visec/
 /data/baseline_profiles/
 /data/collected_benchmark/
+/data/user_test_100/
 
 # Training checkpoints, logs, and evaluation output.
 /results/
