@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Phân tích Cảm xúc & Ước lượng Căng thẳng Giọng nói (Arousal Proxy)</title>
-    <link rel="stylesheet" href="style.css?v=2.5" />
+    <link rel="stylesheet" href="style.css?v=2.6" />
   </head>
   <body>
     <main class="shell">
@@ -374,11 +374,116 @@
         </section>
       </section>
 
+      <!-- KHO MẪU THỬ & CHỌN TÍCH KIỂM THỬ HÀNG LOẠT -->
+      <section class="panel sample-suite" aria-labelledby="suite-heading">
+        <div class="suite-header">
+          <div>
+            <p class="eyebrow">BỘ DỮ LIỆU KIỂM THỬ TÍCH HỢP (CHECKBOX TEST RUNNER)</p>
+            <h2 id="suite-heading">🧪 Kho Mẫu Thử &amp; Kiểm Thử Chọn Tích</h2>
+          </div>
+          <div class="suite-header-actions">
+            <span id="suite-total-badge" class="badge neutral">Đang tải...</span>
+            <button id="suite-reload-btn" type="button" class="mini-btn">🔄 Tải lại danh sách</button>
+          </div>
+        </div>
+
+        <div class="suite-filters">
+          <div class="suite-filter-group">
+            <label for="suite-category">Nguồn dữ liệu</label>
+            <select id="suite-category">
+              <option value="all">Tất cả nguồn dữ liệu</option>
+            </select>
+          </div>
+          <div class="suite-filter-group">
+            <label for="suite-label">Lọc theo nhãn gốc</label>
+            <select id="suite-label">
+              <option value="all">Tất cả nhãn</option>
+              <option value="normal">Stress: Normal / Calm</option>
+              <option value="stress">Stress: Stress</option>
+              <option value="neu">Cảm xúc: Neutral (neu)</option>
+              <option value="ang">Cảm xúc: Angry (ang)</option>
+              <option value="hap">Cảm xúc: Happy (hap)</option>
+              <option value="sad">Cảm xúc: Sad (sad)</option>
+            </select>
+          </div>
+          <div class="suite-filter-group suite-search-group">
+            <label for="suite-search">Tìm kiếm mẫu</label>
+            <input id="suite-search" type="text" placeholder="Nhập ID, tên file, Actor, sub_label..." autocomplete="off" />
+          </div>
+        </div>
+
+        <div class="suite-toolbar">
+          <div class="suite-selection-controls">
+            <label class="suite-check-all">
+              <input id="suite-select-all" type="checkbox" />
+              <span>Chọn tất cả đang hiển thị</span>
+            </label>
+            <button id="suite-select-10" type="button" class="mini-btn">✓ Tích nhanh 10 mẫu</button>
+            <button id="suite-clear-selection" type="button" class="mini-btn">✕ Bỏ tích hết</button>
+            <span id="suite-selected-count" class="badge verified">Đã tích: 0</span>
+          </div>
+          <div class="suite-run-controls">
+            <button id="suite-run-btn" type="button" class="primary suite-run-btn" disabled>
+              <span>🚀</span> <span id="suite-run-btn-text">Chạy Test mẫu đã tích</span>
+            </button>
+            <button id="suite-stop-btn" type="button" class="secondary hidden">⏹ Dừng</button>
+          </div>
+        </div>
+
+        <!-- THANH TIẾN ĐỘ & TỔNG KẾT ĐỘ CHÍNH XÁC -->
+        <div id="suite-summary" class="suite-summary hidden">
+          <div class="suite-progress-row">
+            <span id="suite-progress-text">Sẵn sàng kiểm thử...</span>
+            <div class="suite-progress-track">
+              <div id="suite-progress-bar" class="suite-progress-bar" style="width: 0%"></div>
+            </div>
+          </div>
+          <div class="suite-metrics-grid">
+            <div class="suite-metric-box">
+              <span class="suite-metric-label">Tiến độ</span>
+              <strong id="suite-stat-done">0 / 0</strong>
+            </div>
+            <div class="suite-metric-box">
+              <span class="suite-metric-label">Độ chính xác Stress</span>
+              <strong id="suite-stat-stress">--</strong>
+            </div>
+            <div class="suite-metric-box">
+              <span class="suite-metric-label">Độ chính xác Cảm xúc</span>
+              <strong id="suite-stat-emotion">--</strong>
+            </div>
+            <div class="suite-metric-box">
+              <span class="suite-metric-label">Lỗi / Bỏ qua</span>
+              <strong id="suite-stat-errors">0</strong>
+            </div>
+          </div>
+        </div>
+
+        <p id="suite-status-msg" class="suite-status-msg">Đang tải danh sách tất cả mẫu thử từ API...</p>
+
+        <div class="suite-table-wrap">
+          <table class="suite-table">
+            <thead>
+              <tr>
+                <th class="col-check">Tích</th>
+                <th>Mẫu âm thanh &amp; Nguồn</th>
+                <th>Nhãn gốc</th>
+                <th>Thời lượng</th>
+                <th>Dự đoán Stress</th>
+                <th>Dự đoán Cảm xúc</th>
+                <th>Đối chiếu</th>
+                <th>Thao tác</th>
+              </tr>
+            </thead>
+            <tbody id="suite-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+
       <footer>
-        Lưu ý khoa học: Mô hình phân loại được huấn luyện trên nhãn cảm xúc diễn xuất (RAVDESS: Neutral/Calm so với Angry/Fearful). Điểm số là chỉ báo kích hoạt âm học thực nghiệm (Vocal Arousal / Stress Proxy), không phải phép đo stress sinh lý hay chẩn đoán y khoa.
+        Lưu ý khoa học: Mô hình phân loại Stress và Cảm xúc được huấn luyện trên dữ liệu cảm xúc có nhãn (ViSEC Tiếng Việt &amp; RAVDESS Tiếng Anh). Điểm số là chỉ báo kích hoạt âm học thực nghiệm (Vocal Arousal / Stress Proxy), không phải phép đo stress sinh lý hay chẩn đoán y khoa.
       </footer>
     </main>
 
-    <script src="app.js?v=2.5" defer></script>
+    <script src="app.js?v=2.6" defer></script>
   </body>
 </html>

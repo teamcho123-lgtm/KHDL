@@ -20,7 +20,7 @@ from src.acoustic_extractor import AcousticExtractor
 from src.emotion_model import VietnameseEmotionModel
 from src.enhancer import AudioEnhancer
 from src.speaker_calibrator import SpeakerCalibrator
-from src.stress_model import StressModel
+from src.stress_model import BilingualStressModel, StressModel
 
 logger = logging.getLogger(__name__)
 
@@ -41,10 +41,12 @@ class StressAnalysisPipeline:
         emotion_hub: str = "speechbrain/emotion-recognition-wav2vec2-IEMOCAP",
         emotion_savedir: str = "pretrained_models/emotion-recognition-wav2vec2-IEMOCAP",
         enable_emotion: bool = True,
+        emotion_pa1_checkpoint_path: Optional[str] = None,
         emotion_gpu_checkpoint_path: Optional[str] = None,
         emotion_checkpoint_path: Optional[str] = None,
         emotion_pymodule_file: str = "custom_interface.py",
         emotion_classname: str = "CustomEncoderWav2vec2Classifier",
+        stress_pa1_checkpoint_path: Optional[str] = None,
         stress_hparams: Optional[str] = None,
         stress_checkpoint_dir: Optional[str] = None,
         speaker_similarity_threshold: float = 0.50,
@@ -87,7 +89,11 @@ class StressAnalysisPipeline:
         self.emotion_backend: Optional[str] = None
         self.emotion_load_error = None
         if self.enable_emotion:
-            for candidate_ckpt in (emotion_gpu_checkpoint_path, emotion_checkpoint_path):
+            for candidate_ckpt in (
+                emotion_pa1_checkpoint_path,
+                emotion_gpu_checkpoint_path,
+                emotion_checkpoint_path,
+            ):
                 if candidate_ckpt and os.path.isfile(candidate_ckpt):
                     try:
                         self.emotion_model = VietnameseEmotionModel(
@@ -134,7 +140,18 @@ class StressAnalysisPipeline:
         self.stress_dataset_label = (
             "ViSEC Tiếng Việt" if "visec" in stress_hint else "RAVDESS"
         )
-        if stress_hparams and stress_checkpoint_dir:
+        if stress_pa1_checkpoint_path and os.path.isfile(stress_pa1_checkpoint_path):
+            try:
+                self.stress_model = BilingualStressModel(
+                    checkpoint_path=stress_pa1_checkpoint_path,
+                    device=self.device,
+                )
+                self.stress_dataset_label = "Song ngữ ViSEC + RAVDESS (PA1 GPU)"
+            except Exception as exc:
+                self.stress_load_error = str(exc)
+                logger.exception("Could not load PA1 bilingual stress model; falling back to legacy checkpoint")
+
+        if self.stress_model is None and stress_hparams and stress_checkpoint_dir:
             try:
                 self.stress_model = StressModel(
                     hparams_path=stress_hparams,
@@ -175,6 +192,7 @@ class StressAnalysisPipeline:
             emotion_hub=config.get("emotion_hub"),
             emotion_savedir=path_value("emotion_savedir"),
             enable_emotion=config.get("enable_emotion", True),
+            emotion_pa1_checkpoint_path=path_value("emotion_pa1_checkpoint_path"),
             emotion_gpu_checkpoint_path=path_value("emotion_gpu_checkpoint_path"),
             emotion_checkpoint_path=path_value("emotion_checkpoint_path"),
             emotion_pymodule_file=config.get(
@@ -183,6 +201,7 @@ class StressAnalysisPipeline:
             emotion_classname=config.get(
                 "emotion_classname", "CustomEncoderWav2vec2Classifier"
             ),
+            stress_pa1_checkpoint_path=path_value("stress_pa1_checkpoint_path"),
             stress_hparams=path_value("stress_hparams"),
             stress_checkpoint_dir=path_value("stress_checkpoint_dir"),
             speaker_similarity_threshold=config.get(

@@ -119,3 +119,81 @@ class StressModel:
             "analyzed_duration_seconds": round(total_samples / float(sample_rate), 2),
             "chunks_used": chunks_used,
         }
+
+
+class BilingualStressModel:
+    """PA1 GPU fine-tuned bilingual stress classifier (WeightedLayerSum + AttentivePooling)."""
+
+    def __init__(self, checkpoint_path: str, device: str = "cpu"):
+        if not os.path.isfile(checkpoint_path):
+            raise FileNotFoundError(f"Bilingual stress checkpoint not found: {checkpoint_path}")
+
+        from src.audio_backbone import build_pa1_model_from_payload, compute_energy_features
+
+        self._compute_energy = compute_energy_features
+        self.device = torch.device(device)
+        payload = torch.load(checkpoint_path, map_location=self.device, weights_only=False)
+        self.labels = list(payload["labels"])
+        if "stress" not in self.labels or "normal" not in self.labels:
+            raise ValueError("Bilingual stress checkpoint must define normal and stress labels")
+        self.stress_index = int(self.labels.index("stress"))
+        self.model_name = str(payload.get("model_name", "bilingual_stress_pa1_gpu"))
+
+        self.aux_mean = np.asarray(payload["aux_mean"], dtype=np.float32)
+        self.aux_std = np.asarray(payload["aux_std"], dtype=np.float32)
+        self.aux_std[self.aux_std < 1e-6] = 1.0
+        self.model = build_pa1_model_from_payload(payload, self.device)
+
+    @torch.inference_mode()
+    def predict(
+        self,
+        waveform: torch.Tensor,
+        acoustic_features: np.ndarray,
+        sample_rate: int = 16000,
+    ):
+        """Return stress probability and predicted class with duration-weighted 30s chunking."""
+        wav = waveform.flatten().float().to(self.device)
+        total_samples = int(wav.numel())
+        if total_samples == 0:
+            raise ValueError("Cannot run BilingualStressModel on an empty waveform")
+
+        max_chunk = int(sample_rate * 30)
+        min_tail = int(sample_rate * 1)
+        if total_samples > max_chunk:
+            raw_chunks = [wav[i : i + max_chunk] for i in range(0, total_samples, max_chunk)]
+            if len(raw_chunks) > 1 and raw_chunks[-1].numel() < min_tail:
+                raw_chunks[-2] = torch.cat((raw_chunks[-2], raw_chunks[-1]), dim=0)
+                raw_chunks.pop()
+        else:
+            raw_chunks = [wav]
+
+        pooled_chunks = []
+        weights = []
+        for chunk in raw_chunks:
+            lens = torch.ones(1, dtype=torch.float32, device=self.device)
+            pooled_chunks.append(self.model.extract_pooled(chunk.unsqueeze(0), lens))
+            weights.append(float(chunk.numel()))
+
+        if len(pooled_chunks) == 1:
+            pooled = pooled_chunks[0]
+        else:
+            w_t = torch.tensor(weights, dtype=torch.float32, device=self.device)
+            w_t = (w_t / w_t.sum()).view(-1, 1, 1)
+            pooled = (torch.stack(pooled_chunks, dim=0) * w_t).sum(dim=0)
+
+        ac_vec = np.asarray(acoustic_features, dtype=np.float32).flatten()[:5]
+        energy_vec = self._compute_energy(wav, sample_rate=sample_rate)
+        aux_vec = np.concatenate([ac_vec, energy_vec], axis=0).astype(np.float32)
+        aux_norm = (aux_vec - self.aux_mean) / self.aux_std
+        aux_t = torch.from_numpy(aux_norm).unsqueeze(0).to(self.device)
+
+        logits = self.model.head(torch.cat((pooled, aux_t), dim=-1))
+        probabilities = torch.softmax(logits, dim=-1)[0]
+        prediction = int(probabilities.argmax().item())
+        return {
+            "stress_probability": float(probabilities[self.stress_index].item()),
+            "confidence": float(probabilities[prediction].item()),
+            "predicted_label": "stress" if prediction == self.stress_index else "normal",
+            "analyzed_duration_seconds": round(total_samples / float(sample_rate), 2),
+            "chunks_used": len(raw_chunks),
+        }

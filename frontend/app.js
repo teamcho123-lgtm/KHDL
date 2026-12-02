@@ -472,7 +472,9 @@ function renderResult(data) {
   // Dominant Emotion & Active Emotion Backend Caption
   const emotionModelCaption = document.querySelector("#emotion-model-caption");
   if (emotionModelCaption) {
-    if (emotion.model === "bilingual_visec_ravdess_gpu") {
+    if (emotion.model === "bilingual_emotion_pa1_gpu") {
+      emotionModelCaption.textContent = "NHẬN DIỆN CẢM XÚC CHÍNH (PA1 SONG NGỮ VISEC + RAVDESS GPU)";
+    } else if (emotion.model === "bilingual_visec_ravdess_gpu") {
       emotionModelCaption.textContent = "NHẬN DIỆN CẢM XÚC CHÍNH (SONG NGỮ VISEC + RAVDESS GPU)";
     } else if (emotion.model === "visec_vietnamese_wav2vec2") {
       emotionModelCaption.textContent = "NHẬN DIỆN CẢM XÚC CHÍNH (VISEC TIẾNG VIỆT WAV2VEC2)";
@@ -1123,8 +1125,581 @@ submitBenchmarkBtn?.addEventListener("click", async () => {
   }
 });
 
-apiInput.addEventListener("change", checkHealth);
-apiKeyInput?.addEventListener("change", checkHealth);
+// ============================================================================
+// INTERACTIVE SAMPLE SUITE & CHECKBOX BATCH TEST RUNNER
+// ============================================================================
+const suiteTotalBadge = document.querySelector("#suite-total-badge");
+const suiteReloadBtn = document.querySelector("#suite-reload-btn");
+const suiteCategorySelect = document.querySelector("#suite-category");
+const suiteLabelSelect = document.querySelector("#suite-label");
+const suiteSearchInput = document.querySelector("#suite-search");
+const suiteSelectAllCheckbox = document.querySelector("#suite-select-all");
+const suiteSelect10Btn = document.querySelector("#suite-select-10");
+const suiteClearSelectionBtn = document.querySelector("#suite-clear-selection");
+const suiteSelectedCount = document.querySelector("#suite-selected-count");
+const suiteRunBtn = document.querySelector("#suite-run-btn");
+const suiteRunBtnText = document.querySelector("#suite-run-btn-text");
+const suiteStopBtn = document.querySelector("#suite-stop-btn");
+const suiteSummary = document.querySelector("#suite-summary");
+const suiteProgressText = document.querySelector("#suite-progress-text");
+const suiteProgressBar = document.querySelector("#suite-progress-bar");
+const suiteStatDone = document.querySelector("#suite-stat-done");
+const suiteStatStress = document.querySelector("#suite-stat-stress");
+const suiteStatEmotion = document.querySelector("#suite-stat-emotion");
+const suiteStatErrors = document.querySelector("#suite-stat-errors");
+const suiteStatusMsg = document.querySelector("#suite-status-msg");
+const suiteTbody = document.querySelector("#suite-tbody");
+
+let suiteAllSamples = [];
+let suiteFilteredSamples = [];
+const suiteSelectedIds = new Set();
+const suiteResultsMap = new Map(); // sample_id -> { data, error, stressMatch, emoMatch }
+let suiteIsRunning = false;
+let suiteStopRequested = false;
+
+const EMO_SHORT_VN = {
+  neu: "Neutral",
+  ang: "Angry",
+  hap: "Happy",
+  sad: "Sad",
+};
+
+function setSuiteStatus(text, isError = false) {
+  if (!suiteStatusMsg) return;
+  suiteStatusMsg.textContent = text;
+  suiteStatusMsg.classList.toggle("error", isError);
+}
+
+function updateSuiteSelectionUI() {
+  const selCount = suiteSelectedIds.size;
+  if (suiteSelectedCount) {
+    suiteSelectedCount.textContent = `Đã tích: ${selCount}`;
+  }
+  if (suiteRunBtn) {
+    suiteRunBtn.disabled = suiteIsRunning || selCount === 0;
+  }
+  if (suiteRunBtnText) {
+    suiteRunBtnText.textContent =
+      selCount > 0 ? `Chạy Test ${selCount} mẫu đã tích` : "Chạy Test mẫu đã tích";
+  }
+  if (suiteSelectAllCheckbox) {
+    const visibleCount = suiteFilteredSamples.length;
+    if (visibleCount === 0) {
+      suiteSelectAllCheckbox.checked = false;
+      suiteSelectAllCheckbox.indeterminate = false;
+    } else {
+      let checkedVisible = 0;
+      for (const s of suiteFilteredSamples) {
+        if (suiteSelectedIds.has(s.id)) checkedVisible += 1;
+      }
+      suiteSelectAllCheckbox.checked = checkedVisible === visibleCount;
+      suiteSelectAllCheckbox.indeterminate = checkedVisible > 0 && checkedVisible < visibleCount;
+    }
+  }
+}
+
+function evaluateSampleMatch(sample, data) {
+  const assessment = data?.assessment || {};
+  const emotion = data?.emotion || {};
+  const score = assessment.stress_score;
+
+  let stressMatch = null;
+  if (sample.expected_stress && typeof score === "number") {
+    const predStress = score >= 50.0 ? "stress" : "normal";
+    stressMatch = predStress === sample.expected_stress;
+  }
+
+  let emoMatch = null;
+  if (sample.expected_emotion && emotion.label) {
+    emoMatch = String(emotion.label).toLowerCase() === String(sample.expected_emotion).toLowerCase();
+  }
+
+  return { stressMatch, emoMatch };
+}
+
+function createBadgeEl(text, variant = "neutral") {
+  const span = document.createElement("span");
+  span.className = `badge ${variant}`;
+  span.textContent = text;
+  return span;
+}
+
+function updateSuiteRowResultCells(tr, sample) {
+  const tdStress = tr.querySelector(".cell-stress");
+  const tdEmotion = tr.querySelector(".cell-emotion");
+  const tdVerdict = tr.querySelector(".cell-verdict");
+  const viewBtn = tr.querySelector(".btn-view-result");
+  if (!tdStress || !tdEmotion || !tdVerdict) return;
+
+  tdStress.replaceChildren();
+  tdEmotion.replaceChildren();
+  tdVerdict.replaceChildren();
+  tr.classList.remove("row-running", "row-pass", "row-fail");
+
+  const entry = suiteResultsMap.get(sample.id);
+  if (!entry) {
+    tdStress.textContent = "--";
+    tdEmotion.textContent = "--";
+    tdVerdict.textContent = "Chưa test";
+    if (viewBtn) viewBtn.disabled = true;
+    return;
+  }
+
+  if (entry.running) {
+    tr.classList.add("row-running");
+    tdStress.textContent = "Đang chạy...";
+    tdEmotion.textContent = "Đang chạy...";
+    tdVerdict.appendChild(createBadgeEl("⏳ Đang test", "verified"));
+    if (viewBtn) viewBtn.disabled = true;
+    return;
+  }
+
+  if (entry.error) {
+    tr.classList.add("row-fail");
+    tdStress.textContent = "Lỗi";
+    tdEmotion.textContent = "--";
+    tdVerdict.appendChild(createBadgeEl(`✕ ${entry.error}`, "danger"));
+    if (viewBtn) viewBtn.disabled = true;
+    return;
+  }
+
+  const data = entry.data;
+  const a = data.assessment || {};
+  const em = data.emotion || {};
+  const scoreStr = typeof a.stress_score === "number" ? `${a.stress_score.toFixed(1)}` : "--";
+  const stStatus = a.status || "UNKNOWN";
+  const stressVariant =
+    stStatus === "HIGH_STRESS" ? "danger" : stStatus === "MODERATE_STRESS" ? "warning" : "calm";
+  tdStress.appendChild(createBadgeEl(`${stStatus} (${scoreStr})`, stressVariant));
+
+  if (em.label) {
+    const emoConf = typeof em.confidence === "number" ? `${(em.confidence * 100).toFixed(0)}%` : "";
+    const emoName = EMO_SHORT_VN[em.label] || em.label;
+    tdEmotion.appendChild(createBadgeEl(`${emoName} ${emoConf}`, "neutral"));
+  } else {
+    tdEmotion.textContent = "--";
+  }
+
+  const verdictParts = [];
+  let overallPass = true;
+  if (entry.stressMatch !== null) {
+    verdictParts.push(entry.stressMatch ? "Stress ✓" : "Stress ✗");
+    if (!entry.stressMatch) overallPass = false;
+  }
+  if (entry.emoMatch !== null) {
+    verdictParts.push(entry.emoMatch ? "Cảm xúc ✓" : "Cảm xúc ✗");
+    if (!entry.emoMatch) overallPass = false;
+  }
+  if (verdictParts.length === 0) {
+    tdVerdict.appendChild(createBadgeEl("Đã chạy", "verified"));
+  } else {
+    tr.classList.add(overallPass ? "row-pass" : "row-fail");
+    tdVerdict.appendChild(createBadgeEl(verdictParts.join(" · "), overallPass ? "calm" : "danger"));
+  }
+
+  if (viewBtn) viewBtn.disabled = false;
+}
+
+async function previewSuiteSample(sample) {
+  const base = getBaseUrl();
+  setMessage(`Đang tải mẫu thử ${sample.name}...`);
+  try {
+    const res = await fetch(`${base}${sample.url}`, { headers: getAuthHeaders() });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const blob = await res.blob();
+    const safeName = `${sample.id}.wav`;
+    currentFile = new File([blob], safeName, { type: "audio/wav" });
+    setAudioSource(currentFile);
+    if (sample.is_baseline && !userInput.value.trim()) {
+      userInput.value = "user_phuoc";
+    }
+    setMessage(
+      sample.is_baseline
+        ? `Đã nạp mẫu Baseline: ${sample.name}. Bấm "Đăng ký Baseline" để lưu hồ sơ giọng nền.`
+        : `Đã nạp mẫu thử: ${sample.name}. Bạn có thể nghe lại hoặc bấm "Phân tích Audio".`
+    );
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  } catch (err) {
+    setMessage(`Lỗi tải mẫu thử: ${err.message}`, true);
+  }
+}
+
+async function runSingleSuiteSample(sample, renderImmediately = false) {
+  suiteResultsMap.set(sample.id, { running: true });
+  const existingRow = suiteTbody?.querySelector(`tr[data-sample-id="${CSS.escape(sample.id)}"]`);
+  if (existingRow) updateSuiteRowResultCells(existingRow, sample);
+
+  const formData = new FormData();
+  const uid = userInput?.value.trim();
+  if (uid) formData.append("user_id", uid);
+  if (!uid && identifyCheckbox?.checked) formData.append("identify_speaker", "true");
+
+  try {
+    const base = getBaseUrl();
+    const res = await fetch(`${base}/api/v1/analyze-sample/${encodeURIComponent(sample.id)}`, {
+      method: "POST",
+      headers: getAuthHeaders(),
+      body: formData,
+    });
+    const data = await res.json();
+    if (!res.ok) {
+      throw new Error(data.detail || `HTTP ${res.status}`);
+    }
+    const { stressMatch, emoMatch } = evaluateSampleMatch(sample, data);
+    suiteResultsMap.set(sample.id, { data, stressMatch, emoMatch, error: null, running: false });
+    if (existingRow) updateSuiteRowResultCells(existingRow, sample);
+    if (renderImmediately) {
+      renderResult(data);
+    }
+    return { ok: true, stressMatch, emoMatch, data };
+  } catch (err) {
+    suiteResultsMap.set(sample.id, { error: err.message, running: false });
+    if (existingRow) updateSuiteRowResultCells(existingRow, sample);
+    return { ok: false, error: err.message };
+  }
+}
+
+function renderSuiteTable() {
+  if (!suiteTbody) return;
+  suiteTbody.replaceChildren();
+
+  if (suiteFilteredSamples.length === 0) {
+    const tr = document.createElement("tr");
+    const td = document.createElement("td");
+    td.colSpan = 8;
+    td.style.textAlign = "center";
+    td.style.padding = "24px";
+    td.style.color = "#64748b";
+    td.textContent = "Không có mẫu thử nào phù hợp với bộ lọc hiện tại.";
+    tr.appendChild(td);
+    suiteTbody.appendChild(tr);
+    updateSuiteSelectionUI();
+    return;
+  }
+
+  const fragment = document.createDocumentFragment();
+  for (const sample of suiteFilteredSamples) {
+    const tr = document.createElement("tr");
+    tr.setAttribute("data-sample-id", sample.id);
+
+    // 1. Checkbox
+    const tdCheck = document.createElement("td");
+    tdCheck.className = "col-check";
+    const cb = document.createElement("input");
+    cb.type = "checkbox";
+    cb.className = "suite-row-checkbox";
+    cb.checked = suiteSelectedIds.has(sample.id);
+    cb.setAttribute("aria-label", `Chọn mẫu ${sample.name}`);
+    cb.addEventListener("change", () => {
+      if (cb.checked) {
+        suiteSelectedIds.add(sample.id);
+      } else {
+        suiteSelectedIds.delete(sample.id);
+      }
+      updateSuiteSelectionUI();
+    });
+    tdCheck.appendChild(cb);
+
+    // 2. Name + metadata pills
+    const tdName = document.createElement("td");
+    const nameDiv = document.createElement("div");
+    nameDiv.className = "suite-sample-name";
+    nameDiv.textContent = sample.name;
+    const metaDiv = document.createElement("div");
+    metaDiv.className = "suite-sample-meta";
+    const catPill = document.createElement("span");
+    catPill.className = `suite-cat-pill ${sample.language || ""}`;
+    catPill.textContent = sample.category_label || sample.category;
+    metaDiv.appendChild(catPill);
+    if (sample.speaker_id) {
+      const spkSpan = document.createElement("span");
+      spkSpan.textContent = sample.speaker_id;
+      metaDiv.appendChild(spkSpan);
+    }
+    if (sample.is_baseline) {
+      const basePill = document.createElement("span");
+      basePill.className = "suite-cat-pill vi";
+      basePill.textContent = "BASELINE";
+      metaDiv.appendChild(basePill);
+    }
+    tdName.append(nameDiv, metaDiv);
+
+    // 3. Ground Truth labels
+    const tdGt = document.createElement("td");
+    const gtWrap = document.createElement("div");
+    gtWrap.className = "suite-gt-badges";
+    if (sample.expected_stress) {
+      const stressLabel = sample.expected_stress === "stress" ? "STRESS" : "NORMAL";
+      gtWrap.appendChild(
+        createBadgeEl(stressLabel, sample.expected_stress === "stress" ? "danger" : "calm")
+      );
+    }
+    if (sample.expected_emotion) {
+      const emoLabel = EMO_SHORT_VN[sample.expected_emotion] || sample.expected_emotion;
+      gtWrap.appendChild(createBadgeEl(emoLabel, "neutral"));
+    }
+    tdGt.appendChild(gtWrap);
+
+    // 4. Duration
+    const tdDur = document.createElement("td");
+    tdDur.textContent = typeof sample.duration === "number" ? `${sample.duration.toFixed(1)}s` : "--";
+
+    // 5-7. Result cells
+    const tdStress = document.createElement("td");
+    tdStress.className = "cell-stress";
+    const tdEmotion = document.createElement("td");
+    tdEmotion.className = "cell-emotion";
+    const tdVerdict = document.createElement("td");
+    tdVerdict.className = "cell-verdict";
+
+    // 8. Row actions
+    const tdActions = document.createElement("td");
+    const actWrap = document.createElement("div");
+    actWrap.className = "suite-row-actions";
+
+    const btnPlay = document.createElement("button");
+    btnPlay.type = "button";
+    btnPlay.className = "suite-action-btn";
+    btnPlay.textContent = "🎧 Nghe";
+    btnPlay.title = "Nạp vào trình phát âm thanh phía trên";
+    btnPlay.addEventListener("click", () => previewSuiteSample(sample));
+
+    const btnRunOne = document.createElement("button");
+    btnRunOne.type = "button";
+    btnRunOne.className = "suite-action-btn";
+    btnRunOne.textContent = "▶ Test";
+    btnRunOne.title = "Chạy phân tích nhanh mẫu này";
+    btnRunOne.addEventListener("click", async () => {
+      if (suiteIsRunning) return;
+      btnRunOne.disabled = true;
+      await runSingleSuiteSample(sample, true);
+      btnRunOne.disabled = false;
+    });
+
+    const btnView = document.createElement("button");
+    btnView.type = "button";
+    btnView.className = "suite-action-btn btn-view-result";
+    btnView.textContent = "🔍 Xem";
+    btnView.title = "Xem chi tiết Gauge, Cảm xúc, XAI & Âm học";
+    btnView.disabled = true;
+    btnView.addEventListener("click", () => {
+      const entry = suiteResultsMap.get(sample.id);
+      if (entry?.data) {
+        renderResult(entry.data);
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+    });
+
+    actWrap.append(btnPlay, btnRunOne, btnView);
+    tdActions.appendChild(actWrap);
+
+    tr.append(tdCheck, tdName, tdGt, tdDur, tdStress, tdEmotion, tdVerdict, tdActions);
+    updateSuiteRowResultCells(tr, sample);
+    fragment.appendChild(tr);
+  }
+
+  suiteTbody.appendChild(fragment);
+  updateSuiteSelectionUI();
+}
+
+function applySuiteFilters() {
+  const cat = suiteCategorySelect?.value || "all";
+  const lbl = (suiteLabelSelect?.value || "all").toLowerCase();
+  const q = (suiteSearchInput?.value || "").trim().toLowerCase();
+
+  suiteFilteredSamples = suiteAllSamples.filter((s) => {
+    if (cat !== "all" && s.category !== cat) return false;
+    if (lbl !== "all") {
+      if (lbl === "normal" || lbl === "stress") {
+        if (s.expected_stress !== lbl) return false;
+      } else if (["neu", "ang", "hap", "sad"].includes(lbl)) {
+        if (s.expected_emotion !== lbl) return false;
+      }
+    }
+    if (q) {
+      const hay = `${s.id} ${s.name} ${s.speaker_id || ""} ${s.sub_label || ""} ${s.category_label || ""}`.toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
+
+  setSuiteStatus(
+    `Đang hiển thị ${suiteFilteredSamples.length} / ${suiteAllSamples.length} mẫu thử. Tích chọn các mẫu muốn test rồi nhấn "Chạy Test".`
+  );
+  renderSuiteTable();
+}
+
+async function loadAllSuiteSamples() {
+  if (!suiteTbody) return;
+  setSuiteStatus("Đang tải danh sách tất cả mẫu thử từ API...");
+  if (suiteTotalBadge) suiteTotalBadge.textContent = "Đang tải...";
+
+  try {
+    const base = getBaseUrl();
+    const res = await fetch(`${base}/api/v1/samples`, { headers: getAuthHeaders() });
+    const data = await res.json();
+    if (!res.ok) {
+      throw new Error(data.detail || `HTTP ${res.status}`);
+    }
+
+    suiteAllSamples = Array.isArray(data.samples) ? data.samples : [];
+    const categories = Array.isArray(data.categories) ? data.categories : [];
+
+    if (suiteTotalBadge) {
+      suiteTotalBadge.textContent = `${suiteAllSamples.length} mẫu thử`;
+      suiteTotalBadge.className = "badge verified";
+    }
+
+    if (suiteCategorySelect) {
+      const prevCat = suiteCategorySelect.value;
+      suiteCategorySelect.replaceChildren();
+      const optAll = document.createElement("option");
+      optAll.value = "all";
+      optAll.textContent = `Tất cả nguồn dữ liệu (${suiteAllSamples.length})`;
+      suiteCategorySelect.appendChild(optAll);
+      for (const c of categories) {
+        const opt = document.createElement("option");
+        opt.value = c.id;
+        opt.textContent = `${c.label} (${c.count})`;
+        suiteCategorySelect.appendChild(opt);
+      }
+      if ([...suiteCategorySelect.options].some((o) => o.value === prevCat)) {
+        suiteCategorySelect.value = prevCat;
+      }
+    }
+
+    applySuiteFilters();
+  } catch (err) {
+    if (suiteTotalBadge) {
+      suiteTotalBadge.textContent = "Lỗi tải mẫu";
+      suiteTotalBadge.className = "badge danger";
+    }
+    setSuiteStatus(`Không thể tải danh sách mẫu thử: ${err.message}`, true);
+  }
+}
+
+// Selection & Filter events
+suiteCategorySelect?.addEventListener("change", applySuiteFilters);
+suiteLabelSelect?.addEventListener("change", applySuiteFilters);
+suiteSearchInput?.addEventListener("input", applySuiteFilters);
+suiteReloadBtn?.addEventListener("click", loadAllSuiteSamples);
+
+suiteSelectAllCheckbox?.addEventListener("change", () => {
+  const checked = suiteSelectAllCheckbox.checked;
+  for (const s of suiteFilteredSamples) {
+    if (checked) {
+      suiteSelectedIds.add(s.id);
+    } else {
+      suiteSelectedIds.delete(s.id);
+    }
+  }
+  renderSuiteTable();
+});
+
+suiteSelect10Btn?.addEventListener("click", () => {
+  let added = 0;
+  for (const s of suiteFilteredSamples) {
+    if (s.is_baseline) continue;
+    if (!suiteSelectedIds.has(s.id)) {
+      suiteSelectedIds.add(s.id);
+      added += 1;
+      if (added >= 10) break;
+    }
+  }
+  renderSuiteTable();
+});
+
+suiteClearSelectionBtn?.addEventListener("click", () => {
+  suiteSelectedIds.clear();
+  renderSuiteTable();
+});
+
+suiteStopBtn?.addEventListener("click", () => {
+  suiteStopRequested = true;
+  suiteStopBtn.disabled = true;
+  if (suiteProgressText) {
+    suiteProgressText.textContent = "Đang dừng sau mẫu hiện tại...";
+  }
+});
+
+suiteRunBtn?.addEventListener("click", async () => {
+  if (suiteIsRunning || suiteSelectedIds.size === 0) return;
+
+  const queue = suiteAllSamples.filter((s) => suiteSelectedIds.has(s.id));
+  if (queue.length === 0) return;
+
+  suiteIsRunning = true;
+  suiteStopRequested = false;
+  updateSuiteSelectionUI();
+  suiteStopBtn?.classList.remove("hidden");
+  if (suiteStopBtn) suiteStopBtn.disabled = false;
+  suiteSummary?.classList.remove("hidden");
+
+  let done = 0;
+  let stressCorrect = 0;
+  let stressTotal = 0;
+  let emoCorrect = 0;
+  let emoTotal = 0;
+  let errors = 0;
+
+  const updateSummaryStats = () => {
+    const pct = queue.length > 0 ? Math.round((done / queue.length) * 100) : 0;
+    if (suiteProgressBar) suiteProgressBar.style.width = `${pct}%`;
+    if (suiteStatDone) suiteStatDone.textContent = `${done} / ${queue.length}`;
+    if (suiteStatStress) {
+      suiteStatStress.textContent =
+        stressTotal > 0 ? `${stressCorrect}/${stressTotal} (${((stressCorrect / stressTotal) * 100).toFixed(1)}%)` : "--";
+    }
+    if (suiteStatEmotion) {
+      suiteStatEmotion.textContent =
+        emoTotal > 0 ? `${emoCorrect}/${emoTotal} (${((emoCorrect / emoTotal) * 100).toFixed(1)}%)` : "--";
+    }
+    if (suiteStatErrors) suiteStatErrors.textContent = String(errors);
+  };
+
+  updateSummaryStats();
+
+  for (const sample of queue) {
+    if (suiteStopRequested) break;
+    if (suiteProgressText) {
+      suiteProgressText.textContent = `Đang kiểm thử ${done + 1} / ${queue.length}: ${sample.name}...`;
+    }
+    const outcome = await runSingleSuiteSample(sample, true);
+    done += 1;
+    if (!outcome.ok) {
+      errors += 1;
+    } else {
+      if (outcome.stressMatch !== null) {
+        stressTotal += 1;
+        if (outcome.stressMatch) stressCorrect += 1;
+      }
+      if (outcome.emoMatch !== null) {
+        emoTotal += 1;
+        if (outcome.emoMatch) emoCorrect += 1;
+      }
+    }
+    updateSummaryStats();
+  }
+
+  suiteIsRunning = false;
+  suiteStopBtn?.classList.add("hidden");
+  updateSuiteSelectionUI();
+  if (suiteProgressText) {
+    suiteProgressText.textContent = suiteStopRequested
+      ? `Đã dừng kiểm thử (${done}/${queue.length} mẫu hoàn tất).`
+      : `Hoàn tất kiểm thử ${done}/${queue.length} mẫu! Bấm "🔍 Xem" trên từng dòng để xem chi tiết.`;
+  }
+});
+
+apiInput.addEventListener("change", () => {
+  checkHealth();
+  loadAllSuiteSamples();
+});
+apiKeyInput?.addEventListener("change", () => {
+  checkHealth();
+  loadAllSuiteSamples();
+});
 
 // Initial boot
 checkHealth();
+loadAllSuiteSamples();

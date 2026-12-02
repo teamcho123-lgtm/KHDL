@@ -350,59 +350,257 @@ async def analyze_stress(
         _remove_temp(tmp_path)
 
 
-@app.get("/api/v1/samples", dependencies=[Depends(verify_api_access)])
-def list_samples():
-    """List available demo audio samples."""
-    sample_candidates = [
+def _infer_expected_stress_from_emotion(emo: Optional[str]) -> Optional[str]:
+    if not emo:
+        return None
+    e = str(emo).strip().lower()
+    if e in ("neu", "neutral", "calm", "hap", "happy"):
+        return "normal"
+    if e in ("ang", "angry", "sad", "fearful", "disgust"):
+        return "stress"
+    return None
+
+
+def _build_sample_catalog() -> tuple[list[dict], dict[str, dict]]:
+    """Build a safe, whitelisted catalog of all available labeled test audio samples on disk."""
+    root = Path(__file__).resolve().parents[1]
+    data_root = (root / "data").resolve()
+    samples: list[dict] = []
+    by_id: dict[str, dict] = {}
+
+    def _register(entry: dict, full_path: Path):
+        try:
+            resolved = full_path.resolve()
+            resolved.relative_to(data_root)
+        except Exception:
+            return
+        if not resolved.is_file():
+            return
+        sid = entry["id"]
+        if sid in by_id:
+            return
+        entry = {
+            **entry,
+            "url": f"/api/v1/sample-audio/{sid}",
+            "_abs_path": str(resolved),
+        }
+        by_id[sid] = entry
+        samples.append(entry)
+
+    # 1. Quick Demo Samples (RAVDESS) - preserve original IDs for backward compatibility
+    demo_candidates = [
         {
             "id": "calm_male",
             "name": "Nam - Bình tĩnh (Actor 01 Calm)",
             "path": "data/raw/RAVDESS/Actor_01/03-01-02-01-01-01-01.wav",
+            "category": "demo",
+            "category_label": "Demo nhanh (RAVDESS)",
+            "language": "en",
             "expected": "CALM",
+            "expected_stress": "normal",
+            "expected_emotion": "neu",
+            "duration": 3.5,
         },
         {
             "id": "angry_male",
             "name": "Nam - Giận dữ (Actor 01 Angry)",
             "path": "data/raw/RAVDESS/Actor_01/03-01-05-01-02-01-01.wav",
+            "category": "demo",
+            "category_label": "Demo nhanh (RAVDESS)",
+            "language": "en",
             "expected": "HIGH_STRESS",
+            "expected_stress": "stress",
+            "expected_emotion": "ang",
+            "duration": 3.8,
         },
         {
             "id": "fearful_female",
             "name": "Nữ - Sợ hãi (Actor 02 Fearful)",
             "path": "data/raw/RAVDESS/Actor_02/03-01-06-01-01-01-02.wav",
+            "category": "demo",
+            "category_label": "Demo nhanh (RAVDESS)",
+            "language": "en",
             "expected": "HIGH_STRESS",
+            "expected_stress": "stress",
+            "expected_emotion": None,
+            "duration": 3.6,
         },
     ]
-    root = Path(__file__).resolve().parents[1]
-    available = []
-    for s in sample_candidates:
-        full_path = root / s["path"]
-        if full_path.is_file():
-            available.append({
-                "id": s["id"],
-                "name": s["name"],
-                "expected": s["expected"],
-                "url": f"/api/v1/sample-audio/{s['id']}",
-            })
-    return {"samples": available}
+    for s in demo_candidates:
+        rel = s.pop("path")
+        _register(s, root / rel)
+
+    # 2. Bilingual Test Set (ViSEC Vietnamese Test + RAVDESS English Test)
+    test_manifest_candidates = [
+        root / "data" / "manifests_emotion_bilingual" / "test.json",
+        root / "data" / "manifests_visec_emotion" / "test.json",
+        root / "data" / "manifests_visec" / "test.json",
+    ]
+    loaded_manifest_path = next((p for p in test_manifest_candidates if p.is_file()), None)
+    if loaded_manifest_path is not None:
+        try:
+            with loaded_manifest_path.open("r", encoding="utf-8") as f:
+                tm = json.load(f)
+            emo_map_short = {"neutral": "neu", "angry": "ang", "happy": "hap", "sad": "sad"}
+            for utt_id, item in tm.items():
+                wav_rel = item.get("wav", "")
+                raw_emo = str(item.get("emotion_label", "")).lower()
+                short_emo = emo_map_short.get(raw_emo, raw_emo or None)
+                exp_stress = item.get("stress_label") or _infer_expected_stress_from_emotion(short_emo)
+                dataset_tag = str(item.get("dataset", "visec" if "visec" in utt_id else "ravdess")).lower()
+                if dataset_tag == "ravdess":
+                    cat = "ravdess_test"
+                    cat_label = "RAVDESS Test Set (EN)"
+                    lang = "en"
+                    sid = f"ravdess__{utt_id}"
+                else:
+                    cat = "visec_test"
+                    cat_label = "ViSEC Test Set (VI)"
+                    lang = "vi"
+                    sid = f"visec__{utt_id}"
+                exp_status = "HIGH_STRESS" if exp_stress == "stress" else "CALM"
+                _register(
+                    {
+                        "id": sid,
+                        "name": f"{utt_id} [{short_emo or exp_stress}]",
+                        "category": cat,
+                        "category_label": cat_label,
+                        "language": lang,
+                        "expected": exp_status,
+                        "expected_stress": exp_stress,
+                        "expected_emotion": short_emo,
+                        "speaker_id": item.get("speaker_id"),
+                        "duration": item.get("duration"),
+                    },
+                    root / wav_rel,
+                )
+        except Exception:
+            logger.warning("Could not load test manifest %s", loaded_manifest_path)
+
+    # 4. User-contributed live microphone benchmark samples (if any)
+    bench_manifest = root / "data" / "collected_benchmark" / "benchmark_manifest.json"
+    if bench_manifest.is_file():
+        try:
+            with bench_manifest.open("r", encoding="utf-8") as f:
+                bm = json.load(f)
+            if isinstance(bm, dict):
+                for sid_raw, item in bm.items():
+                    wav_rel = item.get("wav") or item.get("path", "")
+                    gt = str(item.get("ground_truth", "")).lower()
+                    exp_stress = "normal" if gt in ("normal", "calm", "happy") else "stress"
+                    emo_short = {"calm": "neu", "normal": "neu", "angry": "ang", "happy": "hap", "sad": "sad"}.get(gt)
+                    _register(
+                        {
+                            "id": f"bench__{sid_raw}",
+                            "name": f"{sid_raw} ({gt})",
+                            "category": "collected",
+                            "category_label": "Mẫu Thu Trực Tiếp (Benchmark)",
+                            "language": "vi",
+                            "expected": "CALM" if exp_stress == "normal" else "HIGH_STRESS",
+                            "expected_stress": exp_stress,
+                            "expected_emotion": emo_short,
+                            "duration": item.get("duration"),
+                        },
+                        root / wav_rel,
+                    )
+        except Exception:
+            logger.warning("Could not load collected_benchmark manifest")
+
+    return samples, by_id
+
+
+@app.get("/api/v1/samples", dependencies=[Depends(verify_api_access)])
+def list_samples(
+    category: Optional[str] = None,
+    label: Optional[str] = None,
+    q: Optional[str] = None,
+):
+    """List all available labeled test audio samples with optional filtering."""
+    all_samples, _ = _build_sample_catalog()
+
+    cat_counts: dict[str, dict] = {}
+    for s in all_samples:
+        c = s["category"]
+        if c not in cat_counts:
+            cat_counts[c] = {"id": c, "label": s["category_label"], "count": 0}
+        cat_counts[c]["count"] += 1
+
+    filtered = []
+    q_low = q.strip().lower() if q else ""
+    label_low = label.strip().lower() if label else ""
+
+    for s in all_samples:
+        if category and category != "all" and s["category"] != category:
+            continue
+        if label_low and label_low != "all":
+            if label_low in ("normal", "stress"):
+                if s.get("expected_stress") != label_low:
+                    continue
+            elif label_low in ("neu", "ang", "hap", "sad"):
+                if s.get("expected_emotion") != label_low:
+                    continue
+            elif str(s.get("sub_label", "")).lower() != label_low:
+                continue
+        if q_low:
+            hay = f"{s['id']} {s['name']} {s.get('speaker_id', '')} {s.get('sub_label', '')}".lower()
+            if q_low not in hay:
+                continue
+        public_item = {k: v for k, v in s.items() if not k.startswith("_")}
+        filtered.append(public_item)
+
+    return {
+        "total": len(filtered),
+        "total_all": len(all_samples),
+        "categories": list(cat_counts.values()),
+        "samples": filtered,
+    }
 
 
 @app.get("/api/v1/sample-audio/{sample_id}", dependencies=[Depends(verify_api_access)])
 def get_sample_audio(sample_id: str):
-    """Retrieve demo audio sample by ID."""
-    root = Path(__file__).resolve().parents[1]
-    mapping = {
-        "calm_male": "data/raw/RAVDESS/Actor_01/03-01-02-01-01-01-01.wav",
-        "angry_male": "data/raw/RAVDESS/Actor_01/03-01-05-01-02-01-01.wav",
-        "fearful_female": "data/raw/RAVDESS/Actor_02/03-01-06-01-01-01-02.wav",
-    }
-    rel_path = mapping.get(sample_id)
-    if not rel_path:
+    """Retrieve a whitelisted test audio sample by ID."""
+    _, by_id = _build_sample_catalog()
+    item = by_id.get(sample_id)
+    if not item:
         raise HTTPException(status_code=404, detail="Sample not found")
-    full_path = root / rel_path
+    full_path = Path(item["_abs_path"])
     if not full_path.is_file():
         raise HTTPException(status_code=404, detail="Sample file not found on disk")
     return FileResponse(str(full_path), media_type="audio/wav")
+
+
+@app.post("/api/v1/analyze-sample/{sample_id}", dependencies=[Depends(verify_api_access)])
+async def analyze_sample_by_id(
+    sample_id: str,
+    user_id: Optional[str] = Form(None),
+    identify_speaker: bool = Form(False),
+):
+    """Run inference directly on a whitelisted test sample without re-uploading bytes."""
+    if pipeline is None:
+        raise HTTPException(status_code=503, detail="Pipeline not initialized")
+
+    _, by_id = _build_sample_catalog()
+    item = by_id.get(sample_id)
+    if not item:
+        raise HTTPException(status_code=404, detail="Sample not found")
+
+    try:
+        result = await _run_bounded_inference(
+            pipeline.analyze,
+            audio_path=item["_abs_path"],
+            user_id=user_id,
+            verify_speaker=bool(user_id),
+            identify_speaker=bool(identify_speaker and not user_id),
+        )
+        result["sample_meta"] = {k: v for k, v in item.items() if not k.startswith("_")}
+        return result
+    except (FileNotFoundError, ValueError) as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
+    except HTTPException:
+        raise
+    except Exception as exc:
+        logger.exception("Sample analysis failed for %s", sample_id)
+        raise HTTPException(status_code=500, detail="Sample analysis failed") from exc
 
 
 ALLOWED_GROUND_TRUTH = {"normal", "stress", "calm", "angry", "fearful", "happy", "sad"}

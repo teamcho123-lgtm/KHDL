@@ -1,4 +1,4 @@
-"""Vietnamese & Bilingual 4-class Speech Emotion Classifier (Wav2Vec2 + Acoustic Physics).
+"""Vietnamese & Bilingual 4-class Speech Emotion Classifier (PA1 Weighted-Attentive + Legacy Support).
 
 Predicts the 4 canonical dashboard emotions:
   - neu (neutral)
@@ -6,11 +6,12 @@ Predicts the 4 canonical dashboard emotions:
   - hap (happy)
   - sad (sad)
 
-Supports both:
-  1. End-to-end GPU fine-tuned checkpoints (unfrozen Wav2Vec2 + EmotionMLPHead, normalizing
-     only the 7D auxiliary acoustic+energy features via `aux_mean`/`aux_std`).
-  2. Legacy frozen-backbone checkpoints (normalizing the full concatenated vector via
-     `feat_mean`/`feat_std`).
+Supports all 3 checkpoint formats seamlessly:
+  1. PA1 GPU fine-tuned checkpoints (`arch == 'hf_weighted_attentive'`): HF backbone (XLSR-53 /
+     WavLM / Wav2Vec2) + WeightedLayerSum across all hidden states + AttentiveStatisticsPooling +
+     ResidualAudioHead, reconstructed completely offline from embedded `encoder_config`.
+  2. Previous SpeechBrain Wav2Vec2 fine-tuned checkpoints (`wav2vec2_state_dict` + `aux_only`).
+  3. Legacy frozen-backbone CPU checkpoints (`feat_mean` / `feat_std`).
 """
 
 import os
@@ -20,6 +21,8 @@ import numpy as np
 import torch
 import torch.nn as nn
 from speechbrain.integrations.huggingface.wav2vec2 import Wav2Vec2
+
+from src.audio_backbone import build_pa1_model_from_payload, compute_energy_features
 
 
 EMOTION_LABELS: List[str] = ["neu", "ang", "hap", "sad"]
@@ -35,7 +38,7 @@ RAW_TO_SHORT_EMOTION: Dict[str, str] = {
 
 
 class EmotionMLPHead(nn.Module):
-    """Regularized residual MLP head for 4-class speech emotion classification."""
+    """Regularized residual MLP head (kept for backward compatibility with legacy checkpoints)."""
 
     def __init__(self, input_dim: int = 1543, num_classes: int = 4, dropout: float = 0.50):
         super().__init__()
@@ -54,24 +57,6 @@ class EmotionMLPHead(nn.Module):
         return 0.7 * self.linear_skip(h) + 0.3 * self.mlp(h)
 
 
-def compute_energy_features(waveform: torch.Tensor, sample_rate: int = 16000) -> np.ndarray:
-    """Compute 2D frame-level log-RMS energy statistics [mean_log_rms, std_log_rms]."""
-    y = waveform.detach().cpu().float().numpy().ravel()
-    if y.size == 0:
-        return np.zeros(2, dtype=np.float32)
-    frame_len = max(1, int(0.025 * sample_rate))
-    hop_len = max(1, int(0.010 * sample_rate))
-    if y.size <= frame_len:
-        rms = np.array([float(np.sqrt(np.mean(y ** 2)))], dtype=np.float32)
-    else:
-        num_frames = 1 + (y.size - frame_len) // hop_len
-        idx = np.arange(frame_len)[None, :] + (np.arange(num_frames) * hop_len)[:, None]
-        frames = y[idx]
-        rms = np.sqrt(np.mean(frames ** 2, axis=1) + 1e-12).astype(np.float32)
-    log_rms = np.log10(np.maximum(rms, 1e-6))
-    return np.array([float(np.mean(log_rms)), float(np.std(log_rms))], dtype=np.float32)
-
-
 def masked_mean_std_pool(features: torch.Tensor, wav_lens: torch.Tensor) -> torch.Tensor:
     """Compute masked temporal mean and std pooling over Wav2Vec2 hidden states [B, T, D] -> [B, 2D]."""
     bsz, max_t, _ = features.shape
@@ -88,7 +73,7 @@ def masked_mean_std_pool(features: torch.Tensor, wav_lens: torch.Tensor) -> torc
 
 
 class VietnameseEmotionModel:
-    """Inference wrapper supporting both end-to-end fine-tuned and frozen emotion checkpoints."""
+    """Inference wrapper supporting PA1 Weighted-Attentive GPU and legacy emotion checkpoints."""
 
     def __init__(
         self,
@@ -102,24 +87,39 @@ class VietnameseEmotionModel:
         self.device = torch.device(device)
         payload = torch.load(checkpoint_path, map_location=self.device, weights_only=False)
 
+        self.arch: str = str(payload.get("arch", "legacy_sb"))
         self.wav2vec2_hub: str = payload["wav2vec2_hub"]
         self.labels: List[str] = list(payload["labels"])
-        self.input_dim: int = int(payload["input_dim"])
         self.model_name: str = str(payload.get("model_name", "visec_vietnamese_wav2vec2"))
+
+        self.pa1_model = None
+        self.wav2vec2 = None
+        self.head = None
+        self.aux_mean = None
+        self.aux_std = None
+        self.feat_mean = None
+        self.feat_std = None
+
+        if self.arch == "hf_weighted_attentive":
+            self.pa1_model = build_pa1_model_from_payload(payload, self.device)
+            self.aux_mean = np.asarray(payload["aux_mean"], dtype=np.float32)
+            self.aux_std = np.asarray(payload["aux_std"], dtype=np.float32)
+            self.aux_std[self.aux_std < 1e-6] = 1.0
+            self.norm_mode = "aux_only"
+            return
+
+        # Legacy SpeechBrain Wav2Vec2 checkpoints
+        self.input_dim: int = int(payload["input_dim"])
         self.norm_mode: str = str(payload.get("norm_mode", "full"))
 
         if self.norm_mode == "aux_only":
             self.aux_mean = np.asarray(payload["aux_mean"], dtype=np.float32)
             self.aux_std = np.asarray(payload["aux_std"], dtype=np.float32)
             self.aux_std[self.aux_std < 1e-6] = 1.0
-            self.feat_mean = None
-            self.feat_std = None
         else:
             self.feat_mean = np.asarray(payload["feat_mean"], dtype=np.float32)
             self.feat_std = np.asarray(payload["feat_std"], dtype=np.float32)
             self.feat_std[self.feat_std < 1e-6] = 1.0
-            self.aux_mean = None
-            self.aux_std = None
 
         save_dir = wav2vec2_save_path or os.path.join(
             os.path.dirname(os.path.abspath(checkpoint_path)), "wav2vec2_cache"
@@ -133,7 +133,6 @@ class VietnameseEmotionModel:
             freeze_feature_extractor=True,
         ).to(self.device)
 
-        # Load fine-tuned Wav2Vec2 weights if saved by GPU end-to-end training
         if "wav2vec2_state_dict" in payload and payload["wav2vec2_state_dict"] is not None:
             self.wav2vec2.load_state_dict(payload["wav2vec2_state_dict"], strict=True)
         self.wav2vec2.eval()
@@ -159,28 +158,6 @@ class VietnameseEmotionModel:
         if total_samples == 0:
             raise ValueError("Cannot run VietnameseEmotionModel on an empty waveform")
 
-        max_chunk = int(sample_rate * 30)
-        min_tail = int(sample_rate * 1)
-        if total_samples > max_chunk:
-            raw_chunks = [wav[i : i + max_chunk] for i in range(0, total_samples, max_chunk)]
-            if len(raw_chunks) > 1 and raw_chunks[-1].numel() < min_tail:
-                raw_chunks[-2] = torch.cat((raw_chunks[-2], raw_chunks[-1]), dim=0)
-                raw_chunks.pop()
-            pooled_chunks = []
-            weights = []
-            for chunk in raw_chunks:
-                lens = torch.ones(1, dtype=torch.float32, device=self.device)
-                feats = self.wav2vec2(chunk.unsqueeze(0), lens)
-                pooled_chunks.append(masked_mean_std_pool(feats, lens))
-                weights.append(float(chunk.numel()))
-            w_t = torch.tensor(weights, dtype=torch.float32, device=self.device)
-            w_t = (w_t / w_t.sum()).view(-1, 1, 1)
-            w2v_vec = (torch.stack(pooled_chunks, dim=0) * w_t).sum(dim=0).squeeze(0).cpu().numpy()
-        else:
-            lens = torch.ones(1, dtype=torch.float32, device=self.device)
-            feats = self.wav2vec2(wav.unsqueeze(0), lens)
-            w2v_vec = masked_mean_std_pool(feats, lens).squeeze(0).cpu().numpy()
-
         if acoustic_features is None:
             ac_vec = np.zeros(5, dtype=np.float32)
         else:
@@ -188,16 +165,58 @@ class VietnameseEmotionModel:
         energy_vec = compute_energy_features(wav, sample_rate=sample_rate)
         aux_vec = np.concatenate([ac_vec, energy_vec], axis=0).astype(np.float32)
 
-        if self.norm_mode == "aux_only" and self.aux_mean is not None and self.aux_std is not None:
-            aux_norm = (aux_vec - self.aux_mean) / self.aux_std
-            full_vec = np.concatenate([w2v_vec.astype(np.float32), aux_norm], axis=0)
-            x = torch.from_numpy(full_vec).unsqueeze(0).to(self.device)
+        max_chunk = int(sample_rate * 30)
+        min_tail = int(sample_rate * 1)
+        if total_samples > max_chunk:
+            raw_chunks = [wav[i : i + max_chunk] for i in range(0, total_samples, max_chunk)]
+            if len(raw_chunks) > 1 and raw_chunks[-1].numel() < min_tail:
+                raw_chunks[-2] = torch.cat((raw_chunks[-2], raw_chunks[-1]), dim=0)
+                raw_chunks.pop()
         else:
-            full_vec = np.concatenate([w2v_vec.astype(np.float32), aux_vec], axis=0)
-            norm_vec = (full_vec - self.feat_mean) / self.feat_std
-            x = torch.from_numpy(norm_vec).unsqueeze(0).to(self.device)
+            raw_chunks = [wav]
 
-        logits = self.head(x)
+        if self.pa1_model is not None:
+            pooled_chunks = []
+            weights = []
+            for chunk in raw_chunks:
+                lens = torch.ones(1, dtype=torch.float32, device=self.device)
+                pooled_chunks.append(self.pa1_model.extract_pooled(chunk.unsqueeze(0), lens))
+                weights.append(float(chunk.numel()))
+            if len(pooled_chunks) == 1:
+                pooled = pooled_chunks[0]
+            else:
+                w_t = torch.tensor(weights, dtype=torch.float32, device=self.device)
+                w_t = (w_t / w_t.sum()).view(-1, 1, 1)
+                pooled = (torch.stack(pooled_chunks, dim=0) * w_t).sum(dim=0)
+
+            aux_norm = (aux_vec - self.aux_mean) / self.aux_std
+            aux_t = torch.from_numpy(aux_norm).unsqueeze(0).to(self.device)
+            logits = self.pa1_model.head(torch.cat((pooled, aux_t), dim=-1))
+        else:
+            pooled_chunks = []
+            weights = []
+            for chunk in raw_chunks:
+                lens = torch.ones(1, dtype=torch.float32, device=self.device)
+                feats = self.wav2vec2(chunk.unsqueeze(0), lens)
+                pooled_chunks.append(masked_mean_std_pool(feats, lens))
+                weights.append(float(chunk.numel()))
+            if len(pooled_chunks) == 1:
+                w2v_vec = pooled_chunks[0].squeeze(0).cpu().numpy()
+            else:
+                w_t = torch.tensor(weights, dtype=torch.float32, device=self.device)
+                w_t = (w_t / w_t.sum()).view(-1, 1, 1)
+                w2v_vec = (torch.stack(pooled_chunks, dim=0) * w_t).sum(dim=0).squeeze(0).cpu().numpy()
+
+            if self.norm_mode == "aux_only" and self.aux_mean is not None and self.aux_std is not None:
+                aux_norm = (aux_vec - self.aux_mean) / self.aux_std
+                full_vec = np.concatenate([w2v_vec.astype(np.float32), aux_norm], axis=0)
+                x = torch.from_numpy(full_vec).unsqueeze(0).to(self.device)
+            else:
+                full_vec = np.concatenate([w2v_vec.astype(np.float32), aux_vec], axis=0)
+                norm_vec = (full_vec - self.feat_mean) / self.feat_std
+                x = torch.from_numpy(norm_vec).unsqueeze(0).to(self.device)
+            logits = self.head(x)
+
         probs = torch.softmax(logits, dim=-1)[0].cpu().numpy()
         best_idx = int(np.argmax(probs))
 
