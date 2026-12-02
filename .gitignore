@@ -13,12 +13,16 @@ __pycache__/
 /data/raw/
 /data/manifests/
 /data/manifests_visec/
+/data/manifests_multimodal_bilingual/
 /data/baseline_profiles/
 /data/collected_benchmark/
 /data/user_test_100/
 
 # Training checkpoints, logs, and evaluation output.
 /results/
+/visec_gpu_checkpoint/
+/visec_gpu_checkpoint.zip
+/multimodal_bilingual_gpu_checkpoint.zip
 
 # Graphify
 graphify-out/

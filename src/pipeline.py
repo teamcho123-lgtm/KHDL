@@ -19,6 +19,7 @@ import yaml
 from src.acoustic_extractor import AcousticExtractor
 from src.emotion_model import VietnameseEmotionModel
 from src.enhancer import AudioEnhancer
+from src.multimodal_model import MultimodalEmotionStressModel
 from src.speaker_calibrator import SpeakerCalibrator
 from src.stress_model import BilingualStressModel, StressModel
 
@@ -41,6 +42,8 @@ class StressAnalysisPipeline:
         emotion_hub: str = "speechbrain/emotion-recognition-wav2vec2-IEMOCAP",
         emotion_savedir: str = "pretrained_models/emotion-recognition-wav2vec2-IEMOCAP",
         enable_emotion: bool = True,
+        multimodal_checkpoint_path: Optional[str] = None,
+        enable_multimodal_asr: bool = True,
         emotion_pa1_checkpoint_path: Optional[str] = None,
         emotion_gpu_checkpoint_path: Optional[str] = None,
         emotion_checkpoint_path: Optional[str] = None,
@@ -85,10 +88,40 @@ class StressAnalysisPipeline:
         self.acoustic_extractor = AcousticExtractor()
 
         self.enable_emotion = bool(enable_emotion)
+        self.multimodal_model: Optional[MultimodalEmotionStressModel] = None
+        self.multimodal_load_error: Optional[str] = None
         self.emotion_model = None
         self.emotion_backend: Optional[str] = None
         self.emotion_load_error = None
-        if self.enable_emotion:
+        self.stress_model = None
+        self.stress_load_error = None
+
+        stress_hint = f"{stress_hparams or ''} {stress_checkpoint_dir or ''}".lower()
+        self.stress_dataset_label = (
+            "ViSEC Tiếng Việt" if "visec" in stress_hint else "RAVDESS"
+        )
+
+        # Priority 0: Unified Multimodal Whisper Audio + XLM-R Text + 7D Acoustic model
+        if multimodal_checkpoint_path and os.path.isfile(multimodal_checkpoint_path):
+            try:
+                self.multimodal_model = MultimodalEmotionStressModel(
+                    checkpoint_path=multimodal_checkpoint_path,
+                    device=self.device,
+                    enable_asr=bool(enable_multimodal_asr),
+                )
+                self.stress_model = self.multimodal_model
+                self.stress_dataset_label = "Đa phương thức Audio + Văn bản (Whisper + XLM-R GPU)"
+                if self.enable_emotion:
+                    self.emotion_model = self.multimodal_model
+                    self.emotion_backend = self.multimodal_model.model_name
+            except Exception as exc:
+                self.multimodal_load_error = str(exc)
+                logger.exception(
+                    "Could not load multimodal checkpoint %s; falling back to separate emotion/stress models",
+                    multimodal_checkpoint_path,
+                )
+
+        if self.enable_emotion and self.emotion_model is None:
             for candidate_ckpt in (
                 emotion_pa1_checkpoint_path,
                 emotion_gpu_checkpoint_path,
@@ -134,13 +167,7 @@ class StressAnalysisPipeline:
                     self.emotion_load_error = str(exc)
                     logger.exception("Could not load the configured emotion model")
 
-        self.stress_model = None
-        self.stress_load_error = None
-        stress_hint = f"{stress_hparams or ''} {stress_checkpoint_dir or ''}".lower()
-        self.stress_dataset_label = (
-            "ViSEC Tiếng Việt" if "visec" in stress_hint else "RAVDESS"
-        )
-        if stress_pa1_checkpoint_path and os.path.isfile(stress_pa1_checkpoint_path):
+        if self.stress_model is None and stress_pa1_checkpoint_path and os.path.isfile(stress_pa1_checkpoint_path):
             try:
                 self.stress_model = BilingualStressModel(
                     checkpoint_path=stress_pa1_checkpoint_path,
@@ -192,6 +219,8 @@ class StressAnalysisPipeline:
             emotion_hub=config.get("emotion_hub"),
             emotion_savedir=path_value("emotion_savedir"),
             enable_emotion=config.get("enable_emotion", True),
+            multimodal_checkpoint_path=path_value("multimodal_checkpoint_path"),
+            enable_multimodal_asr=config.get("enable_multimodal_asr", True),
             emotion_pa1_checkpoint_path=path_value("emotion_pa1_checkpoint_path"),
             emotion_gpu_checkpoint_path=path_value("emotion_gpu_checkpoint_path"),
             emotion_checkpoint_path=path_value("emotion_checkpoint_path"),
@@ -636,7 +665,23 @@ class StressAnalysisPipeline:
                 )
 
             emotion = None
-            if self.emotion_model is not None:
+            transcript: Optional[str] = None
+            mm_prediction: Optional[Dict[str, Any]] = None
+            if self.multimodal_model is not None:
+                try:
+                    mm_res = self.multimodal_model.predict_multimodal(
+                        waveform,
+                        acoustic_features=feature_vec,
+                        sample_rate=self.sample_rate,
+                    )
+                    if self.enable_emotion:
+                        emotion = mm_res.get("emotion")
+                    mm_prediction = mm_res.get("stress")
+                    raw_transcript = (mm_res.get("transcript") or "").strip()
+                    transcript = raw_transcript if raw_transcript else None
+                except Exception:
+                    logger.exception("Multimodal inference failed for request %s", request_id)
+            elif self.emotion_model is not None:
                 try:
                     emotion = self._classify_emotion(
                         effective_wav,
@@ -650,6 +695,10 @@ class StressAnalysisPipeline:
                 baseline = None
 
             explanations = []
+            if transcript:
+                explanations.append(
+                    f'Nội dung lời nói nhận diện (Whisper ASR): "{transcript}"'
+                )
             breakdown = {}
             z_scores = []
             metric_specs = [
@@ -713,8 +762,12 @@ class StressAnalysisPipeline:
                 )
 
             if self.stress_model is not None and quality["all_valid"] and feature_vec is not None:
-                prediction = self.stress_model.predict(
-                    waveform, feature_vec, sample_rate=self.sample_rate
+                prediction = (
+                    mm_prediction
+                    if (mm_prediction is not None and self.stress_model is self.multimodal_model)
+                    else self.stress_model.predict(
+                        waveform, feature_vec, sample_rate=self.sample_rate
+                    )
                 )
                 model_score = prediction["stress_probability"] * 100.0
                 confidence = round(prediction["confidence"], 3)
@@ -905,6 +958,7 @@ class StressAnalysisPipeline:
                 "processing_time_ms": int((time.time() - start_time) * 1000),
                 "speaker": speaker_info,
                 "emotion": emotion,
+                "transcript": transcript,
                 "assessment": {
                     "status": status,
                     "stress_score": stress_score,

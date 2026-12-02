@@ -472,7 +472,9 @@ function renderResult(data) {
   // Dominant Emotion & Active Emotion Backend Caption
   const emotionModelCaption = document.querySelector("#emotion-model-caption");
   if (emotionModelCaption) {
-    if (emotion.model === "bilingual_emotion_pa1_gpu") {
+    if (emotion.model === "multimodal_whisper_xlmr_gpu") {
+      emotionModelCaption.textContent = "NHẬN DIỆN CẢM XÚC CHÍNH (ĐA PHƯƠNG THỨC WHISPER + XLM-R GPU)";
+    } else if (emotion.model === "bilingual_emotion_pa1_gpu") {
       emotionModelCaption.textContent = "NHẬN DIỆN CẢM XÚC CHÍNH (PA1 SONG NGỮ VISEC + RAVDESS GPU)";
     } else if (emotion.model === "bilingual_visec_ravdess_gpu") {
       emotionModelCaption.textContent = "NHẬN DIỆN CẢM XÚC CHÍNH (SONG NGỮ VISEC + RAVDESS GPU)";
@@ -522,7 +524,10 @@ function renderResult(data) {
       const alert = document.createElement("div");
       let icon = "🔍";
       let typeClass = "info";
-      if (expText.includes("ổn định") || expText.includes("điều chỉnh giảm")) {
+      if (expText.includes("Nội dung lời nói nhận diện")) {
+        icon = "📝";
+        typeClass = "info";
+      } else if (expText.includes("ổn định") || expText.includes("điều chỉnh giảm")) {
         icon = "🛡️";
         typeClass = "safeguard";
       } else if (expText.includes("vượt ngưỡng") || expText.includes("tăng vọt") || expText.includes("không đủ")) {
