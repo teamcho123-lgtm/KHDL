@@ -1,0 +1,63 @@
+{
+  "source_audio": "/home/phuoc/Downloads/1K7H9FU95_4DGCSB.aac",
+  "speaker_id": "user_phuoc",
+  "language": "vi",
+  "seed": 2026,
+  "sample_rate": 16000,
+  "total_samples": 100,
+  "baseline_file": "data/user_test_100/baseline_calm.wav",
+  "baseline_segment_sec": [
+    0.8,
+    17.0
+  ],
+  "baseline_metrics": {
+    "f0_mean": 120.35,
+    "f0_std": 23.12,
+    "jitter_percent": 1.9242,
+    "shimmer_percent": 11.3704,
+    "hnr_db": 10.62
+  },
+  "source_utterances_used": 30,
+  "class_summary": {
+    "calm": {
+      "count": 25,
+      "f0_mean_avg": 126.75,
+      "f0_std_avg": 17.39,
+      "jitter_avg": 1.64,
+      "shimmer_avg": 10.459,
+      "hnr_avg": 10.74,
+      "similarity_avg": 0.698,
+      "similarity_min": 0.552
+    },
+    "neutral": {
+      "count": 25,
+      "f0_mean_avg": 127.54,
+      "f0_std_avg": 15.51,
+      "jitter_avg": 1.353,
+      "shimmer_avg": 9.979,
+      "hnr_avg": 11.32,
+      "similarity_avg": 0.683,
+      "similarity_min": 0.55
+    },
+    "moderate_stress": {
+      "count": 25,
+      "f0_mean_avg": 142.34,
+      "f0_std_avg": 22.87,
+      "jitter_avg": 1.987,
+      "shimmer_avg": 12.871,
+      "hnr_avg": 9.83,
+      "similarity_avg": 0.581,
+      "similarity_min": 0.5
+    },
+    "high_stress": {
+      "count": 25,
+      "f0_mean_avg": 151.74,
+      "f0_std_avg": 24.98,
+      "jitter_avg": 2.697,
+      "shimmer_avg": 14.075,
+      "hnr_avg": 8.91,
+      "similarity_avg": 0.49,
+      "similarity_min": 0.406
+    }
+  }
+}

@@ -5,24 +5,22 @@ __pycache__/
 .env.*
 !.env.example
 
+# Archives
+*.zip
+
 # Downloaded model weights and Hugging Face cache.
 /pretrained_models/
 /wav2vec2_checkpoints/
 
-# Datasets, generated manifests, and user voice profiles.
-/data/raw/
-/data/manifests/
-/data/manifests_visec/
-/data/manifests_multimodal_bilingual/
+# Large binary dataset archives/caches and private biometric user voice profiles.
+/data/raw/ViSEC/data/
+/data/raw/ViSEC/.cache/
 /data/baseline_profiles/
-/data/collected_benchmark/
-/data/user_test_100/
 
-# Training checkpoints, logs, and evaluation output.
+# Training checkpoints, logs, and evaluation output (>100MB weights).
 /results/
 /visec_gpu_checkpoint/
-/visec_gpu_checkpoint.zip
-/multimodal_bilingual_gpu_checkpoint.zip
+/emotion_bilingual_gpu_checkpoint(1)/
 
 # Graphify
 graphify-out/

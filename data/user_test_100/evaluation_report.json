@@ -1,0 +1,157 @@
+{
+  "uncalibrated": {
+    "accuracy": 0.75,
+    "macro_f1": 0.7498,
+    "normal_recall": 0.78,
+    "stress_recall": 0.72,
+    "confusion_matrix": [
+      [
+        39,
+        11
+      ],
+      [
+        14,
+        36
+      ]
+    ],
+    "by_sub": {
+      "calm": {
+        "count": 25,
+        "acc": 0.72,
+        "avg_score": 45.5,
+        "verified_count": 0,
+        "status_counts": {
+          "CALM": 18,
+          "HIGH_STRESS": 7
+        },
+        "emotions": {
+          "hap": 25
+        }
+      },
+      "neutral": {
+        "count": 25,
+        "acc": 0.84,
+        "avg_score": 39.8,
+        "verified_count": 0,
+        "status_counts": {
+          "CALM": 21,
+          "HIGH_STRESS": 4
+        },
+        "emotions": {
+          "hap": 24,
+          "sad": 1
+        }
+      },
+      "moderate_stress": {
+        "count": 25,
+        "acc": 0.48,
+        "avg_score": 48.5,
+        "verified_count": 0,
+        "status_counts": {
+          "HIGH_STRESS": 10,
+          "MODERATE_STRESS": 2,
+          "CALM": 13
+        },
+        "emotions": {
+          "hap": 21,
+          "neu": 3,
+          "sad": 1
+        }
+      },
+      "high_stress": {
+        "count": 25,
+        "acc": 0.96,
+        "avg_score": 69.7,
+        "verified_count": 0,
+        "status_counts": {
+          "MODERATE_STRESS": 10,
+          "HIGH_STRESS": 14,
+          "CALM": 1
+        },
+        "emotions": {
+          "sad": 4,
+          "hap": 17,
+          "ang": 2,
+          "neu": 2
+        }
+      }
+    }
+  },
+  "calibrated": {
+    "accuracy": 0.75,
+    "macro_f1": 0.736,
+    "normal_recall": 0.98,
+    "stress_recall": 0.52,
+    "confusion_matrix": [
+      [
+        49,
+        1
+      ],
+      [
+        24,
+        26
+      ]
+    ],
+    "by_sub": {
+      "calm": {
+        "count": 25,
+        "acc": 0.96,
+        "avg_score": 20.3,
+        "verified_count": 25,
+        "status_counts": {
+          "CALM": 24,
+          "HIGH_STRESS": 1
+        },
+        "emotions": {
+          "hap": 25
+        }
+      },
+      "neutral": {
+        "count": 25,
+        "acc": 1.0,
+        "avg_score": 16.2,
+        "verified_count": 25,
+        "status_counts": {
+          "CALM": 25
+        },
+        "emotions": {
+          "hap": 24,
+          "sad": 1
+        }
+      },
+      "moderate_stress": {
+        "count": 25,
+        "acc": 0.12,
+        "avg_score": 25.7,
+        "verified_count": 25,
+        "status_counts": {
+          "CALM": 22,
+          "HIGH_STRESS": 2,
+          "MODERATE_STRESS": 1
+        },
+        "emotions": {
+          "hap": 21,
+          "neu": 3,
+          "sad": 1
+        }
+      },
+      "high_stress": {
+        "count": 25,
+        "acc": 0.92,
+        "avg_score": 66.2,
+        "verified_count": 9,
+        "status_counts": {
+          "MODERATE_STRESS": 13,
+          "HIGH_STRESS": 10,
+          "CALM": 2
+        },
+        "emotions": {
+          "sad": 4,
+          "hap": 17,
+          "ang": 2,
+          "neu": 2
+        }
+      }
+    }
+  }
+}

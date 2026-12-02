@@ -1,0 +1,7106 @@
+{
+  "visec_008_neutral_00010": {
+    "wav": "data/raw/ViSEC/wav/visec_008_neutral_00010.wav",
+    "duration": 1.6,
+    "speaker_id": "visec_spk_008",
+    "emotion_label": "neutral",
+    "accent": "south",
+    "gender": "female",
+    "acoustic_phys": [
+      299.45001220703125,
+      43.27000045776367,
+      1.3016999959945679,
+      7.600900173187256,
+      16.18000030517578
+    ],
+    "stress_label": "normal"
+  },
+  "visec_012_angry_00017": {
+    "wav": "data/raw/ViSEC/wav/visec_012_angry_00017.wav",
+    "duration": 6.66,
+    "speaker_id": "visec_spk_012",
+    "emotion_label": "angry",
+    "accent": "north",
+    "gender": "male",
+    "acoustic_phys": [
+      261.6400146484375,
+      101.77999877929688,
+      3.0004000663757324,
+      14.727100372314453,
+      7.079999923706055
+    ],
+    "stress_label": "stress"
+  },
+  "visec_015_neutral_00029": {
+    "wav": "data/raw/ViSEC/wav/visec_015_neutral_00029.wav",
+    "duration": 1.28,
+    "speaker_id": "visec_spk_015",
+    "emotion_label": "neutral",
+    "accent": "south",
+    "gender": "male",
+    "acoustic_phys": [
+      97.41000366210938,
+      14.329999923706055,
+      3.7446000576019287,
+      14.904899597167969,
+      7.989999771118164
+    ],
+    "stress_label": "normal"
+  },
+  "visec_012_angry_00036": {
+    "wav": "data/raw/ViSEC/wav/visec_012_angry_00036.wav",
+    "duration": 1.54,
+    "speaker_id": "visec_spk_012",
+    "emotion_label": "angry",
+    "accent": "north",
+    "gender": "male",
+    "acoustic_phys": [
+      162.42999267578125,
+      32.5099983215332,
+      1.960800051689148,
+      15.688699722290039,
+      7.789999961853027
+    ],
+    "stress_label": "stress"
+  },
+  "visec_003_angry_00043": {
+    "wav": "data/raw/ViSEC/wav/visec_003_angry_00043.wav",
+    "duration": 3.78,
+    "speaker_id": "visec_spk_003",
+    "emotion_label": "angry",
+    "accent": "north",
+    "gender": "female",
+    "acoustic_phys": [
+      295.6700134277344,
+      65.7300033569336,
+      1.926900029182434,
+      11.534899711608887,
+      9.399999618530273
+    ],
+    "stress_label": "stress"
+  },
+  "visec_022_angry_00050": {
+    "wav": "data/raw/ViSEC/wav/visec_022_angry_00050.wav",
+    "duration": 4.42,
+    "speaker_id": "visec_spk_022",
+    "emotion_label": "angry",
+    "accent": "north",
+    "gender": "female",
+    "acoustic_phys": [
+      324.2799987792969,
+      82.70999908447266,
+      2.399199962615967,
+      15.82800006866455,
+      7.170000076293945
+    ],
+    "stress_label": "stress"
+  },
+  "visec_015_neutral_00055": {
+    "wav": "data/raw/ViSEC/wav/visec_015_neutral_00055.wav",
+    "duration": 1.47,
+    "speaker_id": "visec_spk_015",
+    "emotion_label": "neutral",
+    "accent": "south",
+    "gender": "male",
+    "acoustic_phys": [
+      130.1300048828125,
+      34.470001220703125,
+      2.965399980545044,
+      17.803800582885742,
+      4.539999961853027
+    ],
+    "stress_label": "normal"
+  },
+  "visec_003_neutral_00059": {
+    "wav": "data/raw/ViSEC/wav/visec_003_neutral_00059.wav",
+    "duration": 3.58,
+    "speaker_id": "visec_spk_003",
+    "emotion_label": "neutral",
+    "accent": "north",
+    "gender": "female",
+    "acoustic_phys": [
+      192.07000732421875,
+      23.639999389648438,
+      1.8251999616622925,
+      9.699299812316895,
+      12.149999618530273
+    ],
+    "stress_label": "normal"
+  },
+  "visec_024_angry_00063": {
+    "wav": "data/raw/ViSEC/wav/visec_024_angry_00063.wav",
+    "duration": 1.79,
+    "speaker_id": "visec_spk_024",
+    "emotion_label": "angry",
+    "accent": "south",
+    "gender": "male",
+    "acoustic_phys": [
+      221.17999267578125,
+      47.720001220703125,
+      2.4096999168395996,
+      10.614700317382812,
+      8.239999771118164
+    ],
+    "stress_label": "stress"
+  },
+  "visec_012_angry_00075": {
+    "wav": "data/raw/ViSEC/wav/visec_012_angry_00075.wav",
+    "duration": 2.37,
+    "speaker_id": "visec_spk_012",
+    "emotion_label": "angry",
+    "accent": "north",
+    "gender": "male",
+    "acoustic_phys": [
+      195.0,
+      76.30000305175781,
+      2.8747000694274902,
+      17.906200408935547,
+      5.659999847412109
+    ],
+    "stress_label": "stress"
+  },
+  "visec_022_angry_00084": {
+    "wav": "data/raw/ViSEC/wav/visec_022_angry_00084.wav",
+    "duration": 2.37,
+    "speaker_id": "visec_spk_022",
+    "emotion_label": "angry",
+    "accent": "north",
+    "gender": "female",
+    "acoustic_phys": [
+      357.79998779296875,
+      66.66999816894531,
+      2.3208999633789062,
+      13.52299976348877,
+      7.579999923706055
+    ],
+    "stress_label": "stress"
+  },
+  "visec_015_neutral_00094": {
+    "wav": "data/raw/ViSEC/wav/visec_015_neutral_00094.wav",
+    "duration": 1.15,
+    "speaker_id": "visec_spk_015",
+    "emotion_label": "neutral",
+    "accent": "south",
+    "gender": "male",
+    "acoustic_phys": [
+      107.88999938964844,
+      21.440000534057617,
+      2.303999900817871,
+      12.894000053405762,
+      6.980000019073486
+    ],
+    "stress_label": "normal"
+  },
+  "visec_015_neutral_00109": {
+    "wav": "data/raw/ViSEC/wav/visec_015_neutral_00109.wav",
+    "duration": 1.54,
+    "speaker_id": "visec_spk_015",
+    "emotion_label": "neutral",
+    "accent": "south",
+    "gender": "male",
+    "acoustic_phys": [
+      294.3599853515625,
+      212.83999633789062,
+      7.627699851989746,
+      25.636999130249023,
+      1.7200000286102295
+    ],
+    "stress_label": "normal"
+  },
+  "visec_015_neutral_00110": {
+    "wav": "data/raw/ViSEC/wav/visec_015_neutral_00110.wav",
+    "duration": 3.58,
+    "speaker_id": "visec_spk_015",
+    "emotion_label": "neutral",
+    "accent": "south",
+    "gender": "male",
+    "acoustic_phys": [
+      106.0199966430664,
+      14.510000228881836,
+      3.959700107574463,
+      18.283199310302734,
+      3.559999942779541
+    ],
+    "stress_label": "normal"
+  },
+  "visec_033_neutral_00114": {
+    "wav": "data/raw/ViSEC/wav/visec_033_neutral_00114.wav",
+    "duration": 8.0,
+    "speaker_id": "visec_spk_033",
+    "emotion_label": "neutral",
+    "accent": "mid",
+    "gender": "female",
+    "acoustic_phys": [
+      200.7899932861328,
+      75.94999694824219,
+      3.199399948120117,
+      13.106599807739258,
+      10.430000305175781
+    ],
+    "stress_label": "normal"
+  },
+  "visec_015_neutral_00125": {
+    "wav": "data/raw/ViSEC/wav/visec_015_neutral_00125.wav",
+    "duration": 2.37,
+    "speaker_id": "visec_spk_015",
+    "emotion_label": "neutral",
+    "accent": "south",
+    "gender": "male",
+    "acoustic_phys": [
+      151.14999389648438,
+      30.040000915527344,
+      2.344099998474121,
+      16.649200439453125,
+      5.239999771118164
+    ],
+    "stress_label": "normal"
+  },
+  "visec_012_angry_00134": {
+    "wav": "data/raw/ViSEC/wav/visec_012_angry_00134.wav",
+    "duration": 1.22,
+    "speaker_id": "visec_spk_012",
+    "emotion_label": "angry",
+    "accent": "north",
+    "gender": "male",
+    "acoustic_phys": [
+      305.55999755859375,
+      74.16000366210938,
+      1.5702999830245972,
+      13.100099563598633,
+      7.21999979019165
+    ],
+    "stress_label": "stress"
+  },
+  "visec_015_neutral_00137": {
+    "wav": "data/raw/ViSEC/wav/visec_015_neutral_00137.wav",
+    "duration": 2.05,
+    "speaker_id": "visec_spk_015",
+    "emotion_label": "neutral",
+    "accent": "south",
+    "gender": "male",
+    "acoustic_phys": [
+      124.43000030517578,
+      75.01000213623047,
+      3.8350000381469727,
+      16.77669906616211,
+      6.599999904632568
+    ],
+    "stress_label": "normal"
+  },
+  "visec_015_neutral_00139": {
+    "wav": "data/raw/ViSEC/wav/visec_015_neutral_00139.wav",
+    "duration": 1.41,
+    "speaker_id": "visec_spk_015",
+    "emotion_label": "neutral",
+    "accent": "south",
+    "gender": "male",
+    "acoustic_phys": [
+      298.94000244140625,
+      143.27999877929688,
+      4.446800231933594,
+      18.81999969482422,
+      7.920000076293945
+    ],
+    "stress_label": "normal"
+  },
+  "visec_015_neutral_00140": {
+    "wav": "data/raw/ViSEC/wav/visec_015_neutral_00140.wav",
+    "duration": 1.09,
+    "speaker_id": "visec_spk_015",
+    "emotion_label": "neutral",
+    "accent": "south",
+    "gender": "male",
+    "acoustic_phys": [
+      114.1500015258789,
+      16.290000915527344,
+      3.0255000591278076,
+      16.938400268554688,
+      5.269999980926514
+    ],
+    "stress_label": "normal"
+  },
+  "visec_012_neutral_00176": {
+    "wav": "data/raw/ViSEC/wav/visec_012_neutral_00176.wav",
+    "duration": 2.3,
+    "speaker_id": "visec_spk_012",
+    "emotion_label": "neutral",
+    "accent": "north",
+    "gender": "male",
+    "acoustic_phys": [
+      149.97000122070312,
+      73.4000015258789,
+      3.158400058746338,
+      17.555099487304688,
+      3.9800000190734863
+    ],
+    "stress_label": "normal"
+  },
+  "visec_015_neutral_00178": {
+    "wav": "data/raw/ViSEC/wav/visec_015_neutral_00178.wav",
+    "duration": 2.82,
+    "speaker_id": "visec_spk_015",
+    "emotion_label": "neutral",
+    "accent": "south",
+    "gender": "male",
+    "acoustic_phys": [
+      135.16000366210938,
+      21.56999969482422,
+      3.064300060272217,
+      15.526800155639648,
+      6.159999847412109
+    ],
+    "stress_label": "normal"
+  },
+  "visec_015_neutral_00183": {
+    "wav": "data/raw/ViSEC/wav/visec_015_neutral_00183.wav",
+    "duration": 3.2,
+    "speaker_id": "visec_spk_015",
+    "emotion_label": "neutral",
+    "accent": "south",
+    "gender": "male",
+    "acoustic_phys": [
+      126.58000183105469,
+      118.05000305175781,
+      3.9795000553131104,
+      20.54159927368164,
+      4.380000114440918
+    ],
+    "stress_label": "normal"
+  },
+  "visec_015_neutral_00206": {
+    "wav": "data/raw/ViSEC/wav/visec_015_neutral_00206.wav",
+    "duration": 1.66,
+    "speaker_id": "visec_spk_015",
+    "emotion_label": "neutral",
+    "accent": "south",
+    "gender": "male",
+    "acoustic_phys": [
+      141.6300048828125,
+      37.790000915527344,
+      4.025899887084961,
+      16.390499114990234,
+      3.2300000190734863
+    ],
+    "stress_label": "normal"
+  },
+  "visec_031_neutral_00215": {
+    "wav": "data/raw/ViSEC/wav/visec_031_neutral_00215.wav",
+    "duration": 1.09,
+    "speaker_id": "visec_spk_031",
+    "emotion_label": "neutral",
+    "accent": "north",
+    "gender": "female",
+    "acoustic_phys": [
+      190.3800048828125,
+      42.650001525878906,
+      2.7355000972747803,
+      8.359000205993652,
+      10.430000305175781
+    ],
+    "stress_label": "normal"
+  },
+  "visec_015_angry_00225": {
+    "wav": "data/raw/ViSEC/wav/visec_015_angry_00225.wav",
+    "duration": 4.03,
+    "speaker_id": "visec_spk_015",
+    "emotion_label": "angry",
+    "accent": "south",
+    "gender": "male",
+    "acoustic_phys": [
+      169.66000366210938,
+      39.900001525878906,
+      2.4693000316619873,
+      13.644599914550781,
+      6.820000171661377
+    ],
+    "stress_label": "stress"
+  },
+  "visec_003_neutral_00230": {
+    "wav": "data/raw/ViSEC/wav/visec_003_neutral_00230.wav",
+    "duration": 1.79,
+    "speaker_id": "visec_spk_003",
+    "emotion_label": "neutral",
+    "accent": "north",
+    "gender": "female",
+    "acoustic_phys": [
+      178.17999267578125,
+      33.2400016784668,
+      2.6140999794006348,
+      17.358699798583984,
+      6.019999980926514
+    ],
+    "stress_label": "normal"
+  },
+  "visec_057_neutral_00231": {
+    "wav": "data/raw/ViSEC/wav/visec_057_neutral_00231.wav",
+    "duration": 2.5,
+    "speaker_id": "visec_spk_057",
+    "emotion_label": "neutral",
+    "accent": "north",
+    "gender": "male",
+    "acoustic_phys": [
+      319.3999938964844,
+      182.97999572753906,
+      4.659299850463867,
+      23.30900001525879,
+      5.489999771118164
+    ],
+    "stress_label": "normal"
+  },
+  "visec_015_neutral_00234": {
+    "wav": "data/raw/ViSEC/wav/visec_015_neutral_00234.wav",
+    "duration": 1.6,
+    "speaker_id": "visec_spk_015",
+    "emotion_label": "neutral",
+    "accent": "south",
+    "gender": "male",
+    "acoustic_phys": [
+      90.44999694824219,
+      12.9399995803833,
+      2.851099967956543,
+      15.100899696350098,
+      4.909999847412109
+    ],
+    "stress_label": "normal"
+  },
+  "visec_063_neutral_00255": {
+    "wav": "data/raw/ViSEC/wav/visec_063_neutral_00255.wav",
+    "duration": 1.15,
+    "speaker_id": "visec_spk_063",
+    "emotion_label": "neutral",
+    "accent": "south",
+    "gender": "male",
+    "acoustic_phys": [
+      167.77999877929688,
+      76.9800033569336,
+      3.2750000953674316,
+      15.556300163269043,
+      7.239999771118164
+    ],
+    "stress_label": "normal"
+  },
+  "visec_015_neutral_00274": {
+    "wav": "data/raw/ViSEC/wav/visec_015_neutral_00274.wav",
+    "duration": 3.58,
+    "speaker_id": "visec_spk_015",
+    "emotion_label": "neutral",
+    "accent": "south",
+    "gender": "male",
+    "acoustic_phys": [
+      136.61000061035156,
+      57.529998779296875,
+      3.347100019454956,
+      15.103799819946289,
+      6.53000020980835
+    ],
+    "stress_label": "normal"
+  },
+  "visec_012_neutral_00280": {
+    "wav": "data/raw/ViSEC/wav/visec_012_neutral_00280.wav",
+    "duration": 1.66,
+    "speaker_id": "visec_spk_012",
+    "emotion_label": "neutral",
+    "accent": "north",
+    "gender": "male",
+    "acoustic_phys": [
+      144.77999877929688,
+      34.56999969482422,
+      3.6612000465393066,
+      15.650300025939941,
+      3.930000066757202
+    ],
+    "stress_label": "normal"
+  },
+  "visec_071_neutral_00313": {
+    "wav": "data/raw/ViSEC/wav/visec_071_neutral_00313.wav",
+    "duration": 2.3,
+    "speaker_id": "visec_spk_071",
+    "emotion_label": "neutral",
+    "accent": "south",
+    "gender": "female",
+    "acoustic_phys": [
+      178.0399932861328,
+      40.209999084472656,
+      2.7049999237060547,
+      13.006500244140625,
+      11.859999656677246
+    ],
+    "stress_label": "normal"
+  },
+  "visec_015_angry_00317": {
+    "wav": "data/raw/ViSEC/wav/visec_015_angry_00317.wav",
+    "duration": 1.79,
+    "speaker_id": "visec_spk_015",
+    "emotion_label": "angry",
+    "accent": "south",
+    "gender": "male",
+    "acoustic_phys": [
+      123.80000305175781,
+      20.829999923706055,
+      3.125,
+      20.108699798583984,
+      5.559999942779541
+    ],
+    "stress_label": "stress"
+  },
+  "visec_063_angry_00339": {
+    "wav": "data/raw/ViSEC/wav/visec_063_angry_00339.wav",
+    "duration": 1.09,
+    "speaker_id": "visec_spk_063",
+    "emotion_label": "angry",
+    "accent": "south",
+    "gender": "male",
+    "acoustic_phys": [
+      150.7100067138672,
+      13.119999885559082,
+      3.4342000484466553,
+      12.984600067138672,
+      7.329999923706055
+    ],
+    "stress_label": "stress"
+  },
+  "visec_078_neutral_00355": {
+    "wav": "data/raw/ViSEC/wav/visec_078_neutral_00355.wav",
+    "duration": 1.41,
+    "speaker_id": "visec_spk_078",
+    "emotion_label": "neutral",
+    "accent": "north",
+    "gender": "female",
+    "acoustic_phys": [
+      232.97999572753906,
+      19.59000015258789,
+      1.3243999481201172,
+      8.142000198364258,
+      15.989999771118164
+    ],
+    "stress_label": "normal"
+  },
+  "visec_063_neutral_00386": {
+    "wav": "data/raw/ViSEC/wav/visec_063_neutral_00386.wav",
+    "duration": 1.09,
+    "speaker_id": "visec_spk_063",
+    "emotion_label": "neutral",
+    "accent": "south",
+    "gender": "male",
+    "acoustic_phys": [
+      119.36000061035156,
+      22.670000076293945,
+      2.7367000579833984,
+      11.289600372314453,
+      8.850000381469727
+    ],
+    "stress_label": "normal"
+  },
+  "visec_015_neutral_00398": {
+    "wav": "data/raw/ViSEC/wav/visec_015_neutral_00398.wav",
+    "duration": 1.02,
+    "speaker_id": "visec_spk_015",
+    "emotion_label": "neutral",
+    "accent": "south",
+    "gender": "male",
+    "acoustic_phys": [
+      115.58999633789062,
+      89.11000061035156,
+      2.668600082397461,
+      16.470500946044922,
+      6.460000038146973
+    ],
+    "stress_label": "normal"
+  },
+  "visec_015_neutral_00414": {
+    "wav": "data/raw/ViSEC/wav/visec_015_neutral_00414.wav",
+    "duration": 1.09,
+    "speaker_id": "visec_spk_015",
+    "emotion_label": "neutral",
+    "accent": "south",
+    "gender": "male",
+    "acoustic_phys": [
+      153.8699951171875,
+      14.6899995803833,
+      3.6637001037597656,
+      16.034700393676758,
+      4.789999961853027
+    ],
+    "stress_label": "normal"
+  },
+  "visec_022_angry_00440": {
+    "wav": "data/raw/ViSEC/wav/visec_022_angry_00440.wav",
+    "duration": 2.69,
+    "speaker_id": "visec_spk_022",
+    "emotion_label": "angry",
+    "accent": "north",
+    "gender": "female",
+    "acoustic_phys": [
+      186.22999572753906,
+      114.12999725341797,
+      1.6394000053405762,
+      13.992899894714355,
+      9.550000190734863
+    ],
+    "stress_label": "stress"
+  },
+  "visec_063_angry_00464": {
+    "wav": "data/raw/ViSEC/wav/visec_063_angry_00464.wav",
+    "duration": 1.15,
+    "speaker_id": "visec_spk_063",
+    "emotion_label": "angry",
+    "accent": "south",
+    "gender": "male",
+    "acoustic_phys": [
+      161.77000427246094,
+      27.15999984741211,
+      5.005000114440918,
+      14.280400276184082,
+      7.760000228881836
+    ],
+    "stress_label": "stress"
+  },
+  "visec_015_angry_00467": {
+    "wav": "data/raw/ViSEC/wav/visec_015_angry_00467.wav",
+    "duration": 1.09,
+    "speaker_id": "visec_spk_015",
+    "emotion_label": "angry",
+    "accent": "south",
+    "gender": "male",
+    "acoustic_phys": [
+      181.64999389648438,
+      35.77000045776367,
+      2.9265999794006348,
+      16.476699829101562,
+      5.579999923706055
+    ],
+    "stress_label": "stress"
+  },
+  "visec_087_angry_00490": {
+    "wav": "data/raw/ViSEC/wav/visec_087_angry_00490.wav",
+    "duration": 3.2,
+    "speaker_id": "visec_spk_087",
+    "emotion_label": "angry",
+    "accent": "north",
+    "gender": "male",
+    "acoustic_phys": [
+      329.54998779296875,
+      98.02999877929688,
+      2.1105000972747803,
+      10.119799613952637,
+      14.0
+    ],
+    "stress_label": "stress"
+  },
+  "visec_012_angry_00493": {
+    "wav": "data/raw/ViSEC/wav/visec_012_angry_00493.wav",
+    "duration": 1.66,
+    "speaker_id": "visec_spk_012",
+    "emotion_label": "angry",
+    "accent": "north",
+    "gender": "male",
+    "acoustic_phys": [
+      291.07000732421875,
+      80.91999816894531,
+      3.3104000091552734,
+      12.922200202941895,
+      6.920000076293945
+    ],
+    "stress_label": "stress"
+  },
+  "visec_003_neutral_00518": {
+    "wav": "data/raw/ViSEC/wav/visec_003_neutral_00518.wav",
+    "duration": 3.01,
+    "speaker_id": "visec_spk_003",
+    "emotion_label": "neutral",
+    "accent": "north",
+    "gender": "female",
+    "acoustic_phys": [
+      208.72000122070312,
+      50.56999969482422,
+      1.9714000225067139,
+      10.194700241088867,
+      10.760000228881836
+    ],
+    "stress_label": "normal"
+  },
+  "visec_015_neutral_00571": {
+    "wav": "data/raw/ViSEC/wav/visec_015_neutral_00571.wav",
+    "duration": 1.6,
+    "speaker_id": "visec_spk_015",
+    "emotion_label": "neutral",
+    "accent": "mid",
+    "gender": "male",
+    "acoustic_phys": [
+      108.58999633789062,
+      16.110000610351562,
+      2.876499891281128,
+      15.992799758911133,
+      6.25
+    ],
+    "stress_label": "normal"
+  },
+  "visec_024_angry_00588": {
+    "wav": "data/raw/ViSEC/wav/visec_024_angry_00588.wav",
+    "duration": 1.15,
+    "speaker_id": "visec_spk_024",
+    "emotion_label": "angry",
+    "accent": "south",
+    "gender": "male",
+    "acoustic_phys": [
+      211.75,
+      37.75,
+      4.439599990844727,
+      11.8572998046875,
+      7.03000020980835
+    ],
+    "stress_label": "stress"
+  },
+  "visec_024_neutral_00600": {
+    "wav": "data/raw/ViSEC/wav/visec_024_neutral_00600.wav",
+    "duration": 1.73,
+    "speaker_id": "visec_spk_024",
+    "emotion_label": "neutral",
+    "accent": "south",
+    "gender": "male",
+    "acoustic_phys": [
+      184.64999389648438,
+      85.20999908447266,
+      3.4082000255584717,
+      12.800399780273438,
+      6.349999904632568
+    ],
+    "stress_label": "normal"
+  },
+  "visec_015_neutral_00608": {
+    "wav": "data/raw/ViSEC/wav/visec_015_neutral_00608.wav",
+    "duration": 1.6,
+    "speaker_id": "visec_spk_015",
+    "emotion_label": "neutral",
+    "accent": "south",
+    "gender": "male",
+    "acoustic_phys": [
+      193.92999267578125,
+      122.31999969482422,
+      3.0165998935699463,
+      17.948699951171875,
+      3.180000066757202
+    ],
+    "stress_label": "normal"
+  },
+  "visec_057_neutral_00658": {
+    "wav": "data/raw/ViSEC/wav/visec_057_neutral_00658.wav",
+    "duration": 1.66,
+    "speaker_id": "visec_spk_057",
+    "emotion_label": "neutral",
+    "accent": "north",
+    "gender": "male",
+    "acoustic_phys": [
+      141.41000366210938,
+      94.91000366210938,
+      5.143099784851074,
+      14.727499961853027,
+      5.679999828338623
+    ],
+    "stress_label": "normal"
+  },
+  "visec_015_neutral_00662": {
+    "wav": "data/raw/ViSEC/wav/visec_015_neutral_00662.wav",
+    "duration": 3.01,
+    "speaker_id": "visec_spk_015",
+    "emotion_label": "neutral",
+    "accent": "south",
+    "gender": "male",
+    "acoustic_phys": [
+      107.91999816894531,
+      49.25,
+      3.9934000968933105,
+      18.760900497436523,
+      3.680000066757202
+    ],
+    "stress_label": "normal"
+  },
+  "visec_015_angry_00692": {
+    "wav": "data/raw/ViSEC/wav/visec_015_angry_00692.wav",
+    "duration": 3.9,
+    "speaker_id": "visec_spk_015",
+    "emotion_label": "angry",
+    "accent": "south",
+    "gender": "male",
+    "acoustic_phys": [
+      153.69000244140625,
+      68.44999694824219,
+      2.860599994659424,
+      15.069999694824219,
+      6.150000095367432
+    ],
+    "stress_label": "stress"
+  },
+  "visec_024_angry_00700": {
+    "wav": "data/raw/ViSEC/wav/visec_024_angry_00700.wav",
+    "duration": 2.05,
+    "speaker_id": "visec_spk_024",
+    "emotion_label": "angry",
+    "accent": "south",
+    "gender": "male",
+    "acoustic_phys": [
+      179.42999267578125,
+      101.0999984741211,
+      3.912400007247925,
+      11.681099891662598,
+      2.609999895095825
+    ],
+    "stress_label": "stress"
+  },
+  "visec_012_angry_00706": {
+    "wav": "data/raw/ViSEC/wav/visec_012_angry_00706.wav",
+    "duration": 1.41,
+    "speaker_id": "visec_spk_012",
+    "emotion_label": "angry",
+    "accent": "north",
+    "gender": "male",
+    "acoustic_phys": [
+      323.07000732421875,
+      76.27999877929688,
+      1.7805999517440796,
+      9.558199882507324,
+      13.199999809265137
+    ],
+    "stress_label": "stress"
+  },
+  "visec_104_neutral_00713": {
+    "wav": "data/raw/ViSEC/wav/visec_104_neutral_00713.wav",
+    "duration": 2.82,
+    "speaker_id": "visec_spk_104",
+    "emotion_label": "neutral",
+    "accent": "north",
+    "gender": "female",
+    "acoustic_phys": [
+      216.1699981689453,
+      67.75,
+      1.867799997329712,
+      16.613100051879883,
+      5.159999847412109
+    ],
+    "stress_label": "normal"
+  },
+  "visec_012_angry_00758": {
+    "wav": "data/raw/ViSEC/wav/visec_012_angry_00758.wav",
+    "duration": 1.98,
+    "speaker_id": "visec_spk_012",
+    "emotion_label": "angry",
+    "accent": "north",
+    "gender": "male",
+    "acoustic_phys": [
+      291.8999938964844,
+      100.5199966430664,
+      2.9379000663757324,
+      15.719400405883789,
+      4.869999885559082
+    ],
+    "stress_label": "stress"
+  },
+  "visec_015_neutral_00769": {
+    "wav": "data/raw/ViSEC/wav/visec_015_neutral_00769.wav",
+    "duration": 1.15,
+    "speaker_id": "visec_spk_015",
+    "emotion_label": "neutral",
+    "accent": "south",
+    "gender": "male",
+    "acoustic_phys": [
+      142.33999633789062,
+      75.54000091552734,
+      4.335400104522705,
+      19.65049934387207,
+      3.180000066757202
+    ],
+    "stress_label": "normal"
+  },
+  "visec_024_angry_00802": {
+    "wav": "data/raw/ViSEC/wav/visec_024_angry_00802.wav",
+    "duration": 1.34,
+    "speaker_id": "visec_spk_024",
+    "emotion_label": "angry",
+    "accent": "south",
+    "gender": "male",
+    "acoustic_phys": [
+      135.75999450683594,
+      13.90999984741211,
+      2.483599901199341,
+      10.438599586486816,
+      8.470000267028809
+    ],
+    "stress_label": "stress"
+  },
+  "visec_057_neutral_00812": {
+    "wav": "data/raw/ViSEC/wav/visec_057_neutral_00812.wav",
+    "duration": 1.22,
+    "speaker_id": "visec_spk_057",
+    "emotion_label": "neutral",
+    "accent": "north",
+    "gender": "male",
+    "acoustic_phys": [
+      106.18000030517578,
+      19.979999542236328,
+      5.296000003814697,
+      19.102500915527344,
+      6.269999980926514
+    ],
+    "stress_label": "normal"
+  },
+  "visec_003_angry_00817": {
+    "wav": "data/raw/ViSEC/wav/visec_003_angry_00817.wav",
+    "duration": 3.97,
+    "speaker_id": "visec_spk_003",
+    "emotion_label": "angry",
+    "accent": "north",
+    "gender": "female",
+    "acoustic_phys": [
+      236.1699981689453,
+      74.26000213623047,
+      2.0139000415802,
+      8.815500259399414,
+      11.170000076293945
+    ],
+    "stress_label": "stress"
+  },
+  "visec_015_neutral_00877": {
+    "wav": "data/raw/ViSEC/wav/visec_015_neutral_00877.wav",
+    "duration": 1.02,
+    "speaker_id": "visec_spk_015",
+    "emotion_label": "neutral",
+    "accent": "south",
+    "gender": "male",
+    "acoustic_phys": [
+      88.75,
+      8.510000228881836,
+      3.524399995803833,
+      15.893600463867188,
+      5.650000095367432
+    ],
+    "stress_label": "normal"
+  },
+  "visec_015_neutral_00880": {
+    "wav": "data/raw/ViSEC/wav/visec_015_neutral_00880.wav",
+    "duration": 1.66,
+    "speaker_id": "visec_spk_015",
+    "emotion_label": "neutral",
+    "accent": "south",
+    "gender": "male",
+    "acoustic_phys": [
+      103.08000183105469,
+      11.539999961853027,
+      4.897500038146973,
+      17.108699798583984,
+      5.760000228881836
+    ],
+    "stress_label": "normal"
+  },
+  "visec_012_angry_00888": {
+    "wav": "data/raw/ViSEC/wav/visec_012_angry_00888.wav",
+    "duration": 2.82,
+    "speaker_id": "visec_spk_012",
+    "emotion_label": "angry",
+    "accent": "north",
+    "gender": "male",
+    "acoustic_phys": [
+      257.4599914550781,
+      71.58000183105469,
+      3.6298999786376953,
+      15.83549976348877,
+      6.510000228881836
+    ],
+    "stress_label": "stress"
+  },
+  "visec_012_angry_00917": {
+    "wav": "data/raw/ViSEC/wav/visec_012_angry_00917.wav",
+    "duration": 4.03,
+    "speaker_id": "visec_spk_012",
+    "emotion_label": "angry",
+    "accent": "north",
+    "gender": "male",
+    "acoustic_phys": [
+      217.50999450683594,
+      85.18000030517578,
+      2.6496999263763428,
+      15.732999801635742,
+      6.670000076293945
+    ],
+    "stress_label": "stress"
+  },
+  "visec_015_neutral_00922": {
+    "wav": "data/raw/ViSEC/wav/visec_015_neutral_00922.wav",
+    "duration": 1.98,
+    "speaker_id": "visec_spk_015",
+    "emotion_label": "neutral",
+    "accent": "south",
+    "gender": "male",
+    "acoustic_phys": [
+      133.91000366210938,
+      51.90999984741211,
+      3.1842000484466553,
+      14.382399559020996,
+      7.0
+    ],
+    "stress_label": "normal"
+  },
+  "visec_012_angry_00927": {
+    "wav": "data/raw/ViSEC/wav/visec_012_angry_00927.wav",
+    "duration": 3.2,
+    "speaker_id": "visec_spk_012",
+    "emotion_label": "angry",
+    "accent": "north",
+    "gender": "male",
+    "acoustic_phys": [
+      219.6999969482422,
+      66.4800033569336,
+      2.794300079345703,
+      15.400099754333496,
+      7.199999809265137
+    ],
+    "stress_label": "stress"
+  },
+  "visec_015_neutral_00929": {
+    "wav": "data/raw/ViSEC/wav/visec_015_neutral_00929.wav",
+    "duration": 1.98,
+    "speaker_id": "visec_spk_015",
+    "emotion_label": "neutral",
+    "accent": "south",
+    "gender": "male",
+    "acoustic_phys": [
+      126.63999938964844,
+      119.73999786376953,
+      1.7453999519348145,
+      12.649499893188477,
+      8.140000343322754
+    ],
+    "stress_label": "normal"
+  },
+  "visec_032_neutral_00941": {
+    "wav": "data/raw/ViSEC/wav/visec_032_neutral_00941.wav",
+    "duration": 2.43,
+    "speaker_id": "visec_spk_032",
+    "emotion_label": "neutral",
+    "accent": "south",
+    "gender": "female",
+    "acoustic_phys": [
+      176.1300048828125,
+      52.25,
+      2.0897998809814453,
+      17.618900299072266,
+      5.800000190734863
+    ],
+    "stress_label": "normal"
+  },
+  "visec_057_angry_00952": {
+    "wav": "data/raw/ViSEC/wav/visec_057_angry_00952.wav",
+    "duration": 1.6,
+    "speaker_id": "visec_spk_057",
+    "emotion_label": "angry",
+    "accent": "north",
+    "gender": "male",
+    "acoustic_phys": [
+      143.32000732421875,
+      15.369999885559082,
+      2.667099952697754,
+      7.486400127410889,
+      11.220000267028809
+    ],
+    "stress_label": "stress"
+  },
+  "visec_015_neutral_00959": {
+    "wav": "data/raw/ViSEC/wav/visec_015_neutral_00959.wav",
+    "duration": 3.97,
+    "speaker_id": "visec_spk_015",
+    "emotion_label": "neutral",
+    "accent": "south",
+    "gender": "male",
+    "acoustic_phys": [
+      151.13999938964844,
+      89.37000274658203,
+      3.1640000343322754,
+      15.566900253295898,
+      6.78000020980835
+    ],
+    "stress_label": "normal"
+  },
+  "visec_003_angry_00961": {
+    "wav": "data/raw/ViSEC/wav/visec_003_angry_00961.wav",
+    "duration": 1.41,
+    "speaker_id": "visec_spk_003",
+    "emotion_label": "angry",
+    "accent": "north",
+    "gender": "female",
+    "acoustic_phys": [
+      222.72999572753906,
+      94.36000061035156,
+      1.3956999778747559,
+      6.491700172424316,
+      10.470000267028809
+    ],
+    "stress_label": "stress"
+  },
+  "visec_022_angry_00963": {
+    "wav": "data/raw/ViSEC/wav/visec_022_angry_00963.wav",
+    "duration": 3.97,
+    "speaker_id": "visec_spk_022",
+    "emotion_label": "angry",
+    "accent": "north",
+    "gender": "female",
+    "acoustic_phys": [
+      307.5799865722656,
+      107.51000213623047,
+      1.6187000274658203,
+      11.768199920654297,
+      9.350000381469727
+    ],
+    "stress_label": "stress"
+  },
+  "visec_012_angry_00972": {
+    "wav": "data/raw/ViSEC/wav/visec_012_angry_00972.wav",
+    "duration": 2.5,
+    "speaker_id": "visec_spk_012",
+    "emotion_label": "angry",
+    "accent": "north",
+    "gender": "male",
+    "acoustic_phys": [
+      230.00999450683594,
+      99.45999908447266,
+      2.170300006866455,
+      13.443699836730957,
+      8.640000343322754
+    ],
+    "stress_label": "stress"
+  },
+  "visec_042_neutral_00973": {
+    "wav": "data/raw/ViSEC/wav/visec_042_neutral_00973.wav",
+    "duration": 3.2,
+    "speaker_id": "visec_spk_042",
+    "emotion_label": "neutral",
+    "accent": "south",
+    "gender": "female",
+    "acoustic_phys": [
+      153.9499969482422,
+      23.110000610351562,
+      2.0367000102996826,
+      12.075599670410156,
+      10.800000190734863
+    ],
+    "stress_label": "normal"
+  },
+  "visec_087_neutral_00993": {
+    "wav": "data/raw/ViSEC/wav/visec_087_neutral_00993.wav",
+    "duration": 1.79,
+    "speaker_id": "visec_spk_087",
+    "emotion_label": "neutral",
+    "accent": "north",
+    "gender": "male",
+    "acoustic_phys": [
+      273.79998779296875,
+      71.5,
+      3.57669997215271,
+      13.287699699401855,
+      10.489999771118164
+    ],
+    "stress_label": "normal"
+  },
+  "visec_003_neutral_01002": {
+    "wav": "data/raw/ViSEC/wav/visec_003_neutral_01002.wav",
+    "duration": 1.6,
+    "speaker_id": "visec_spk_003",
+    "emotion_label": "neutral",
+    "accent": "north",
+    "gender": "female",
+    "acoustic_phys": [
+      224.72000122070312,
+      34.380001068115234,
+      2.081700086593628,
+      8.959600448608398,
+      11.9399995803833
+    ],
+    "stress_label": "normal"
+  },
+  "visec_024_angry_01009": {
+    "wav": "data/raw/ViSEC/wav/visec_024_angry_01009.wav",
+    "duration": 1.28,
+    "speaker_id": "visec_spk_024",
+    "emotion_label": "angry",
+    "accent": "south",
+    "gender": "male",
+    "acoustic_phys": [
+      214.0500030517578,
+      76.25,
+      3.249799966812134,
+      9.280500411987305,
+      8.119999885559082
+    ],
+    "stress_label": "stress"
+  },
+  "visec_024_angry_01013": {
+    "wav": "data/raw/ViSEC/wav/visec_024_angry_01013.wav",
+    "duration": 1.22,
+    "speaker_id": "visec_spk_024",
+    "emotion_label": "angry",
+    "accent": "south",
+    "gender": "male",
+    "acoustic_phys": [
+      210.85000610351562,
+      35.38999938964844,
+      3.0464999675750732,
+      13.685199737548828,
+      6.630000114440918
+    ],
+    "stress_label": "stress"
+  },
+  "visec_057_neutral_01035": {
+    "wav": "data/raw/ViSEC/wav/visec_057_neutral_01035.wav",
+    "duration": 2.62,
+    "speaker_id": "visec_spk_057",
+    "emotion_label": "neutral",
+    "accent": "north",
+    "gender": "male",
+    "acoustic_phys": [
+      109.5199966430664,
+      20.540000915527344,
+      4.873799800872803,
+      10.693300247192383,
+      7.889999866485596
+    ],
+    "stress_label": "normal"
+  },
+  "visec_015_neutral_01049": {
+    "wav": "data/raw/ViSEC/wav/visec_015_neutral_01049.wav",
+    "duration": 1.15,
+    "speaker_id": "visec_spk_015",
+    "emotion_label": "neutral",
+    "accent": "south",
+    "gender": "male",
+    "acoustic_phys": [
+      140.9499969482422,
+      81.3499984741211,
+      4.870999813079834,
+      14.76609992980957,
+      7.539999961853027
+    ],
+    "stress_label": "normal"
+  },
+  "visec_015_angry_01050": {
+    "wav": "data/raw/ViSEC/wav/visec_015_angry_01050.wav",
+    "duration": 4.42,
+    "speaker_id": "visec_spk_015",
+    "emotion_label": "angry",
+    "accent": "south",
+    "gender": "male",
+    "acoustic_phys": [
+      193.0500030517578,
+      58.540000915527344,
+      2.447200059890747,
+      12.833200454711914,
+      7.650000095367432
+    ],
+    "stress_label": "stress"
+  },
+  "visec_057_angry_01052": {
+    "wav": "data/raw/ViSEC/wav/visec_057_angry_01052.wav",
+    "duration": 3.97,
+    "speaker_id": "visec_spk_057",
+    "emotion_label": "angry",
+    "accent": "north",
+    "gender": "male",
+    "acoustic_phys": [
+      142.6699981689453,
+      27.709999084472656,
+      2.3306000232696533,
+      12.843299865722656,
+      10.100000381469727
+    ],
+    "stress_label": "stress"
+  },
+  "visec_022_angry_01063": {
+    "wav": "data/raw/ViSEC/wav/visec_022_angry_01063.wav",
+    "duration": 1.98,
+    "speaker_id": "visec_spk_022",
+    "emotion_label": "angry",
+    "accent": "north",
+    "gender": "female",
+    "acoustic_phys": [
+      352.0899963378906,
+      80.05000305175781,
+      2.423799991607666,
+      17.59160041809082,
+      6.03000020980835
+    ],
+    "stress_label": "stress"
+  },
+  "visec_015_angry_01064": {
+    "wav": "data/raw/ViSEC/wav/visec_015_angry_01064.wav",
+    "duration": 2.3,
+    "speaker_id": "visec_spk_015",
+    "emotion_label": "angry",
+    "accent": "south",
+    "gender": "male",
+    "acoustic_phys": [
+      124.01000213623047,
+      16.799999237060547,
+      2.964900016784668,
+      16.523300170898438,
+      3.7899999618530273
+    ],
+    "stress_label": "stress"
+  },
+  "visec_113_angry_01069": {
+    "wav": "data/raw/ViSEC/wav/visec_113_angry_01069.wav",
+    "duration": 3.58,
+    "speaker_id": "visec_spk_113",
+    "emotion_label": "angry",
+    "accent": "south",
+    "gender": "male",
+    "acoustic_phys": [
+      172.72999572753906,
+      27.010000228881836,
+      2.233599901199341,
+      15.892900466918945,
+      6.03000020980835
+    ],
+    "stress_label": "stress"
+  },
+  "visec_012_angry_01073": {
+    "wav": "data/raw/ViSEC/wav/visec_012_angry_01073.wav",
+    "duration": 1.98,
+    "speaker_id": "visec_spk_012",
+    "emotion_label": "angry",
+    "accent": "north",
+    "gender": "male",
+    "acoustic_phys": [
+      251.80999755859375,
+      74.79000091552734,
+      2.1357998847961426,
+      14.319899559020996,
+      9.130000114440918
+    ],
+    "stress_label": "stress"
+  },
+  "visec_015_neutral_01079": {
+    "wav": "data/raw/ViSEC/wav/visec_015_neutral_01079.wav",
+    "duration": 1.98,
+    "speaker_id": "visec_spk_015",
+    "emotion_label": "neutral",
+    "accent": "south",
+    "gender": "male",
+    "acoustic_phys": [
+      141.89999389648438,
+      33.88999938964844,
+      3.3512001037597656,
+      19.019899368286133,
+      4.380000114440918
+    ],
+    "stress_label": "normal"
+  },
+  "visec_113_neutral_01091": {
+    "wav": "data/raw/ViSEC/wav/visec_113_neutral_01091.wav",
+    "duration": 1.47,
+    "speaker_id": "visec_spk_113",
+    "emotion_label": "neutral",
+    "accent": "south",
+    "gender": "male",
+    "acoustic_phys": [
+      137.6199951171875,
+      21.899999618530273,
+      2.3239998817443848,
+      14.124699592590332,
+      6.639999866485596
+    ],
+    "stress_label": "normal"
+  },
+  "visec_024_angry_01121": {
+    "wav": "data/raw/ViSEC/wav/visec_024_angry_01121.wav",
+    "duration": 1.47,
+    "speaker_id": "visec_spk_024",
+    "emotion_label": "angry",
+    "accent": "south",
+    "gender": "male",
+    "acoustic_phys": [
+      142.11000061035156,
+      18.610000610351562,
+      3.6621999740600586,
+      12.412300109863281,
+      7.119999885559082
+    ],
+    "stress_label": "stress"
+  },
+  "visec_015_neutral_01141": {
+    "wav": "data/raw/ViSEC/wav/visec_015_neutral_01141.wav",
+    "duration": 3.39,
+    "speaker_id": "visec_spk_015",
+    "emotion_label": "neutral",
+    "accent": "south",
+    "gender": "male",
+    "acoustic_phys": [
+      165.69000244140625,
+      95.20999908447266,
+      3.464600086212158,
+      15.17870044708252,
+      7.28000020980835
+    ],
+    "stress_label": "normal"
+  },
+  "visec_024_angry_01152": {
+    "wav": "data/raw/ViSEC/wav/visec_024_angry_01152.wav",
+    "duration": 1.54,
+    "speaker_id": "visec_spk_024",
+    "emotion_label": "angry",
+    "accent": "south",
+    "gender": "male",
+    "acoustic_phys": [
+      196.72999572753906,
+      73.83999633789062,
+      2.0404999256134033,
+      8.724800109863281,
+      10.039999961853027
+    ],
+    "stress_label": "stress"
+  },
+  "visec_057_neutral_01156": {
+    "wav": "data/raw/ViSEC/wav/visec_057_neutral_01156.wav",
+    "duration": 1.73,
+    "speaker_id": "visec_spk_057",
+    "emotion_label": "neutral",
+    "accent": "north",
+    "gender": "male",
+    "acoustic_phys": [
+      102.2699966430664,
+      13.569999694824219,
+      5.862199783325195,
+      12.589699745178223,
+      6.050000190734863
+    ],
+    "stress_label": "normal"
+  },
+  "visec_087_angry_01164": {
+    "wav": "data/raw/ViSEC/wav/visec_087_angry_01164.wav",
+    "duration": 2.24,
+    "speaker_id": "visec_spk_087",
+    "emotion_label": "angry",
+    "accent": "north",
+    "gender": "male",
+    "acoustic_phys": [
+      308.7300109863281,
+      68.62999725341797,
+      2.6547000408172607,
+      9.633500099182129,
+      11.350000381469727
+    ],
+    "stress_label": "stress"
+  },
+  "visec_015_neutral_01175": {
+    "wav": "data/raw/ViSEC/wav/visec_015_neutral_01175.wav",
+    "duration": 1.66,
+    "speaker_id": "visec_spk_015",
+    "emotion_label": "neutral",
+    "accent": "south",
+    "gender": "male",
+    "acoustic_phys": [
+      116.56999969482422,
+      13.390000343322754,
+      2.3986001014709473,
+      16.31369972229004,
+      6.679999828338623
+    ],
+    "stress_label": "normal"
+  },
+  "visec_012_angry_01192": {
+    "wav": "data/raw/ViSEC/wav/visec_012_angry_01192.wav",
+    "duration": 1.41,
+    "speaker_id": "visec_spk_012",
+    "emotion_label": "angry",
+    "accent": "north",
+    "gender": "male",
+    "acoustic_phys": [
+      184.66000366210938,
+      15.670000076293945,
+      2.7214999198913574,
+      13.982099533081055,
+      4.889999866485596
+    ],
+    "stress_label": "stress"
+  },
+  "visec_104_neutral_01209": {
+    "wav": "data/raw/ViSEC/wav/visec_104_neutral_01209.wav",
+    "duration": 1.98,
+    "speaker_id": "visec_spk_104",
+    "emotion_label": "neutral",
+    "accent": "north",
+    "gender": "female",
+    "acoustic_phys": [
+      191.17999267578125,
+      78.06999969482422,
+      3.4131999015808105,
+      21.699199676513672,
+      1.7300000190734863
+    ],
+    "stress_label": "normal"
+  },
+  "visec_012_angry_01217": {
+    "wav": "data/raw/ViSEC/wav/visec_012_angry_01217.wav",
+    "duration": 1.09,
+    "speaker_id": "visec_spk_012",
+    "emotion_label": "angry",
+    "accent": "north",
+    "gender": "male",
+    "acoustic_phys": [
+      289.6000061035156,
+      61.09000015258789,
+      3.026700019836426,
+      16.427099227905273,
+      5.110000133514404
+    ],
+    "stress_label": "stress"
+  },
+  "visec_015_neutral_01255": {
+    "wav": "data/raw/ViSEC/wav/visec_015_neutral_01255.wav",
+    "duration": 2.82,
+    "speaker_id": "visec_spk_015",
+    "emotion_label": "neutral",
+    "accent": "south",
+    "gender": "male",
+    "acoustic_phys": [
+      121.12000274658203,
+      71.73999786376953,
+      3.1714999675750732,
+      18.018600463867188,
+      2.4600000381469727
+    ],
+    "stress_label": "normal"
+  },
+  "visec_024_angry_01289": {
+    "wav": "data/raw/ViSEC/wav/visec_024_angry_01289.wav",
+    "duration": 2.3,
+    "speaker_id": "visec_spk_024",
+    "emotion_label": "angry",
+    "accent": "south",
+    "gender": "male",
+    "acoustic_phys": [
+      164.07000732421875,
+      37.099998474121094,
+      3.23799991607666,
+      14.078800201416016,
+      6.909999847412109
+    ],
+    "stress_label": "stress"
+  },
+  "visec_008_neutral_01329": {
+    "wav": "data/raw/ViSEC/wav/visec_008_neutral_01329.wav",
+    "duration": 1.02,
+    "speaker_id": "visec_spk_008",
+    "emotion_label": "neutral",
+    "accent": "south",
+    "gender": "female",
+    "acoustic_phys": [
+      249.25999450683594,
+      16.440000534057617,
+      1.5033999681472778,
+      9.434499740600586,
+      13.199999809265137
+    ],
+    "stress_label": "normal"
+  },
+  "visec_057_neutral_01339": {
+    "wav": "data/raw/ViSEC/wav/visec_057_neutral_01339.wav",
+    "duration": 1.6,
+    "speaker_id": "visec_spk_057",
+    "emotion_label": "neutral",
+    "accent": "north",
+    "gender": "male",
+    "acoustic_phys": [
+      167.5500030517578,
+      89.0199966430664,
+      2.383500099182129,
+      13.989899635314941,
+      9.729999542236328
+    ],
+    "stress_label": "normal"
+  },
+  "visec_024_angry_01370": {
+    "wav": "data/raw/ViSEC/wav/visec_024_angry_01370.wav",
+    "duration": 1.22,
+    "speaker_id": "visec_spk_024",
+    "emotion_label": "angry",
+    "accent": "south",
+    "gender": "male",
+    "acoustic_phys": [
+      156.17999267578125,
+      19.700000762939453,
+      2.254699945449829,
+      13.013299942016602,
+      7.489999771118164
+    ],
+    "stress_label": "stress"
+  },
+  "visec_087_neutral_01377": {
+    "wav": "data/raw/ViSEC/wav/visec_087_neutral_01377.wav",
+    "duration": 1.02,
+    "speaker_id": "visec_spk_087",
+    "emotion_label": "neutral",
+    "accent": "north",
+    "gender": "male",
+    "acoustic_phys": [
+      216.38999938964844,
+      40.29999923706055,
+      3.4223999977111816,
+      10.872699737548828,
+      8.010000228881836
+    ],
+    "stress_label": "normal"
+  },
+  "visec_012_angry_01396": {
+    "wav": "data/raw/ViSEC/wav/visec_012_angry_01396.wav",
+    "duration": 2.37,
+    "speaker_id": "visec_spk_012",
+    "emotion_label": "angry",
+    "accent": "north",
+    "gender": "male",
+    "acoustic_phys": [
+      256.510009765625,
+      76.91999816894531,
+      1.8660000562667847,
+      13.2121000289917,
+      9.5600004196167
+    ],
+    "stress_label": "stress"
+  },
+  "visec_057_neutral_01398": {
+    "wav": "data/raw/ViSEC/wav/visec_057_neutral_01398.wav",
+    "duration": 1.98,
+    "speaker_id": "visec_spk_057",
+    "emotion_label": "neutral",
+    "accent": "north",
+    "gender": "male",
+    "acoustic_phys": [
+      163.0800018310547,
+      147.2899932861328,
+      6.071199893951416,
+      20.33169937133789,
+      3.509999990463257
+    ],
+    "stress_label": "normal"
+  },
+  "visec_015_neutral_01434": {
+    "wav": "data/raw/ViSEC/wav/visec_015_neutral_01434.wav",
+    "duration": 1.98,
+    "speaker_id": "visec_spk_015",
+    "emotion_label": "neutral",
+    "accent": "south",
+    "gender": "male",
+    "acoustic_phys": [
+      110.30000305175781,
+      21.610000610351562,
+      2.7353999614715576,
+      14.264599800109863,
+      5.769999980926514
+    ],
+    "stress_label": "normal"
+  },
+  "visec_015_angry_01442": {
+    "wav": "data/raw/ViSEC/wav/visec_015_angry_01442.wav",
+    "duration": 3.58,
+    "speaker_id": "visec_spk_015",
+    "emotion_label": "angry",
+    "accent": "south",
+    "gender": "male",
+    "acoustic_phys": [
+      180.2100067138672,
+      70.01000213623047,
+      3.0325000286102295,
+      14.979999542236328,
+      7.070000171661377
+    ],
+    "stress_label": "stress"
+  },
+  "visec_012_angry_01443": {
+    "wav": "data/raw/ViSEC/wav/visec_012_angry_01443.wav",
+    "duration": 2.69,
+    "speaker_id": "visec_spk_012",
+    "emotion_label": "angry",
+    "accent": "north",
+    "gender": "male",
+    "acoustic_phys": [
+      220.39999389648438,
+      93.12999725341797,
+      3.124799966812134,
+      13.785400390625,
+      10.279999732971191
+    ],
+    "stress_label": "stress"
+  },
+  "visec_063_angry_01458": {
+    "wav": "data/raw/ViSEC/wav/visec_063_angry_01458.wav",
+    "duration": 2.24,
+    "speaker_id": "visec_spk_063",
+    "emotion_label": "angry",
+    "accent": "south",
+    "gender": "male",
+    "acoustic_phys": [
+      160.22999572753906,
+      42.45000076293945,
+      4.497099876403809,
+      13.753499984741211,
+      8.279999732971191
+    ],
+    "stress_label": "stress"
+  },
+  "visec_015_neutral_01481": {
+    "wav": "data/raw/ViSEC/wav/visec_015_neutral_01481.wav",
+    "duration": 1.73,
+    "speaker_id": "visec_spk_015",
+    "emotion_label": "neutral",
+    "accent": "south",
+    "gender": "male",
+    "acoustic_phys": [
+      168.86000061035156,
+      134.25999450683594,
+      3.9342000484466553,
+      19.13789939880371,
+      6.610000133514404
+    ],
+    "stress_label": "normal"
+  },
+  "visec_015_neutral_01489": {
+    "wav": "data/raw/ViSEC/wav/visec_015_neutral_01489.wav",
+    "duration": 3.2,
+    "speaker_id": "visec_spk_015",
+    "emotion_label": "neutral",
+    "accent": "south",
+    "gender": "male",
+    "acoustic_phys": [
+      101.30999755859375,
+      69.41999816894531,
+      2.4609999656677246,
+      15.258399963378906,
+      5.940000057220459
+    ],
+    "stress_label": "normal"
+  },
+  "visec_123_neutral_01493": {
+    "wav": "data/raw/ViSEC/wav/visec_123_neutral_01493.wav",
+    "duration": 1.02,
+    "speaker_id": "visec_spk_123",
+    "emotion_label": "neutral",
+    "accent": "south",
+    "gender": "female",
+    "acoustic_phys": [
+      251.82000732421875,
+      16.360000610351562,
+      1.2785999774932861,
+      6.165500164031982,
+      21.959999084472656
+    ],
+    "stress_label": "normal"
+  },
+  "visec_022_angry_01497": {
+    "wav": "data/raw/ViSEC/wav/visec_022_angry_01497.wav",
+    "duration": 3.97,
+    "speaker_id": "visec_spk_022",
+    "emotion_label": "angry",
+    "accent": "north",
+    "gender": "female",
+    "acoustic_phys": [
+      252.07000732421875,
+      62.68000030517578,
+      2.0713999271392822,
+      8.249600410461426,
+      13.699999809265137
+    ],
+    "stress_label": "stress"
+  },
+  "visec_063_angry_01504": {
+    "wav": "data/raw/ViSEC/wav/visec_063_angry_01504.wav",
+    "duration": 2.88,
+    "speaker_id": "visec_spk_063",
+    "emotion_label": "angry",
+    "accent": "south",
+    "gender": "male",
+    "acoustic_phys": [
+      161.1999969482422,
+      35.75,
+      3.1791000366210938,
+      13.390700340270996,
+      7.630000114440918
+    ],
+    "stress_label": "stress"
+  },
+  "visec_015_neutral_01537": {
+    "wav": "data/raw/ViSEC/wav/visec_015_neutral_01537.wav",
+    "duration": 1.6,
+    "speaker_id": "visec_spk_015",
+    "emotion_label": "neutral",
+    "accent": "south",
+    "gender": "male",
+    "acoustic_phys": [
+      110.04000091552734,
+      16.59000015258789,
+      2.5989999771118164,
+      13.855999946594238,
+      5.710000038146973
+    ],
+    "stress_label": "normal"
+  },
+  "visec_012_neutral_01539": {
+    "wav": "data/raw/ViSEC/wav/visec_012_neutral_01539.wav",
+    "duration": 1.6,
+    "speaker_id": "visec_spk_012",
+    "emotion_label": "neutral",
+    "accent": "north",
+    "gender": "male",
+    "acoustic_phys": [
+      256.54998779296875,
+      86.7300033569336,
+      2.555500030517578,
+      14.980400085449219,
+      6.980000019073486
+    ],
+    "stress_label": "normal"
+  },
+  "visec_015_neutral_01552": {
+    "wav": "data/raw/ViSEC/wav/visec_015_neutral_01552.wav",
+    "duration": 1.09,
+    "speaker_id": "visec_spk_015",
+    "emotion_label": "neutral",
+    "accent": "south",
+    "gender": "male",
+    "acoustic_phys": [
+      136.83999633789062,
+      32.060001373291016,
+      4.232600212097168,
+      21.643299102783203,
+      3.130000114440918
+    ],
+    "stress_label": "normal"
+  },
+  "visec_057_neutral_01557": {
+    "wav": "data/raw/ViSEC/wav/visec_057_neutral_01557.wav",
+    "duration": 1.41,
+    "speaker_id": "visec_spk_057",
+    "emotion_label": "neutral",
+    "accent": "north",
+    "gender": "male",
+    "acoustic_phys": [
+      131.24000549316406,
+      59.90999984741211,
+      3.430799961090088,
+      20.64229965209961,
+      5.639999866485596
+    ],
+    "stress_label": "normal"
+  },
+  "visec_012_angry_01562": {
+    "wav": "data/raw/ViSEC/wav/visec_012_angry_01562.wav",
+    "duration": 1.15,
+    "speaker_id": "visec_spk_012",
+    "emotion_label": "angry",
+    "accent": "north",
+    "gender": "male",
+    "acoustic_phys": [
+      208.08999633789062,
+      39.97999954223633,
+      2.999000072479248,
+      9.499199867248535,
+      6.079999923706055
+    ],
+    "stress_label": "stress"
+  },
+  "visec_015_neutral_01616": {
+    "wav": "data/raw/ViSEC/wav/visec_015_neutral_01616.wav",
+    "duration": 1.66,
+    "speaker_id": "visec_spk_015",
+    "emotion_label": "neutral",
+    "accent": "south",
+    "gender": "male",
+    "acoustic_phys": [
+      185.39999389648438,
+      63.59000015258789,
+      2.2927000522613525,
+      13.387399673461914,
+      5.300000190734863
+    ],
+    "stress_label": "normal"
+  },
+  "visec_015_neutral_01673": {
+    "wav": "data/raw/ViSEC/wav/visec_015_neutral_01673.wav",
+    "duration": 3.07,
+    "speaker_id": "visec_spk_015",
+    "emotion_label": "neutral",
+    "accent": "south",
+    "gender": "male",
+    "acoustic_phys": [
+      116.7699966430664,
+      68.94000244140625,
+      3.511699914932251,
+      20.652700424194336,
+      5.789999961853027
+    ],
+    "stress_label": "normal"
+  },
+  "visec_104_neutral_01677": {
+    "wav": "data/raw/ViSEC/wav/visec_104_neutral_01677.wav",
+    "duration": 3.97,
+    "speaker_id": "visec_spk_104",
+    "emotion_label": "neutral",
+    "accent": "north",
+    "gender": "female",
+    "acoustic_phys": [
+      277.6700134277344,
+      99.79000091552734,
+      2.4265999794006348,
+      19.915300369262695,
+      2.4200000762939453
+    ],
+    "stress_label": "normal"
+  },
+  "visec_012_neutral_01697": {
+    "wav": "data/raw/ViSEC/wav/visec_012_neutral_01697.wav",
+    "duration": 1.09,
+    "speaker_id": "visec_spk_012",
+    "emotion_label": "neutral",
+    "accent": "north",
+    "gender": "male",
+    "acoustic_phys": [
+      156.42999267578125,
+      39.70000076293945,
+      4.222599983215332,
+      13.347700119018555,
+      6.869999885559082
+    ],
+    "stress_label": "normal"
+  },
+  "visec_015_neutral_01700": {
+    "wav": "data/raw/ViSEC/wav/visec_015_neutral_01700.wav",
+    "duration": 1.47,
+    "speaker_id": "visec_spk_015",
+    "emotion_label": "neutral",
+    "accent": "south",
+    "gender": "male",
+    "acoustic_phys": [
+      149.75999450683594,
+      132.63999938964844,
+      4.435400009155273,
+      23.63450050354004,
+      2.8299999237060547
+    ],
+    "stress_label": "normal"
+  },
+  "visec_113_neutral_01713": {
+    "wav": "data/raw/ViSEC/wav/visec_113_neutral_01713.wav",
+    "duration": 1.79,
+    "speaker_id": "visec_spk_113",
+    "emotion_label": "neutral",
+    "accent": "south",
+    "gender": "male",
+    "acoustic_phys": [
+      223.72000122070312,
+      20.8700008392334,
+      1.4615000486373901,
+      10.65939998626709,
+      11.260000228881836
+    ],
+    "stress_label": "normal"
+  },
+  "visec_015_neutral_01717": {
+    "wav": "data/raw/ViSEC/wav/visec_015_neutral_01717.wav",
+    "duration": 1.98,
+    "speaker_id": "visec_spk_015",
+    "emotion_label": "neutral",
+    "accent": "south",
+    "gender": "male",
+    "acoustic_phys": [
+      140.2899932861328,
+      57.849998474121094,
+      4.206999778747559,
+      18.69099998474121,
+      4.949999809265137
+    ],
+    "stress_label": "normal"
+  },
+  "visec_024_angry_01725": {
+    "wav": "data/raw/ViSEC/wav/visec_024_angry_01725.wav",
+    "duration": 1.34,
+    "speaker_id": "visec_spk_024",
+    "emotion_label": "angry",
+    "accent": "south",
+    "gender": "male",
+    "acoustic_phys": [
+      142.63999938964844,
+      32.619998931884766,
+      3.604599952697754,
+      13.817999839782715,
+      8.239999771118164
+    ],
+    "stress_label": "stress"
+  },
+  "visec_033_neutral_01733": {
+    "wav": "data/raw/ViSEC/wav/visec_033_neutral_01733.wav",
+    "duration": 6.46,
+    "speaker_id": "visec_spk_033",
+    "emotion_label": "neutral",
+    "accent": "mid",
+    "gender": "female",
+    "acoustic_phys": [
+      223.9499969482422,
+      59.81999969482422,
+      2.103300094604492,
+      9.077300071716309,
+      15.34000015258789
+    ],
+    "stress_label": "normal"
+  },
+  "visec_024_angry_01734": {
+    "wav": "data/raw/ViSEC/wav/visec_024_angry_01734.wav",
+    "duration": 1.86,
+    "speaker_id": "visec_spk_024",
+    "emotion_label": "angry",
+    "accent": "south",
+    "gender": "male",
+    "acoustic_phys": [
+      240.1199951171875,
+      54.400001525878906,
+      3.9916999340057373,
+      16.75309944152832,
+      5.650000095367432
+    ],
+    "stress_label": "stress"
+  },
+  "visec_032_neutral_01762": {
+    "wav": "data/raw/ViSEC/wav/visec_032_neutral_01762.wav",
+    "duration": 2.82,
+    "speaker_id": "visec_spk_032",
+    "emotion_label": "neutral",
+    "accent": "south",
+    "gender": "female",
+    "acoustic_phys": [
+      224.92999267578125,
+      47.27000045776367,
+      1.8538000583648682,
+      13.297300338745117,
+      9.460000038146973
+    ],
+    "stress_label": "normal"
+  },
+  "visec_063_angry_01773": {
+    "wav": "data/raw/ViSEC/wav/visec_063_angry_01773.wav",
+    "duration": 1.15,
+    "speaker_id": "visec_spk_063",
+    "emotion_label": "angry",
+    "accent": "south",
+    "gender": "female",
+    "acoustic_phys": [
+      224.00999450683594,
+      62.59000015258789,
+      3.5810000896453857,
+      12.364899635314941,
+      7.820000171661377
+    ],
+    "stress_label": "stress"
+  },
+  "visec_127_neutral_01776": {
+    "wav": "data/raw/ViSEC/wav/visec_127_neutral_01776.wav",
+    "duration": 1.47,
+    "speaker_id": "visec_spk_127",
+    "emotion_label": "neutral",
+    "accent": "north",
+    "gender": "male",
+    "acoustic_phys": [
+      130.39999389648438,
+      66.0199966430664,
+      2.9217000007629395,
+      13.36460018157959,
+      7.460000038146973
+    ],
+    "stress_label": "normal"
+  },
+  "visec_012_angry_01780": {
+    "wav": "data/raw/ViSEC/wav/visec_012_angry_01780.wav",
+    "duration": 4.29,
+    "speaker_id": "visec_spk_012",
+    "emotion_label": "angry",
+    "accent": "north",
+    "gender": "male",
+    "acoustic_phys": [
+      264.1000061035156,
+      104.3499984741211,
+      4.609000205993652,
+      16.082399368286133,
+      4.510000228881836
+    ],
+    "stress_label": "stress"
+  },
+  "visec_012_angry_01782": {
+    "wav": "data/raw/ViSEC/wav/visec_012_angry_01782.wav",
+    "duration": 3.14,
+    "speaker_id": "visec_spk_012",
+    "emotion_label": "angry",
+    "accent": "north",
+    "gender": "male",
+    "acoustic_phys": [
+      273.6700134277344,
+      114.58000183105469,
+      3.2934999465942383,
+      15.365599632263184,
+      6.420000076293945
+    ],
+    "stress_label": "stress"
+  },
+  "visec_113_neutral_01792": {
+    "wav": "data/raw/ViSEC/wav/visec_113_neutral_01792.wav",
+    "duration": 1.98,
+    "speaker_id": "visec_spk_113",
+    "emotion_label": "neutral",
+    "accent": "mid",
+    "gender": "male",
+    "acoustic_phys": [
+      239.25999450683594,
+      77.6500015258789,
+      1.8238999843597412,
+      12.810199737548828,
+      9.100000381469727
+    ],
+    "stress_label": "normal"
+  },
+  "visec_063_angry_01793": {
+    "wav": "data/raw/ViSEC/wav/visec_063_angry_01793.wav",
+    "duration": 1.09,
+    "speaker_id": "visec_spk_063",
+    "emotion_label": "angry",
+    "accent": "south",
+    "gender": "male",
+    "acoustic_phys": [
+      184.60000610351562,
+      64.05999755859375,
+      3.170099973678589,
+      14.57229995727539,
+      5.900000095367432
+    ],
+    "stress_label": "stress"
+  },
+  "visec_063_neutral_01796": {
+    "wav": "data/raw/ViSEC/wav/visec_063_neutral_01796.wav",
+    "duration": 1.28,
+    "speaker_id": "visec_spk_063",
+    "emotion_label": "neutral",
+    "accent": "south",
+    "gender": "male",
+    "acoustic_phys": [
+      142.0500030517578,
+      18.540000915527344,
+      3.5148000717163086,
+      20.86359977722168,
+      -0.25
+    ],
+    "stress_label": "normal"
+  },
+  "visec_024_angry_01811": {
+    "wav": "data/raw/ViSEC/wav/visec_024_angry_01811.wav",
+    "duration": 1.47,
+    "speaker_id": "visec_spk_024",
+    "emotion_label": "angry",
+    "accent": "south",
+    "gender": "male",
+    "acoustic_phys": [
+      214.69000244140625,
+      46.18000030517578,
+      3.0580999851226807,
+      10.121999740600586,
+      8.640000343322754
+    ],
+    "stress_label": "stress"
+  },
+  "visec_022_angry_01820": {
+    "wav": "data/raw/ViSEC/wav/visec_022_angry_01820.wav",
+    "duration": 2.37,
+    "speaker_id": "visec_spk_022",
+    "emotion_label": "angry",
+    "accent": "north",
+    "gender": "female",
+    "acoustic_phys": [
+      293.010009765625,
+      78.80999755859375,
+      2.6249001026153564,
+      15.105799674987793,
+      7.679999828338623
+    ],
+    "stress_label": "stress"
+  },
+  "visec_012_angry_01822": {
+    "wav": "data/raw/ViSEC/wav/visec_012_angry_01822.wav",
+    "duration": 3.84,
+    "speaker_id": "visec_spk_012",
+    "emotion_label": "angry",
+    "accent": "north",
+    "gender": "male",
+    "acoustic_phys": [
+      194.8699951171875,
+      71.1500015258789,
+      3.5887999534606934,
+      19.422700881958008,
+      5.539999961853027
+    ],
+    "stress_label": "stress"
+  },
+  "visec_012_angry_01830": {
+    "wav": "data/raw/ViSEC/wav/visec_012_angry_01830.wav",
+    "duration": 1.09,
+    "speaker_id": "visec_spk_012",
+    "emotion_label": "angry",
+    "accent": "north",
+    "gender": "male",
+    "acoustic_phys": [
+      281.6499938964844,
+      76.29000091552734,
+      2.7748000621795654,
+      13.246899604797363,
+      6.21999979019165
+    ],
+    "stress_label": "stress"
+  },
+  "visec_015_neutral_01836": {
+    "wav": "data/raw/ViSEC/wav/visec_015_neutral_01836.wav",
+    "duration": 3.07,
+    "speaker_id": "visec_spk_015",
+    "emotion_label": "neutral",
+    "accent": "south",
+    "gender": "male",
+    "acoustic_phys": [
+      131.38999938964844,
+      33.43000030517578,
+      3.392899990081787,
+      15.483400344848633,
+      5.789999961853027
+    ],
+    "stress_label": "normal"
+  },
+  "visec_033_neutral_01856": {
+    "wav": "data/raw/ViSEC/wav/visec_033_neutral_01856.wav",
+    "duration": 6.02,
+    "speaker_id": "visec_spk_033",
+    "emotion_label": "neutral",
+    "accent": "mid",
+    "gender": "female",
+    "acoustic_phys": [
+      232.2899932861328,
+      46.9900016784668,
+      2.0522000789642334,
+      9.633199691772461,
+      14.140000343322754
+    ],
+    "stress_label": "normal"
+  },
+  "visec_057_angry_01882": {
+    "wav": "data/raw/ViSEC/wav/visec_057_angry_01882.wav",
+    "duration": 1.6,
+    "speaker_id": "visec_spk_057",
+    "emotion_label": "angry",
+    "accent": "north",
+    "gender": "male",
+    "acoustic_phys": [
+      109.87000274658203,
+      16.670000076293945,
+      3.6349000930786133,
+      14.069499969482422,
+      9.75
+    ],
+    "stress_label": "stress"
+  },
+  "visec_003_neutral_01888": {
+    "wav": "data/raw/ViSEC/wav/visec_003_neutral_01888.wav",
+    "duration": 3.58,
+    "speaker_id": "visec_spk_003",
+    "emotion_label": "neutral",
+    "accent": "north",
+    "gender": "female",
+    "acoustic_phys": [
+      231.39999389648438,
+      43.27000045776367,
+      2.0852999687194824,
+      10.251399993896484,
+      11.609999656677246
+    ],
+    "stress_label": "normal"
+  },
+  "visec_015_neutral_01896": {
+    "wav": "data/raw/ViSEC/wav/visec_015_neutral_01896.wav",
+    "duration": 1.6,
+    "speaker_id": "visec_spk_015",
+    "emotion_label": "neutral",
+    "accent": "south",
+    "gender": "male",
+    "acoustic_phys": [
+      97.31999969482422,
+      14.75,
+      2.827500104904175,
+      15.474499702453613,
+      4.760000228881836
+    ],
+    "stress_label": "normal"
+  },
+  "visec_131_neutral_01907": {
+    "wav": "data/raw/ViSEC/wav/visec_131_neutral_01907.wav",
+    "duration": 1.09,
+    "speaker_id": "visec_spk_131",
+    "emotion_label": "neutral",
+    "accent": "north",
+    "gender": "female",
+    "acoustic_phys": [
+      218.36000061035156,
+      53.04999923706055,
+      2.2039999961853027,
+      10.82289981842041,
+      10.640000343322754
+    ],
+    "stress_label": "normal"
+  },
+  "visec_008_neutral_01921": {
+    "wav": "data/raw/ViSEC/wav/visec_008_neutral_01921.wav",
+    "duration": 1.66,
+    "speaker_id": "visec_spk_008",
+    "emotion_label": "neutral",
+    "accent": "south",
+    "gender": "female",
+    "acoustic_phys": [
+      203.32000732421875,
+      26.579999923706055,
+      1.5964000225067139,
+      11.70199966430664,
+      12.020000457763672
+    ],
+    "stress_label": "normal"
+  },
+  "visec_032_neutral_01925": {
+    "wav": "data/raw/ViSEC/wav/visec_032_neutral_01925.wav",
+    "duration": 1.28,
+    "speaker_id": "visec_spk_032",
+    "emotion_label": "neutral",
+    "accent": "south",
+    "gender": "female",
+    "acoustic_phys": [
+      176.41000366210938,
+      44.869998931884766,
+      3.0139000415802,
+      18.26259994506836,
+      8.609999656677246
+    ],
+    "stress_label": "normal"
+  },
+  "visec_015_angry_01930": {
+    "wav": "data/raw/ViSEC/wav/visec_015_angry_01930.wav",
+    "duration": 2.37,
+    "speaker_id": "visec_spk_015",
+    "emotion_label": "angry",
+    "accent": "south",
+    "gender": "male",
+    "acoustic_phys": [
+      242.66000366210938,
+      118.80999755859375,
+      2.437999963760376,
+      17.670799255371094,
+      4.170000076293945
+    ],
+    "stress_label": "stress"
+  },
+  "visec_022_neutral_01948": {
+    "wav": "data/raw/ViSEC/wav/visec_022_neutral_01948.wav",
+    "duration": 1.09,
+    "speaker_id": "visec_spk_022",
+    "emotion_label": "neutral",
+    "accent": "north",
+    "gender": "female",
+    "acoustic_phys": [
+      230.69000244140625,
+      25.010000228881836,
+      1.812399983406067,
+      7.355199813842773,
+      14.329999923706055
+    ],
+    "stress_label": "normal"
+  },
+  "visec_087_neutral_01990": {
+    "wav": "data/raw/ViSEC/wav/visec_087_neutral_01990.wav",
+    "duration": 1.86,
+    "speaker_id": "visec_spk_087",
+    "emotion_label": "neutral",
+    "accent": "north",
+    "gender": "male",
+    "acoustic_phys": [
+      208.00999450683594,
+      70.69999694824219,
+      3.8394999504089355,
+      12.473999977111816,
+      9.520000457763672
+    ],
+    "stress_label": "normal"
+  },
+  "visec_003_neutral_01994": {
+    "wav": "data/raw/ViSEC/wav/visec_003_neutral_01994.wav",
+    "duration": 2.11,
+    "speaker_id": "visec_spk_003",
+    "emotion_label": "neutral",
+    "accent": "north",
+    "gender": "female",
+    "acoustic_phys": [
+      217.36000061035156,
+      62.849998474121094,
+      3.214099884033203,
+      19.58769989013672,
+      3.4000000953674316
+    ],
+    "stress_label": "normal"
+  },
+  "visec_015_neutral_02008": {
+    "wav": "data/raw/ViSEC/wav/visec_015_neutral_02008.wav",
+    "duration": 1.41,
+    "speaker_id": "visec_spk_015",
+    "emotion_label": "neutral",
+    "accent": "south",
+    "gender": "male",
+    "acoustic_phys": [
+      83.94999694824219,
+      7.320000171661377,
+      4.513599872589111,
+      15.780799865722656,
+      3.5199999809265137
+    ],
+    "stress_label": "normal"
+  },
+  "visec_024_angry_02009": {
+    "wav": "data/raw/ViSEC/wav/visec_024_angry_02009.wav",
+    "duration": 1.09,
+    "speaker_id": "visec_spk_024",
+    "emotion_label": "angry",
+    "accent": "south",
+    "gender": "male",
+    "acoustic_phys": [
+      146.19000244140625,
+      35.060001373291016,
+      3.585099935531616,
+      12.643199920654297,
+      5.579999923706055
+    ],
+    "stress_label": "stress"
+  },
+  "visec_024_angry_02011": {
+    "wav": "data/raw/ViSEC/wav/visec_024_angry_02011.wav",
+    "duration": 1.34,
+    "speaker_id": "visec_spk_024",
+    "emotion_label": "angry",
+    "accent": "south",
+    "gender": "male",
+    "acoustic_phys": [
+      172.0800018310547,
+      39.18000030517578,
+      3.691200017929077,
+      15.996800422668457,
+      7.019999980926514
+    ],
+    "stress_label": "stress"
+  },
+  "visec_024_angry_02030": {
+    "wav": "data/raw/ViSEC/wav/visec_024_angry_02030.wav",
+    "duration": 1.02,
+    "speaker_id": "visec_spk_024",
+    "emotion_label": "angry",
+    "accent": "south",
+    "gender": "male",
+    "acoustic_phys": [
+      161.19000244140625,
+      60.970001220703125,
+      2.891900062561035,
+      11.824199676513672,
+      6.559999942779541
+    ],
+    "stress_label": "stress"
+  },
+  "visec_042_angry_02031": {
+    "wav": "data/raw/ViSEC/wav/visec_042_angry_02031.wav",
+    "duration": 1.92,
+    "speaker_id": "visec_spk_042",
+    "emotion_label": "angry",
+    "accent": "south",
+    "gender": "female",
+    "acoustic_phys": [
+      277.32000732421875,
+      53.91999816894531,
+      1.9930000305175781,
+      13.667200088500977,
+      12.460000038146973
+    ],
+    "stress_label": "stress"
+  },
+  "visec_015_neutral_02049": {
+    "wav": "data/raw/ViSEC/wav/visec_015_neutral_02049.wav",
+    "duration": 1.98,
+    "speaker_id": "visec_spk_015",
+    "emotion_label": "neutral",
+    "accent": "south",
+    "gender": "male",
+    "acoustic_phys": [
+      133.52000427246094,
+      61.720001220703125,
+      3.142899990081787,
+      16.394399642944336,
+      3.940000057220459
+    ],
+    "stress_label": "normal"
+  },
+  "visec_015_neutral_02051": {
+    "wav": "data/raw/ViSEC/wav/visec_015_neutral_02051.wav",
+    "duration": 2.37,
+    "speaker_id": "visec_spk_015",
+    "emotion_label": "neutral",
+    "accent": "south",
+    "gender": "male",
+    "acoustic_phys": [
+      315.5299987792969,
+      188.92999267578125,
+      3.7609000205993652,
+      20.840499877929688,
+      5.860000133514404
+    ],
+    "stress_label": "normal"
+  },
+  "visec_123_neutral_02058": {
+    "wav": "data/raw/ViSEC/wav/visec_123_neutral_02058.wav",
+    "duration": 1.66,
+    "speaker_id": "visec_spk_123",
+    "emotion_label": "neutral",
+    "accent": "south",
+    "gender": "female",
+    "acoustic_phys": [
+      206.1199951171875,
+      17.209999084472656,
+      1.1974999904632568,
+      5.82480001449585,
+      20.639999389648438
+    ],
+    "stress_label": "normal"
+  },
+  "visec_127_neutral_02064": {
+    "wav": "data/raw/ViSEC/wav/visec_127_neutral_02064.wav",
+    "duration": 2.18,
+    "speaker_id": "visec_spk_127",
+    "emotion_label": "neutral",
+    "accent": "north",
+    "gender": "male",
+    "acoustic_phys": [
+      123.29000091552734,
+      15.010000228881836,
+      2.925299882888794,
+      12.400699615478516,
+      9.84000015258789
+    ],
+    "stress_label": "normal"
+  },
+  "visec_015_neutral_02081": {
+    "wav": "data/raw/ViSEC/wav/visec_015_neutral_02081.wav",
+    "duration": 4.42,
+    "speaker_id": "visec_spk_015",
+    "emotion_label": "neutral",
+    "accent": "south",
+    "gender": "male",
+    "acoustic_phys": [
+      156.0,
+      99.80999755859375,
+      3.3192999362945557,
+      19.57539939880371,
+      4.130000114440918
+    ],
+    "stress_label": "normal"
+  },
+  "visec_012_neutral_02101": {
+    "wav": "data/raw/ViSEC/wav/visec_012_neutral_02101.wav",
+    "duration": 3.52,
+    "speaker_id": "visec_spk_012",
+    "emotion_label": "neutral",
+    "accent": "north",
+    "gender": "male",
+    "acoustic_phys": [
+      248.4199981689453,
+      78.54000091552734,
+      3.1993000507354736,
+      12.290800094604492,
+      10.5
+    ],
+    "stress_label": "normal"
+  },
+  "visec_087_neutral_02136": {
+    "wav": "data/raw/ViSEC/wav/visec_087_neutral_02136.wav",
+    "duration": 1.41,
+    "speaker_id": "visec_spk_087",
+    "emotion_label": "neutral",
+    "accent": "north",
+    "gender": "male",
+    "acoustic_phys": [
+      287.5400085449219,
+      80.9000015258789,
+      3.492000102996826,
+      14.22070026397705,
+      9.449999809265137
+    ],
+    "stress_label": "normal"
+  },
+  "visec_012_angry_02137": {
+    "wav": "data/raw/ViSEC/wav/visec_012_angry_02137.wav",
+    "duration": 2.43,
+    "speaker_id": "visec_spk_012",
+    "emotion_label": "angry",
+    "accent": "north",
+    "gender": "male",
+    "acoustic_phys": [
+      227.5500030517578,
+      62.150001525878906,
+      3.2014999389648438,
+      18.843599319458008,
+      5.989999771118164
+    ],
+    "stress_label": "stress"
+  },
+  "visec_087_neutral_02140": {
+    "wav": "data/raw/ViSEC/wav/visec_087_neutral_02140.wav",
+    "duration": 2.37,
+    "speaker_id": "visec_spk_087",
+    "emotion_label": "neutral",
+    "accent": "north",
+    "gender": "male",
+    "acoustic_phys": [
+      227.72000122070312,
+      50.08000183105469,
+      2.4549999237060547,
+      10.628100395202637,
+      10.319999694824219
+    ],
+    "stress_label": "normal"
+  },
+  "visec_042_neutral_02141": {
+    "wav": "data/raw/ViSEC/wav/visec_042_neutral_02141.wav",
+    "duration": 1.47,
+    "speaker_id": "visec_spk_042",
+    "emotion_label": "neutral",
+    "accent": "south",
+    "gender": "female",
+    "acoustic_phys": [
+      162.33999633789062,
+      29.280000686645508,
+      1.9508999586105347,
+      13.586999893188477,
+      9.420000076293945
+    ],
+    "stress_label": "normal"
+  },
+  "visec_024_angry_02151": {
+    "wav": "data/raw/ViSEC/wav/visec_024_angry_02151.wav",
+    "duration": 1.6,
+    "speaker_id": "visec_spk_024",
+    "emotion_label": "angry",
+    "accent": "south",
+    "gender": "male",
+    "acoustic_phys": [
+      230.5500030517578,
+      67.95999908447266,
+      2.0283000469207764,
+      6.224599838256836,
+      9.890000343322754
+    ],
+    "stress_label": "stress"
+  },
+  "visec_015_neutral_02192": {
+    "wav": "data/raw/ViSEC/wav/visec_015_neutral_02192.wav",
+    "duration": 3.58,
+    "speaker_id": "visec_spk_015",
+    "emotion_label": "neutral",
+    "accent": "south",
+    "gender": "male",
+    "acoustic_phys": [
+      127.19000244140625,
+      22.100000381469727,
+      3.291800022125244,
+      19.964099884033203,
+      3.700000047683716
+    ],
+    "stress_label": "normal"
+  },
+  "visec_057_angry_02197": {
+    "wav": "data/raw/ViSEC/wav/visec_057_angry_02197.wav",
+    "duration": 3.58,
+    "speaker_id": "visec_spk_057",
+    "emotion_label": "angry",
+    "accent": "north",
+    "gender": "male",
+    "acoustic_phys": [
+      138.8000030517578,
+      44.90999984741211,
+      3.716200113296509,
+      14.222999572753906,
+      8.829999923706055
+    ],
+    "stress_label": "stress"
+  },
+  "visec_024_angry_02206": {
+    "wav": "data/raw/ViSEC/wav/visec_024_angry_02206.wav",
+    "duration": 1.73,
+    "speaker_id": "visec_spk_024",
+    "emotion_label": "angry",
+    "accent": "south",
+    "gender": "male",
+    "acoustic_phys": [
+      157.60000610351562,
+      94.25,
+      2.529099941253662,
+      9.594300270080566,
+      7.929999828338623
+    ],
+    "stress_label": "stress"
+  },
+  "visec_015_neutral_02219": {
+    "wav": "data/raw/ViSEC/wav/visec_015_neutral_02219.wav",
+    "duration": 2.62,
+    "speaker_id": "visec_spk_015",
+    "emotion_label": "neutral",
+    "accent": "south",
+    "gender": "male",
+    "acoustic_phys": [
+      156.49000549316406,
+      97.13999938964844,
+      3.5725998878479004,
+      14.833600044250488,
+      6.260000228881836
+    ],
+    "stress_label": "normal"
+  },
+  "visec_063_neutral_02223": {
+    "wav": "data/raw/ViSEC/wav/visec_063_neutral_02223.wav",
+    "duration": 1.09,
+    "speaker_id": "visec_spk_063",
+    "emotion_label": "neutral",
+    "accent": "south",
+    "gender": "male",
+    "acoustic_phys": [
+      146.39999389648438,
+      26.639999389648438,
+      3.575900077819824,
+      15.998700141906738,
+      6.980000019073486
+    ],
+    "stress_label": "normal"
+  },
+  "visec_057_angry_02225": {
+    "wav": "data/raw/ViSEC/wav/visec_057_angry_02225.wav",
+    "duration": 2.24,
+    "speaker_id": "visec_spk_057",
+    "emotion_label": "angry",
+    "accent": "north",
+    "gender": "male",
+    "acoustic_phys": [
+      144.92999267578125,
+      64.5199966430664,
+      3.208699941635132,
+      13.14739990234375,
+      7.159999847412109
+    ],
+    "stress_label": "stress"
+  },
+  "visec_003_angry_02245": {
+    "wav": "data/raw/ViSEC/wav/visec_003_angry_02245.wav",
+    "duration": 1.92,
+    "speaker_id": "visec_spk_003",
+    "emotion_label": "angry",
+    "accent": "north",
+    "gender": "female",
+    "acoustic_phys": [
+      256.4200134277344,
+      90.44999694824219,
+      2.1484999656677246,
+      14.762499809265137,
+      7.159999847412109
+    ],
+    "stress_label": "stress"
+  },
+  "visec_022_angry_02258": {
+    "wav": "data/raw/ViSEC/wav/visec_022_angry_02258.wav",
+    "duration": 1.79,
+    "speaker_id": "visec_spk_022",
+    "emotion_label": "angry",
+    "accent": "north",
+    "gender": "female",
+    "acoustic_phys": [
+      324.1400146484375,
+      77.77999877929688,
+      3.6960999965667725,
+      19.750099182128906,
+      4.119999885559082
+    ],
+    "stress_label": "stress"
+  },
+  "visec_012_angry_02265": {
+    "wav": "data/raw/ViSEC/wav/visec_012_angry_02265.wav",
+    "duration": 1.98,
+    "speaker_id": "visec_spk_012",
+    "emotion_label": "angry",
+    "accent": "north",
+    "gender": "male",
+    "acoustic_phys": [
+      203.11000061035156,
+      49.86000061035156,
+      2.1198999881744385,
+      14.833999633789062,
+      9.100000381469727
+    ],
+    "stress_label": "stress"
+  },
+  "visec_003_angry_02269": {
+    "wav": "data/raw/ViSEC/wav/visec_003_angry_02269.wav",
+    "duration": 3.9,
+    "speaker_id": "visec_spk_003",
+    "emotion_label": "angry",
+    "accent": "north",
+    "gender": "female",
+    "acoustic_phys": [
+      193.58999633789062,
+      84.94000244140625,
+      4.013500213623047,
+      12.754599571228027,
+      6.539999961853027
+    ],
+    "stress_label": "stress"
+  },
+  "visec_015_neutral_02295": {
+    "wav": "data/raw/ViSEC/wav/visec_015_neutral_02295.wav",
+    "duration": 10.82,
+    "speaker_id": "visec_spk_015",
+    "emotion_label": "neutral",
+    "accent": "south",
+    "gender": "male",
+    "acoustic_phys": [
+      142.85000610351562,
+      100.81999969482422,
+      2.785799980163574,
+      14.954500198364258,
+      5.019999980926514
+    ],
+    "stress_label": "normal"
+  },
+  "visec_032_neutral_02304": {
+    "wav": "data/raw/ViSEC/wav/visec_032_neutral_02304.wav",
+    "duration": 2.37,
+    "speaker_id": "visec_spk_032",
+    "emotion_label": "neutral",
+    "accent": "south",
+    "gender": "female",
+    "acoustic_phys": [
+      243.66000366210938,
+      71.98999786376953,
+      2.873800039291382,
+      15.645000457763672,
+      7.980000019073486
+    ],
+    "stress_label": "normal"
+  },
+  "visec_024_angry_02306": {
+    "wav": "data/raw/ViSEC/wav/visec_024_angry_02306.wav",
+    "duration": 1.6,
+    "speaker_id": "visec_spk_024",
+    "emotion_label": "angry",
+    "accent": "south",
+    "gender": "male",
+    "acoustic_phys": [
+      197.86000061035156,
+      80.94999694824219,
+      3.4723000526428223,
+      10.232999801635742,
+      6.690000057220459
+    ],
+    "stress_label": "stress"
+  },
+  "visec_057_neutral_02311": {
+    "wav": "data/raw/ViSEC/wav/visec_057_neutral_02311.wav",
+    "duration": 1.02,
+    "speaker_id": "visec_spk_057",
+    "emotion_label": "neutral",
+    "accent": "north",
+    "gender": "male",
+    "acoustic_phys": [
+      92.27999877929688,
+      6.239999771118164,
+      2.0452001094818115,
+      10.519599914550781,
+      10.039999961853027
+    ],
+    "stress_label": "normal"
+  },
+  "visec_057_angry_02312": {
+    "wav": "data/raw/ViSEC/wav/visec_057_angry_02312.wav",
+    "duration": 1.98,
+    "speaker_id": "visec_spk_057",
+    "emotion_label": "angry",
+    "accent": "north",
+    "gender": "male",
+    "acoustic_phys": [
+      274.8800048828125,
+      58.369998931884766,
+      1.2346999645233154,
+      9.058099746704102,
+      13.479999542236328
+    ],
+    "stress_label": "stress"
+  },
+  "visec_057_angry_02329": {
+    "wav": "data/raw/ViSEC/wav/visec_057_angry_02329.wav",
+    "duration": 2.75,
+    "speaker_id": "visec_spk_057",
+    "emotion_label": "angry",
+    "accent": "north",
+    "gender": "male",
+    "acoustic_phys": [
+      182.41000366210938,
+      62.0,
+      3.7462000846862793,
+      14.65470027923584,
+      8.029999732971191
+    ],
+    "stress_label": "stress"
+  },
+  "visec_012_angry_02363": {
+    "wav": "data/raw/ViSEC/wav/visec_012_angry_02363.wav",
+    "duration": 3.58,
+    "speaker_id": "visec_spk_012",
+    "emotion_label": "angry",
+    "accent": "north",
+    "gender": "male",
+    "acoustic_phys": [
+      262.25,
+      79.62000274658203,
+      2.6387999057769775,
+      11.465299606323242,
+      9.119999885559082
+    ],
+    "stress_label": "stress"
+  },
+  "visec_015_neutral_02376": {
+    "wav": "data/raw/ViSEC/wav/visec_015_neutral_02376.wav",
+    "duration": 1.6,
+    "speaker_id": "visec_spk_015",
+    "emotion_label": "neutral",
+    "accent": "south",
+    "gender": "male",
+    "acoustic_phys": [
+      120.7699966430664,
+      41.0,
+      2.731100082397461,
+      15.680399894714355,
+      4.420000076293945
+    ],
+    "stress_label": "normal"
+  },
+  "visec_024_neutral_02383": {
+    "wav": "data/raw/ViSEC/wav/visec_024_neutral_02383.wav",
+    "duration": 1.02,
+    "speaker_id": "visec_spk_024",
+    "emotion_label": "neutral",
+    "accent": "south",
+    "gender": "male",
+    "acoustic_phys": [
+      157.11000061035156,
+      31.809999465942383,
+      2.1231000423431396,
+      7.898200035095215,
+      8.84000015258789
+    ],
+    "stress_label": "normal"
+  },
+  "visec_032_neutral_02404": {
+    "wav": "data/raw/ViSEC/wav/visec_032_neutral_02404.wav",
+    "duration": 1.28,
+    "speaker_id": "visec_spk_032",
+    "emotion_label": "neutral",
+    "accent": "south",
+    "gender": "female",
+    "acoustic_phys": [
+      209.82000732421875,
+      55.189998626708984,
+      3.07450008392334,
+      15.107799530029297,
+      9.75
+    ],
+    "stress_label": "normal"
+  },
+  "visec_015_neutral_02434": {
+    "wav": "data/raw/ViSEC/wav/visec_015_neutral_02434.wav",
+    "duration": 1.09,
+    "speaker_id": "visec_spk_015",
+    "emotion_label": "neutral",
+    "accent": "south",
+    "gender": "male",
+    "acoustic_phys": [
+      111.45999908447266,
+      18.239999771118164,
+      2.868799924850464,
+      15.493200302124023,
+      5.340000152587891
+    ],
+    "stress_label": "normal"
+  },
+  "visec_015_neutral_02439": {
+    "wav": "data/raw/ViSEC/wav/visec_015_neutral_02439.wav",
+    "duration": 1.98,
+    "speaker_id": "visec_spk_015",
+    "emotion_label": "neutral",
+    "accent": "south",
+    "gender": "male",
+    "acoustic_phys": [
+      110.5999984741211,
+      22.43000030517578,
+      2.751699924468994,
+      14.063199996948242,
+      7.289999961853027
+    ],
+    "stress_label": "normal"
+  },
+  "visec_015_neutral_02476": {
+    "wav": "data/raw/ViSEC/wav/visec_015_neutral_02476.wav",
+    "duration": 1.28,
+    "speaker_id": "visec_spk_015",
+    "emotion_label": "neutral",
+    "accent": "south",
+    "gender": "male",
+    "acoustic_phys": [
+      121.79000091552734,
+      29.450000762939453,
+      2.4820001125335693,
+      13.680100440979004,
+      5.840000152587891
+    ],
+    "stress_label": "normal"
+  },
+  "visec_012_neutral_02499": {
+    "wav": "data/raw/ViSEC/wav/visec_012_neutral_02499.wav",
+    "duration": 1.22,
+    "speaker_id": "visec_spk_012",
+    "emotion_label": "neutral",
+    "accent": "north",
+    "gender": "male",
+    "acoustic_phys": [
+      188.39999389648438,
+      103.30999755859375,
+      2.466399908065796,
+      15.827400207519531,
+      6.940000057220459
+    ],
+    "stress_label": "normal"
+  },
+  "visec_015_neutral_02515": {
+    "wav": "data/raw/ViSEC/wav/visec_015_neutral_02515.wav",
+    "duration": 1.98,
+    "speaker_id": "visec_spk_015",
+    "emotion_label": "neutral",
+    "accent": "south",
+    "gender": "male",
+    "acoustic_phys": [
+      128.83999633789062,
+      51.22999954223633,
+      2.6498000621795654,
+      16.658199310302734,
+      3.130000114440918
+    ],
+    "stress_label": "normal"
+  },
+  "visec_057_neutral_02530": {
+    "wav": "data/raw/ViSEC/wav/visec_057_neutral_02530.wav",
+    "duration": 1.54,
+    "speaker_id": "visec_spk_057",
+    "emotion_label": "neutral",
+    "accent": "north",
+    "gender": "male",
+    "acoustic_phys": [
+      92.37000274658203,
+      11.869999885559082,
+      2.152400016784668,
+      12.649299621582031,
+      10.529999732971191
+    ],
+    "stress_label": "normal"
+  },
+  "visec_057_neutral_02537": {
+    "wav": "data/raw/ViSEC/wav/visec_057_neutral_02537.wav",
+    "duration": 1.47,
+    "speaker_id": "visec_spk_057",
+    "emotion_label": "neutral",
+    "accent": "north",
+    "gender": "male",
+    "acoustic_phys": [
+      118.33000183105469,
+      18.670000076293945,
+      2.053999900817871,
+      8.13539981842041,
+      12.489999771118164
+    ],
+    "stress_label": "normal"
+  },
+  "visec_033_neutral_02550": {
+    "wav": "data/raw/ViSEC/wav/visec_033_neutral_02550.wav",
+    "duration": 2.05,
+    "speaker_id": "visec_spk_033",
+    "emotion_label": "neutral",
+    "accent": "mid",
+    "gender": "female",
+    "acoustic_phys": [
+      187.1699981689453,
+      60.36000061035156,
+      3.404400110244751,
+      16.789600372314453,
+      8.600000381469727
+    ],
+    "stress_label": "normal"
+  },
+  "visec_057_neutral_02562": {
+    "wav": "data/raw/ViSEC/wav/visec_057_neutral_02562.wav",
+    "duration": 1.79,
+    "speaker_id": "visec_spk_057",
+    "emotion_label": "neutral",
+    "accent": "north",
+    "gender": "male",
+    "acoustic_phys": [
+      115.70999908447266,
+      19.3700008392334,
+      2.568000078201294,
+      11.616100311279297,
+      12.329999923706055
+    ],
+    "stress_label": "normal"
+  },
+  "visec_024_angry_02566": {
+    "wav": "data/raw/ViSEC/wav/visec_024_angry_02566.wav",
+    "duration": 1.79,
+    "speaker_id": "visec_spk_024",
+    "emotion_label": "angry",
+    "accent": "south",
+    "gender": "male",
+    "acoustic_phys": [
+      223.7100067138672,
+      49.04999923706055,
+      3.675100088119507,
+      9.822600364685059,
+      6.25
+    ],
+    "stress_label": "stress"
+  },
+  "visec_071_neutral_02571": {
+    "wav": "data/raw/ViSEC/wav/visec_071_neutral_02571.wav",
+    "duration": 1.02,
+    "speaker_id": "visec_spk_071",
+    "emotion_label": "neutral",
+    "accent": "south",
+    "gender": "female",
+    "acoustic_phys": [
+      170.2100067138672,
+      48.2400016784668,
+      2.329200029373169,
+      11.659899711608887,
+      10.460000038146973
+    ],
+    "stress_label": "normal"
+  },
+  "visec_012_angry_02573": {
+    "wav": "data/raw/ViSEC/wav/visec_012_angry_02573.wav",
+    "duration": 1.02,
+    "speaker_id": "visec_spk_012",
+    "emotion_label": "angry",
+    "accent": "north",
+    "gender": "male",
+    "acoustic_phys": [
+      189.22999572753906,
+      35.029998779296875,
+      3.3173000812530518,
+      13.564000129699707,
+      7.960000038146973
+    ],
+    "stress_label": "stress"
+  },
+  "visec_032_neutral_02574": {
+    "wav": "data/raw/ViSEC/wav/visec_032_neutral_02574.wav",
+    "duration": 1.34,
+    "speaker_id": "visec_spk_032",
+    "emotion_label": "neutral",
+    "accent": "south",
+    "gender": "female",
+    "acoustic_phys": [
+      292.42999267578125,
+      16.75,
+      1.1318999528884888,
+      12.348799705505371,
+      12.420000076293945
+    ],
+    "stress_label": "normal"
+  },
+  "visec_015_angry_02599": {
+    "wav": "data/raw/ViSEC/wav/visec_015_angry_02599.wav",
+    "duration": 3.2,
+    "speaker_id": "visec_spk_015",
+    "emotion_label": "angry",
+    "accent": "south",
+    "gender": "male",
+    "acoustic_phys": [
+      198.49000549316406,
+      30.90999984741211,
+      1.8705999851226807,
+      13.843199729919434,
+      8.119999885559082
+    ],
+    "stress_label": "stress"
+  },
+  "visec_015_neutral_02617": {
+    "wav": "data/raw/ViSEC/wav/visec_015_neutral_02617.wav",
+    "duration": 1.09,
+    "speaker_id": "visec_spk_015",
+    "emotion_label": "neutral",
+    "accent": "south",
+    "gender": "male",
+    "acoustic_phys": [
+      131.1300048828125,
+      37.130001068115234,
+      3.621299982070923,
+      14.369199752807617,
+      5.860000133514404
+    ],
+    "stress_label": "normal"
+  },
+  "visec_003_neutral_02619": {
+    "wav": "data/raw/ViSEC/wav/visec_003_neutral_02619.wav",
+    "duration": 1.98,
+    "speaker_id": "visec_spk_003",
+    "emotion_label": "neutral",
+    "accent": "north",
+    "gender": "female",
+    "acoustic_phys": [
+      199.77999877929688,
+      73.91999816894531,
+      4.028299808502197,
+      16.335800170898438,
+      5.820000171661377
+    ],
+    "stress_label": "normal"
+  },
+  "visec_015_neutral_02624": {
+    "wav": "data/raw/ViSEC/wav/visec_015_neutral_02624.wav",
+    "duration": 1.34,
+    "speaker_id": "visec_spk_015",
+    "emotion_label": "neutral",
+    "accent": "south",
+    "gender": "male",
+    "acoustic_phys": [
+      111.05999755859375,
+      18.6200008392334,
+      2.794100046157837,
+      14.364899635314941,
+      7.71999979019165
+    ],
+    "stress_label": "normal"
+  },
+  "visec_057_neutral_02629": {
+    "wav": "data/raw/ViSEC/wav/visec_057_neutral_02629.wav",
+    "duration": 2.37,
+    "speaker_id": "visec_spk_057",
+    "emotion_label": "neutral",
+    "accent": "north",
+    "gender": "male",
+    "acoustic_phys": [
+      110.70999908447266,
+      25.219999313354492,
+      4.517300128936768,
+      13.221599578857422,
+      6.949999809265137
+    ],
+    "stress_label": "normal"
+  },
+  "visec_032_neutral_02648": {
+    "wav": "data/raw/ViSEC/wav/visec_032_neutral_02648.wav",
+    "duration": 1.09,
+    "speaker_id": "visec_spk_032",
+    "emotion_label": "neutral",
+    "accent": "south",
+    "gender": "female",
+    "acoustic_phys": [
+      226.1999969482422,
+      70.83999633789062,
+      2.699399948120117,
+      13.377300262451172,
+      9.760000228881836
+    ],
+    "stress_label": "normal"
+  },
+  "visec_057_neutral_02653": {
+    "wav": "data/raw/ViSEC/wav/visec_057_neutral_02653.wav",
+    "duration": 2.3,
+    "speaker_id": "visec_spk_057",
+    "emotion_label": "neutral",
+    "accent": "north",
+    "gender": "male",
+    "acoustic_phys": [
+      104.12999725341797,
+      18.600000381469727,
+      2.7058000564575195,
+      12.92490005493164,
+      4.730000019073486
+    ],
+    "stress_label": "normal"
+  },
+  "visec_032_neutral_02670": {
+    "wav": "data/raw/ViSEC/wav/visec_032_neutral_02670.wav",
+    "duration": 1.54,
+    "speaker_id": "visec_spk_032",
+    "emotion_label": "neutral",
+    "accent": "south",
+    "gender": "female",
+    "acoustic_phys": [
+      264.2699890136719,
+      50.83000183105469,
+      2.349100112915039,
+      15.343600273132324,
+      7.099999904632568
+    ],
+    "stress_label": "normal"
+  },
+  "visec_015_neutral_02709": {
+    "wav": "data/raw/ViSEC/wav/visec_015_neutral_02709.wav",
+    "duration": 1.09,
+    "speaker_id": "visec_spk_015",
+    "emotion_label": "neutral",
+    "accent": "south",
+    "gender": "male",
+    "acoustic_phys": [
+      117.98999786376953,
+      21.0,
+      3.6019999980926514,
+      18.888200759887695,
+      3.940000057220459
+    ],
+    "stress_label": "normal"
+  },
+  "visec_012_neutral_02718": {
+    "wav": "data/raw/ViSEC/wav/visec_012_neutral_02718.wav",
+    "duration": 1.34,
+    "speaker_id": "visec_spk_012",
+    "emotion_label": "neutral",
+    "accent": "north",
+    "gender": "male",
+    "acoustic_phys": [
+      272.75,
+      133.0800018310547,
+      2.569999933242798,
+      14.458100318908691,
+      6.980000019073486
+    ],
+    "stress_label": "normal"
+  },
+  "visec_003_neutral_02735": {
+    "wav": "data/raw/ViSEC/wav/visec_003_neutral_02735.wav",
+    "duration": 2.37,
+    "speaker_id": "visec_spk_003",
+    "emotion_label": "neutral",
+    "accent": "north",
+    "gender": "female",
+    "acoustic_phys": [
+      261.8699951171875,
+      54.41999816894531,
+      1.6187000274658203,
+      8.070899963378906,
+      15.350000381469727
+    ],
+    "stress_label": "normal"
+  },
+  "visec_015_neutral_02739": {
+    "wav": "data/raw/ViSEC/wav/visec_015_neutral_02739.wav",
+    "duration": 1.6,
+    "speaker_id": "visec_spk_015",
+    "emotion_label": "neutral",
+    "accent": "south",
+    "gender": "male",
+    "acoustic_phys": [
+      176.5,
+      163.36000061035156,
+      6.069300174713135,
+      16.194499969482422,
+      0.9200000166893005
+    ],
+    "stress_label": "normal"
+  },
+  "visec_015_neutral_02754": {
+    "wav": "data/raw/ViSEC/wav/visec_015_neutral_02754.wav",
+    "duration": 2.88,
+    "speaker_id": "visec_spk_015",
+    "emotion_label": "neutral",
+    "accent": "south",
+    "gender": "male",
+    "acoustic_phys": [
+      147.13999938964844,
+      119.66000366210938,
+      3.1691999435424805,
+      19.929399490356445,
+      4.119999885559082
+    ],
+    "stress_label": "normal"
+  },
+  "visec_012_angry_02761": {
+    "wav": "data/raw/ViSEC/wav/visec_012_angry_02761.wav",
+    "duration": 1.89,
+    "speaker_id": "visec_spk_012",
+    "emotion_label": "angry",
+    "accent": "north",
+    "gender": "male",
+    "acoustic_phys": [
+      197.49000549316406,
+      40.81999969482422,
+      2.6054000854492188,
+      9.654199600219727,
+      9.829999923706055
+    ],
+    "stress_label": "stress"
+  },
+  "visec_063_angry_02767": {
+    "wav": "data/raw/ViSEC/wav/visec_063_angry_02767.wav",
+    "duration": 1.6,
+    "speaker_id": "visec_spk_063",
+    "emotion_label": "angry",
+    "accent": "south",
+    "gender": "male",
+    "acoustic_phys": [
+      139.41000366210938,
+      27.469999313354492,
+      3.575500011444092,
+      15.008000373840332,
+      10.149999618530273
+    ],
+    "stress_label": "stress"
+  },
+  "visec_063_neutral_02789": {
+    "wav": "data/raw/ViSEC/wav/visec_063_neutral_02789.wav",
+    "duration": 1.22,
+    "speaker_id": "visec_spk_063",
+    "emotion_label": "neutral",
+    "accent": "south",
+    "gender": "male",
+    "acoustic_phys": [
+      139.49000549316406,
+      27.549999237060547,
+      4.537899971008301,
+      12.077099800109863,
+      10.520000457763672
+    ],
+    "stress_label": "normal"
+  },
+  "visec_015_neutral_02790": {
+    "wav": "data/raw/ViSEC/wav/visec_015_neutral_02790.wav",
+    "duration": 2.3,
+    "speaker_id": "visec_spk_015",
+    "emotion_label": "neutral",
+    "accent": "south",
+    "gender": "male",
+    "acoustic_phys": [
+      164.9499969482422,
+      150.32000732421875,
+      3.5332000255584717,
+      18.518600463867188,
+      5.059999942779541
+    ],
+    "stress_label": "normal"
+  },
+  "visec_032_neutral_02794": {
+    "wav": "data/raw/ViSEC/wav/visec_032_neutral_02794.wav",
+    "duration": 1.22,
+    "speaker_id": "visec_spk_032",
+    "emotion_label": "neutral",
+    "accent": "south",
+    "gender": "female",
+    "acoustic_phys": [
+      206.60000610351562,
+      49.650001525878906,
+      2.3369998931884766,
+      14.452799797058105,
+      10.90999984741211
+    ],
+    "stress_label": "normal"
+  },
+  "visec_012_angry_02798": {
+    "wav": "data/raw/ViSEC/wav/visec_012_angry_02798.wav",
+    "duration": 2.37,
+    "speaker_id": "visec_spk_012",
+    "emotion_label": "angry",
+    "accent": "north",
+    "gender": "male",
+    "acoustic_phys": [
+      241.7899932861328,
+      77.80999755859375,
+      2.3949999809265137,
+      12.253600120544434,
+      8.899999618530273
+    ],
+    "stress_label": "stress"
+  },
+  "visec_015_neutral_02799": {
+    "wav": "data/raw/ViSEC/wav/visec_015_neutral_02799.wav",
+    "duration": 1.22,
+    "speaker_id": "visec_spk_015",
+    "emotion_label": "neutral",
+    "accent": "south",
+    "gender": "male",
+    "acoustic_phys": [
+      328.92999267578125,
+      189.67999267578125,
+      6.024400234222412,
+      20.895000457763672,
+      4.03000020980835
+    ],
+    "stress_label": "normal"
+  },
+  "visec_123_neutral_02804": {
+    "wav": "data/raw/ViSEC/wav/visec_123_neutral_02804.wav",
+    "duration": 2.37,
+    "speaker_id": "visec_spk_123",
+    "emotion_label": "neutral",
+    "accent": "south",
+    "gender": "female",
+    "acoustic_phys": [
+      226.97999572753906,
+      44.369998931884766,
+      1.825600028038025,
+      7.970900058746338,
+      15.319999694824219
+    ],
+    "stress_label": "normal"
+  },
+  "visec_015_neutral_02806": {
+    "wav": "data/raw/ViSEC/wav/visec_015_neutral_02806.wav",
+    "duration": 1.15,
+    "speaker_id": "visec_spk_015",
+    "emotion_label": "neutral",
+    "accent": "south",
+    "gender": "male",
+    "acoustic_phys": [
+      177.92999267578125,
+      136.38999938964844,
+      4.819799900054932,
+      25.111000061035156,
+      3.299999952316284
+    ],
+    "stress_label": "normal"
+  },
+  "visec_113_angry_02807": {
+    "wav": "data/raw/ViSEC/wav/visec_113_angry_02807.wav",
+    "duration": 2.82,
+    "speaker_id": "visec_spk_113",
+    "emotion_label": "angry",
+    "accent": "south",
+    "gender": "male",
+    "acoustic_phys": [
+      205.85000610351562,
+      112.27999877929688,
+      3.141900062561035,
+      18.027099609375,
+      4.699999809265137
+    ],
+    "stress_label": "stress"
+  },
+  "visec_003_neutral_02820": {
+    "wav": "data/raw/ViSEC/wav/visec_003_neutral_02820.wav",
+    "duration": 1.09,
+    "speaker_id": "visec_spk_003",
+    "emotion_label": "neutral",
+    "accent": "north",
+    "gender": "female",
+    "acoustic_phys": [
+      188.55999755859375,
+      41.97999954223633,
+      2.232800006866455,
+      7.949100017547607,
+      12.880000114440918
+    ],
+    "stress_label": "normal"
+  },
+  "visec_008_angry_02834": {
+    "wav": "data/raw/ViSEC/wav/visec_008_angry_02834.wav",
+    "duration": 4.29,
+    "speaker_id": "visec_spk_008",
+    "emotion_label": "angry",
+    "accent": "south",
+    "gender": "female",
+    "acoustic_phys": [
+      269.9700012207031,
+      69.2699966430664,
+      1.6884000301361084,
+      9.677200317382812,
+      13.050000190734863
+    ],
+    "stress_label": "stress"
+  },
+  "visec_113_angry_02843": {
+    "wav": "data/raw/ViSEC/wav/visec_113_angry_02843.wav",
+    "duration": 3.01,
+    "speaker_id": "visec_spk_113",
+    "emotion_label": "angry",
+    "accent": "south",
+    "gender": "male",
+    "acoustic_phys": [
+      246.5500030517578,
+      81.4000015258789,
+      3.205199956893921,
+      15.753000259399414,
+      6.449999809265137
+    ],
+    "stress_label": "stress"
+  },
+  "visec_015_neutral_02878": {
+    "wav": "data/raw/ViSEC/wav/visec_015_neutral_02878.wav",
+    "duration": 1.47,
+    "speaker_id": "visec_spk_015",
+    "emotion_label": "neutral",
+    "accent": "south",
+    "gender": "male",
+    "acoustic_phys": [
+      105.31999969482422,
+      74.4000015258789,
+      4.3796000480651855,
+      17.789600372314453,
+      5.900000095367432
+    ],
+    "stress_label": "normal"
+  },
+  "visec_123_neutral_02880": {
+    "wav": "data/raw/ViSEC/wav/visec_123_neutral_02880.wav",
+    "duration": 1.73,
+    "speaker_id": "visec_spk_123",
+    "emotion_label": "neutral",
+    "accent": "south",
+    "gender": "female",
+    "acoustic_phys": [
+      211.5399932861328,
+      52.790000915527344,
+      1.7732000350952148,
+      7.55709981918335,
+      14.619999885559082
+    ],
+    "stress_label": "normal"
+  },
+  "visec_123_neutral_02882": {
+    "wav": "data/raw/ViSEC/wav/visec_123_neutral_02882.wav",
+    "duration": 1.02,
+    "speaker_id": "visec_spk_123",
+    "emotion_label": "neutral",
+    "accent": "south",
+    "gender": "female",
+    "acoustic_phys": [
+      227.00999450683594,
+      59.2599983215332,
+      2.2504000663757324,
+      10.942899703979492,
+      9.34000015258789
+    ],
+    "stress_label": "normal"
+  },
+  "visec_063_angry_02898": {
+    "wav": "data/raw/ViSEC/wav/visec_063_angry_02898.wav",
+    "duration": 1.47,
+    "speaker_id": "visec_spk_063",
+    "emotion_label": "angry",
+    "accent": "south",
+    "gender": "male",
+    "acoustic_phys": [
+      154.9600067138672,
+      30.5,
+      3.08240008354187,
+      11.206500053405762,
+      11.699999809265137
+    ],
+    "stress_label": "stress"
+  },
+  "visec_012_angry_02909": {
+    "wav": "data/raw/ViSEC/wav/visec_012_angry_02909.wav",
+    "duration": 2.88,
+    "speaker_id": "visec_spk_012",
+    "emotion_label": "angry",
+    "accent": "north",
+    "gender": "male",
+    "acoustic_phys": [
+      184.88999938964844,
+      34.970001220703125,
+      2.816200017929077,
+      11.453800201416016,
+      8.15999984741211
+    ],
+    "stress_label": "stress"
+  },
+  "visec_003_angry_02929": {
+    "wav": "data/raw/ViSEC/wav/visec_003_angry_02929.wav",
+    "duration": 2.43,
+    "speaker_id": "visec_spk_003",
+    "emotion_label": "angry",
+    "accent": "north",
+    "gender": "female",
+    "acoustic_phys": [
+      349.8800048828125,
+      55.7400016784668,
+      1.8976999521255493,
+      11.08899974822998,
+      9.710000038146973
+    ],
+    "stress_label": "stress"
+  },
+  "visec_087_neutral_02947": {
+    "wav": "data/raw/ViSEC/wav/visec_087_neutral_02947.wav",
+    "duration": 2.37,
+    "speaker_id": "visec_spk_087",
+    "emotion_label": "neutral",
+    "accent": "north",
+    "gender": "male",
+    "acoustic_phys": [
+      149.77999877929688,
+      62.9900016784668,
+      2.4690001010894775,
+      18.0132999420166,
+      5.539999961853027
+    ],
+    "stress_label": "normal"
+  },
+  "visec_015_neutral_02956": {
+    "wav": "data/raw/ViSEC/wav/visec_015_neutral_02956.wav",
+    "duration": 1.09,
+    "speaker_id": "visec_spk_015",
+    "emotion_label": "neutral",
+    "accent": "south",
+    "gender": "male",
+    "acoustic_phys": [
+      121.44000244140625,
+      103.66000366210938,
+      3.0936999320983887,
+      13.642600059509277,
+      6.010000228881836
+    ],
+    "stress_label": "normal"
+  },
+  "visec_012_neutral_02974": {
+    "wav": "data/raw/ViSEC/wav/visec_012_neutral_02974.wav",
+    "duration": 1.98,
+    "speaker_id": "visec_spk_012",
+    "emotion_label": "neutral",
+    "accent": "north",
+    "gender": "male",
+    "acoustic_phys": [
+      230.52999877929688,
+      67.36000061035156,
+      2.8046998977661133,
+      14.706000328063965,
+      4.5
+    ],
+    "stress_label": "normal"
+  },
+  "visec_012_angry_02990": {
+    "wav": "data/raw/ViSEC/wav/visec_012_angry_02990.wav",
+    "duration": 1.41,
+    "speaker_id": "visec_spk_012",
+    "emotion_label": "angry",
+    "accent": "north",
+    "gender": "male",
+    "acoustic_phys": [
+      257.0,
+      108.38999938964844,
+      4.063799858093262,
+      18.2106990814209,
+      6.369999885559082
+    ],
+    "stress_label": "stress"
+  },
+  "visec_057_angry_02994": {
+    "wav": "data/raw/ViSEC/wav/visec_057_angry_02994.wav",
+    "duration": 1.98,
+    "speaker_id": "visec_spk_057",
+    "emotion_label": "angry",
+    "accent": "north",
+    "gender": "male",
+    "acoustic_phys": [
+      108.87999725341797,
+      32.18000030517578,
+      5.481200218200684,
+      15.978899955749512,
+      6.53000020980835
+    ],
+    "stress_label": "stress"
+  },
+  "visec_063_neutral_03011": {
+    "wav": "data/raw/ViSEC/wav/visec_063_neutral_03011.wav",
+    "duration": 1.22,
+    "speaker_id": "visec_spk_063",
+    "emotion_label": "neutral",
+    "accent": "south",
+    "gender": "male",
+    "acoustic_phys": [
+      140.67999267578125,
+      17.739999771118164,
+      3.5543999671936035,
+      12.903400421142578,
+      7.949999809265137
+    ],
+    "stress_label": "normal"
+  },
+  "visec_063_angry_03029": {
+    "wav": "data/raw/ViSEC/wav/visec_063_angry_03029.wav",
+    "duration": 1.92,
+    "speaker_id": "visec_spk_063",
+    "emotion_label": "angry",
+    "accent": "south",
+    "gender": "male",
+    "acoustic_phys": [
+      153.25999450683594,
+      41.7400016784668,
+      4.189899921417236,
+      15.134699821472168,
+      8.319999694824219
+    ],
+    "stress_label": "stress"
+  },
+  "visec_033_neutral_03031": {
+    "wav": "data/raw/ViSEC/wav/visec_033_neutral_03031.wav",
+    "duration": 11.52,
+    "speaker_id": "visec_spk_033",
+    "emotion_label": "neutral",
+    "accent": "mid",
+    "gender": "female",
+    "acoustic_phys": [
+      211.83999633789062,
+      71.04000091552734,
+      2.4788999557495117,
+      13.197500228881836,
+      12.149999618530273
+    ],
+    "stress_label": "normal"
+  },
+  "visec_057_neutral_03073": {
+    "wav": "data/raw/ViSEC/wav/visec_057_neutral_03073.wav",
+    "duration": 1.47,
+    "speaker_id": "visec_spk_057",
+    "emotion_label": "neutral",
+    "accent": "north",
+    "gender": "male",
+    "acoustic_phys": [
+      94.68000030517578,
+      15.649999618530273,
+      8.022600173950195,
+      18.992000579833984,
+      2.9100000858306885
+    ],
+    "stress_label": "normal"
+  },
+  "visec_113_neutral_03099": {
+    "wav": "data/raw/ViSEC/wav/visec_113_neutral_03099.wav",
+    "duration": 1.22,
+    "speaker_id": "visec_spk_113",
+    "emotion_label": "neutral",
+    "accent": "south",
+    "gender": "male",
+    "acoustic_phys": [
+      152.52000427246094,
+      29.549999237060547,
+      1.9987000226974487,
+      15.541899681091309,
+      6.71999979019165
+    ],
+    "stress_label": "normal"
+  },
+  "visec_134_neutral_03110": {
+    "wav": "data/raw/ViSEC/wav/visec_134_neutral_03110.wav",
+    "duration": 1.98,
+    "speaker_id": "visec_spk_134",
+    "emotion_label": "neutral",
+    "accent": "south",
+    "gender": "female",
+    "acoustic_phys": [
+      268.0,
+      65.30999755859375,
+      1.6474000215530396,
+      10.436200141906738,
+      10.949999809265137
+    ],
+    "stress_label": "normal"
+  },
+  "visec_057_neutral_03126": {
+    "wav": "data/raw/ViSEC/wav/visec_057_neutral_03126.wav",
+    "duration": 1.66,
+    "speaker_id": "visec_spk_057",
+    "emotion_label": "neutral",
+    "accent": "north",
+    "gender": "male",
+    "acoustic_phys": [
+      106.44999694824219,
+      10.890000343322754,
+      2.210900068283081,
+      10.370599746704102,
+      7.949999809265137
+    ],
+    "stress_label": "normal"
+  },
+  "visec_032_neutral_03128": {
+    "wav": "data/raw/ViSEC/wav/visec_032_neutral_03128.wav",
+    "duration": 1.98,
+    "speaker_id": "visec_spk_032",
+    "emotion_label": "neutral",
+    "accent": "south",
+    "gender": "female",
+    "acoustic_phys": [
+      219.44000244140625,
+      50.939998626708984,
+      1.968999981880188,
+      16.085800170898438,
+      7.789999961853027
+    ],
+    "stress_label": "normal"
+  },
+  "visec_003_neutral_03134": {
+    "wav": "data/raw/ViSEC/wav/visec_003_neutral_03134.wav",
+    "duration": 2.37,
+    "speaker_id": "visec_spk_003",
+    "emotion_label": "neutral",
+    "accent": "north",
+    "gender": "female",
+    "acoustic_phys": [
+      191.11000061035156,
+      24.56999969482422,
+      1.7282999753952026,
+      8.500300407409668,
+      11.5600004196167
+    ],
+    "stress_label": "normal"
+  },
+  "visec_057_neutral_03156": {
+    "wav": "data/raw/ViSEC/wav/visec_057_neutral_03156.wav",
+    "duration": 1.6,
+    "speaker_id": "visec_spk_057",
+    "emotion_label": "neutral",
+    "accent": "north",
+    "gender": "male",
+    "acoustic_phys": [
+      103.30999755859375,
+      16.079999923706055,
+      3.6466000080108643,
+      13.660099983215332,
+      6.949999809265137
+    ],
+    "stress_label": "normal"
+  },
+  "visec_003_neutral_03164": {
+    "wav": "data/raw/ViSEC/wav/visec_003_neutral_03164.wav",
+    "duration": 3.97,
+    "speaker_id": "visec_spk_003",
+    "emotion_label": "neutral",
+    "accent": "north",
+    "gender": "female",
+    "acoustic_phys": [
+      227.08999633789062,
+      57.369998931884766,
+      2.7811999320983887,
+      9.036800384521484,
+      10.75
+    ],
+    "stress_label": "normal"
+  },
+  "visec_015_neutral_03170": {
+    "wav": "data/raw/ViSEC/wav/visec_015_neutral_03170.wav",
+    "duration": 1.92,
+    "speaker_id": "visec_spk_015",
+    "emotion_label": "neutral",
+    "accent": "south",
+    "gender": "male",
+    "acoustic_phys": [
+      138.38999938964844,
+      22.459999084472656,
+      2.530100107192993,
+      14.002300262451172,
+      8.130000114440918
+    ],
+    "stress_label": "normal"
+  },
+  "visec_071_neutral_03173": {
+    "wav": "data/raw/ViSEC/wav/visec_071_neutral_03173.wav",
+    "duration": 1.34,
+    "speaker_id": "visec_spk_071",
+    "emotion_label": "neutral",
+    "accent": "south",
+    "gender": "female",
+    "acoustic_phys": [
+      177.9199981689453,
+      15.149999618530273,
+      2.768899917602539,
+      9.916899681091309,
+      11.649999618530273
+    ],
+    "stress_label": "normal"
+  },
+  "visec_003_angry_03175": {
+    "wav": "data/raw/ViSEC/wav/visec_003_angry_03175.wav",
+    "duration": 2.62,
+    "speaker_id": "visec_spk_003",
+    "emotion_label": "angry",
+    "accent": "north",
+    "gender": "female",
+    "acoustic_phys": [
+      331.95001220703125,
+      41.2400016784668,
+      1.6996999979019165,
+      9.851499557495117,
+      10.319999694824219
+    ],
+    "stress_label": "stress"
+  },
+  "visec_113_neutral_03192": {
+    "wav": "data/raw/ViSEC/wav/visec_113_neutral_03192.wav",
+    "duration": 3.2,
+    "speaker_id": "visec_spk_113",
+    "emotion_label": "neutral",
+    "accent": "south",
+    "gender": "male",
+    "acoustic_phys": [
+      154.47999572753906,
+      23.559999465942383,
+      4.618800163269043,
+      18.228200912475586,
+      4.869999885559082
+    ],
+    "stress_label": "normal"
+  },
+  "visec_015_angry_03197": {
+    "wav": "data/raw/ViSEC/wav/visec_015_angry_03197.wav",
+    "duration": 1.98,
+    "speaker_id": "visec_spk_015",
+    "emotion_label": "angry",
+    "accent": "south",
+    "gender": "male",
+    "acoustic_phys": [
+      258.07000732421875,
+      90.48999786376953,
+      3.2279999256134033,
+      17.018800735473633,
+      4.619999885559082
+    ],
+    "stress_label": "stress"
+  },
+  "visec_003_angry_03209": {
+    "wav": "data/raw/ViSEC/wav/visec_003_angry_03209.wav",
+    "duration": 4.42,
+    "speaker_id": "visec_spk_003",
+    "emotion_label": "angry",
+    "accent": "north",
+    "gender": "female",
+    "acoustic_phys": [
+      321.9599914550781,
+      63.04999923706055,
+      2.0220999717712402,
+      11.324399948120117,
+      10.350000381469727
+    ],
+    "stress_label": "stress"
+  },
+  "visec_015_neutral_03211": {
+    "wav": "data/raw/ViSEC/wav/visec_015_neutral_03211.wav",
+    "duration": 1.98,
+    "speaker_id": "visec_spk_015",
+    "emotion_label": "neutral",
+    "accent": "south",
+    "gender": "male",
+    "acoustic_phys": [
+      145.86000061035156,
+      42.5,
+      2.495500087738037,
+      16.172399520874023,
+      4.159999847412109
+    ],
+    "stress_label": "normal"
+  },
+  "visec_033_neutral_03213": {
+    "wav": "data/raw/ViSEC/wav/visec_033_neutral_03213.wav",
+    "duration": 11.9,
+    "speaker_id": "visec_spk_033",
+    "emotion_label": "neutral",
+    "accent": "mid",
+    "gender": "female",
+    "acoustic_phys": [
+      227.75,
+      65.31999969482422,
+      2.68179988861084,
+      11.279899597167969,
+      12.880000114440918
+    ],
+    "stress_label": "normal"
+  },
+  "visec_012_neutral_03220": {
+    "wav": "data/raw/ViSEC/wav/visec_012_neutral_03220.wav",
+    "duration": 3.01,
+    "speaker_id": "visec_spk_012",
+    "emotion_label": "neutral",
+    "accent": "north",
+    "gender": "male",
+    "acoustic_phys": [
+      161.3000030517578,
+      70.44000244140625,
+      3.755000114440918,
+      15.297599792480469,
+      8.640000343322754
+    ],
+    "stress_label": "normal"
+  },
+  "visec_003_angry_03233": {
+    "wav": "data/raw/ViSEC/wav/visec_003_angry_03233.wav",
+    "duration": 2.82,
+    "speaker_id": "visec_spk_003",
+    "emotion_label": "angry",
+    "accent": "north",
+    "gender": "female",
+    "acoustic_phys": [
+      320.54998779296875,
+      50.22999954223633,
+      1.8808000087738037,
+      10.406800270080566,
+      12.789999961853027
+    ],
+    "stress_label": "stress"
+  },
+  "visec_012_angry_03235": {
+    "wav": "data/raw/ViSEC/wav/visec_012_angry_03235.wav",
+    "duration": 1.98,
+    "speaker_id": "visec_spk_012",
+    "emotion_label": "angry",
+    "accent": "north",
+    "gender": "male",
+    "acoustic_phys": [
+      274.0899963378906,
+      65.80000305175781,
+      2.7988998889923096,
+      13.062700271606445,
+      10.710000038146973
+    ],
+    "stress_label": "stress"
+  },
+  "visec_031_neutral_03247": {
+    "wav": "data/raw/ViSEC/wav/visec_031_neutral_03247.wav",
+    "duration": 1.98,
+    "speaker_id": "visec_spk_031",
+    "emotion_label": "neutral",
+    "accent": "north",
+    "gender": "female",
+    "acoustic_phys": [
+      206.8300018310547,
+      28.399999618530273,
+      2.062299966812134,
+      9.455499649047852,
+      10.479999542236328
+    ],
+    "stress_label": "normal"
+  },
+  "visec_123_neutral_03252": {
+    "wav": "data/raw/ViSEC/wav/visec_123_neutral_03252.wav",
+    "duration": 1.15,
+    "speaker_id": "visec_spk_123",
+    "emotion_label": "neutral",
+    "accent": "south",
+    "gender": "female",
+    "acoustic_phys": [
+      223.75999450683594,
+      27.200000762939453,
+      2.0369999408721924,
+      9.023500442504883,
+      13.289999961853027
+    ],
+    "stress_label": "normal"
+  },
+  "visec_012_angry_03267": {
+    "wav": "data/raw/ViSEC/wav/visec_012_angry_03267.wav",
+    "duration": 3.34,
+    "speaker_id": "visec_spk_012",
+    "emotion_label": "angry",
+    "accent": "north",
+    "gender": "male",
+    "acoustic_phys": [
+      265.6400146484375,
+      114.23999786376953,
+      2.6654000282287598,
+      15.927399635314941,
+      7.230000019073486
+    ],
+    "stress_label": "stress"
+  },
+  "visec_024_angry_03273": {
+    "wav": "data/raw/ViSEC/wav/visec_024_angry_03273.wav",
+    "duration": 1.34,
+    "speaker_id": "visec_spk_024",
+    "emotion_label": "angry",
+    "accent": "south",
+    "gender": "male",
+    "acoustic_phys": [
+      214.05999755859375,
+      68.51000213623047,
+      3.0339999198913574,
+      10.118900299072266,
+      8.630000114440918
+    ],
+    "stress_label": "stress"
+  },
+  "visec_057_neutral_03318": {
+    "wav": "data/raw/ViSEC/wav/visec_057_neutral_03318.wav",
+    "duration": 3.58,
+    "speaker_id": "visec_spk_057",
+    "emotion_label": "neutral",
+    "accent": "north",
+    "gender": "male",
+    "acoustic_phys": [
+      134.77999877929688,
+      26.530000686645508,
+      2.351799964904785,
+      11.3927001953125,
+      9.350000381469727
+    ],
+    "stress_label": "normal"
+  },
+  "visec_015_neutral_03324": {
+    "wav": "data/raw/ViSEC/wav/visec_015_neutral_03324.wav",
+    "duration": 3.97,
+    "speaker_id": "visec_spk_015",
+    "emotion_label": "neutral",
+    "accent": "south",
+    "gender": "male",
+    "acoustic_phys": [
+      101.70999908447266,
+      65.41999816894531,
+      3.3671000003814697,
+      17.115100860595703,
+      6.449999809265137
+    ],
+    "stress_label": "normal"
+  },
+  "visec_015_angry_03325": {
+    "wav": "data/raw/ViSEC/wav/visec_015_angry_03325.wav",
+    "duration": 1.73,
+    "speaker_id": "visec_spk_015",
+    "emotion_label": "angry",
+    "accent": "south",
+    "gender": "male",
+    "acoustic_phys": [
+      185.97000122070312,
+      146.50999450683594,
+      8.915300369262695,
+      19.756000518798828,
+      3.569999933242798
+    ],
+    "stress_label": "stress"
+  },
+  "visec_015_neutral_03329": {
+    "wav": "data/raw/ViSEC/wav/visec_015_neutral_03329.wav",
+    "duration": 2.5,
+    "speaker_id": "visec_spk_015",
+    "emotion_label": "neutral",
+    "accent": "south",
+    "gender": "male",
+    "acoustic_phys": [
+      189.25,
+      91.43000030517578,
+      3.27839994430542,
+      16.76740074157715,
+      6.010000228881836
+    ],
+    "stress_label": "normal"
+  },
+  "visec_015_neutral_03337": {
+    "wav": "data/raw/ViSEC/wav/visec_015_neutral_03337.wav",
+    "duration": 1.02,
+    "speaker_id": "visec_spk_015",
+    "emotion_label": "neutral",
+    "accent": "south",
+    "gender": "male",
+    "acoustic_phys": [
+      117.30000305175781,
+      97.61000061035156,
+      3.275099992752075,
+      15.438899993896484,
+      4.619999885559082
+    ],
+    "stress_label": "normal"
+  },
+  "visec_012_neutral_03353": {
+    "wav": "data/raw/ViSEC/wav/visec_012_neutral_03353.wav",
+    "duration": 1.6,
+    "speaker_id": "visec_spk_012",
+    "emotion_label": "neutral",
+    "accent": "north",
+    "gender": "male",
+    "acoustic_phys": [
+      239.1999969482422,
+      78.80000305175781,
+      3.7741000652313232,
+      13.784600257873535,
+      7.690000057220459
+    ],
+    "stress_label": "normal"
+  },
+  "visec_063_angry_03355": {
+    "wav": "data/raw/ViSEC/wav/visec_063_angry_03355.wav",
+    "duration": 1.86,
+    "speaker_id": "visec_spk_063",
+    "emotion_label": "angry",
+    "accent": "south",
+    "gender": "male",
+    "acoustic_phys": [
+      175.77999877929688,
+      49.849998474121094,
+      3.6596999168395996,
+      11.261099815368652,
+      8.420000076293945
+    ],
+    "stress_label": "stress"
+  },
+  "visec_032_neutral_03358": {
+    "wav": "data/raw/ViSEC/wav/visec_032_neutral_03358.wav",
+    "duration": 5.44,
+    "speaker_id": "visec_spk_032",
+    "emotion_label": "neutral",
+    "accent": "south",
+    "gender": "female",
+    "acoustic_phys": [
+      250.5500030517578,
+      50.2599983215332,
+      1.968999981880188,
+      10.908300399780273,
+      13.069999694824219
+    ],
+    "stress_label": "normal"
+  },
+  "visec_012_angry_03370": {
+    "wav": "data/raw/ViSEC/wav/visec_012_angry_03370.wav",
+    "duration": 4.29,
+    "speaker_id": "visec_spk_012",
+    "emotion_label": "angry",
+    "accent": "north",
+    "gender": "male",
+    "acoustic_phys": [
+      314.79998779296875,
+      98.94999694824219,
+      2.136399984359741,
+      12.057700157165527,
+      10.1899995803833
+    ],
+    "stress_label": "stress"
+  },
+  "visec_033_neutral_03418": {
+    "wav": "data/raw/ViSEC/wav/visec_033_neutral_03418.wav",
+    "duration": 8.77,
+    "speaker_id": "visec_spk_033",
+    "emotion_label": "neutral",
+    "accent": "mid",
+    "gender": "female",
+    "acoustic_phys": [
+      204.41000366210938,
+      63.47999954223633,
+      2.4210000038146973,
+      12.181599617004395,
+      12.079999923706055
+    ],
+    "stress_label": "normal"
+  },
+  "visec_015_neutral_03419": {
+    "wav": "data/raw/ViSEC/wav/visec_015_neutral_03419.wav",
+    "duration": 1.6,
+    "speaker_id": "visec_spk_015",
+    "emotion_label": "neutral",
+    "accent": "south",
+    "gender": "male",
+    "acoustic_phys": [
+      132.9199981689453,
+      103.0,
+      4.337200164794922,
+      16.248699188232422,
+      4.519999980926514
+    ],
+    "stress_label": "normal"
+  },
+  "visec_012_angry_03420": {
+    "wav": "data/raw/ViSEC/wav/visec_012_angry_03420.wav",
+    "duration": 1.6,
+    "speaker_id": "visec_spk_012",
+    "emotion_label": "angry",
+    "accent": "north",
+    "gender": "male",
+    "acoustic_phys": [
+      223.63999938964844,
+      81.4800033569336,
+      3.661400079727173,
+      16.875699996948242,
+      6.340000152587891
+    ],
+    "stress_label": "stress"
+  },
+  "visec_012_neutral_03422": {
+    "wav": "data/raw/ViSEC/wav/visec_012_neutral_03422.wav",
+    "duration": 3.33,
+    "speaker_id": "visec_spk_012",
+    "emotion_label": "neutral",
+    "accent": "north",
+    "gender": "male",
+    "acoustic_phys": [
+      138.8800048828125,
+      50.68000030517578,
+      4.958799839019775,
+      21.69849967956543,
+      4.21999979019165
+    ],
+    "stress_label": "normal"
+  },
+  "visec_003_angry_03424": {
+    "wav": "data/raw/ViSEC/wav/visec_003_angry_03424.wav",
+    "duration": 1.02,
+    "speaker_id": "visec_spk_003",
+    "emotion_label": "angry",
+    "accent": "north",
+    "gender": "female",
+    "acoustic_phys": [
+      235.36000061035156,
+      93.66000366210938,
+      1.6267999410629272,
+      12.618499755859375,
+      5.420000076293945
+    ],
+    "stress_label": "stress"
+  },
+  "visec_015_neutral_03425": {
+    "wav": "data/raw/ViSEC/wav/visec_015_neutral_03425.wav",
+    "duration": 2.43,
+    "speaker_id": "visec_spk_015",
+    "emotion_label": "neutral",
+    "accent": "south",
+    "gender": "male",
+    "acoustic_phys": [
+      114.76000213623047,
+      52.529998779296875,
+      1.4005999565124512,
+      10.7121000289917,
+      10.199999809265137
+    ],
+    "stress_label": "normal"
+  },
+  "visec_015_angry_03428": {
+    "wav": "data/raw/ViSEC/wav/visec_015_angry_03428.wav",
+    "duration": 2.37,
+    "speaker_id": "visec_spk_015",
+    "emotion_label": "angry",
+    "accent": "south",
+    "gender": "male",
+    "acoustic_phys": [
+      215.5500030517578,
+      107.5199966430664,
+      3.0157999992370605,
+      16.31450080871582,
+      4.96999979019165
+    ],
+    "stress_label": "stress"
+  },
+  "visec_033_neutral_03435": {
+    "wav": "data/raw/ViSEC/wav/visec_033_neutral_03435.wav",
+    "duration": 2.82,
+    "speaker_id": "visec_spk_033",
+    "emotion_label": "neutral",
+    "accent": "mid",
+    "gender": "female",
+    "acoustic_phys": [
+      217.02999877929688,
+      74.52999877929688,
+      3.069499969482422,
+      13.576800346374512,
+      8.989999771118164
+    ],
+    "stress_label": "normal"
+  },
+  "visec_012_angry_03444": {
+    "wav": "data/raw/ViSEC/wav/visec_012_angry_03444.wav",
+    "duration": 1.6,
+    "speaker_id": "visec_spk_012",
+    "emotion_label": "angry",
+    "accent": "north",
+    "gender": "male",
+    "acoustic_phys": [
+      199.8699951171875,
+      20.540000915527344,
+      3.019399881362915,
+      10.280500411987305,
+      7.260000228881836
+    ],
+    "stress_label": "stress"
+  },
+  "visec_012_neutral_03452": {
+    "wav": "data/raw/ViSEC/wav/visec_012_neutral_03452.wav",
+    "duration": 2.11,
+    "speaker_id": "visec_spk_012",
+    "emotion_label": "neutral",
+    "accent": "north",
+    "gender": "male",
+    "acoustic_phys": [
+      197.83999633789062,
+      79.23999786376953,
+      2.5952999591827393,
+      12.143899917602539,
+      11.100000381469727
+    ],
+    "stress_label": "normal"
+  },
+  "visec_015_angry_03453": {
+    "wav": "data/raw/ViSEC/wav/visec_015_angry_03453.wav",
+    "duration": 1.73,
+    "speaker_id": "visec_spk_015",
+    "emotion_label": "angry",
+    "accent": "south",
+    "gender": "male",
+    "acoustic_phys": [
+      142.6999969482422,
+      74.93000030517578,
+      3.6115000247955322,
+      14.51990032196045,
+      4.170000076293945
+    ],
+    "stress_label": "stress"
+  },
+  "visec_057_neutral_03454": {
+    "wav": "data/raw/ViSEC/wav/visec_057_neutral_03454.wav",
+    "duration": 2.5,
+    "speaker_id": "visec_spk_057",
+    "emotion_label": "neutral",
+    "accent": "north",
+    "gender": "male",
+    "acoustic_phys": [
+      123.0199966430664,
+      83.81999969482422,
+      2.7925000190734863,
+      15.789999961853027,
+      6.460000038146973
+    ],
+    "stress_label": "normal"
+  },
+  "visec_104_neutral_03457": {
+    "wav": "data/raw/ViSEC/wav/visec_104_neutral_03457.wav",
+    "duration": 9.22,
+    "speaker_id": "visec_spk_104",
+    "emotion_label": "neutral",
+    "accent": "north",
+    "gender": "female",
+    "acoustic_phys": [
+      261.1700134277344,
+      82.77999877929688,
+      2.3745999336242676,
+      20.292499542236328,
+      4.78000020980835
+    ],
+    "stress_label": "normal"
+  },
+  "visec_024_angry_03460": {
+    "wav": "data/raw/ViSEC/wav/visec_024_angry_03460.wav",
+    "duration": 1.28,
+    "speaker_id": "visec_spk_024",
+    "emotion_label": "angry",
+    "accent": "south",
+    "gender": "male",
+    "acoustic_phys": [
+      160.60000610351562,
+      18.81999969482422,
+      2.2548999786376953,
+      8.376799583435059,
+      12.020000457763672
+    ],
+    "stress_label": "stress"
+  },
+  "visec_015_angry_03465": {
+    "wav": "data/raw/ViSEC/wav/visec_015_angry_03465.wav",
+    "duration": 1.98,
+    "speaker_id": "visec_spk_015",
+    "emotion_label": "angry",
+    "accent": "south",
+    "gender": "male",
+    "acoustic_phys": [
+      218.74000549316406,
+      100.93000030517578,
+      2.733099937438965,
+      16.76729965209961,
+      4.71999979019165
+    ],
+    "stress_label": "stress"
+  },
+  "visec_032_neutral_03471": {
+    "wav": "data/raw/ViSEC/wav/visec_032_neutral_03471.wav",
+    "duration": 2.82,
+    "speaker_id": "visec_spk_032",
+    "emotion_label": "neutral",
+    "accent": "south",
+    "gender": "female",
+    "acoustic_phys": [
+      209.94000244140625,
+      56.470001220703125,
+      2.4960999488830566,
+      15.66409969329834,
+      6.690000057220459
+    ],
+    "stress_label": "normal"
+  },
+  "visec_057_neutral_03488": {
+    "wav": "data/raw/ViSEC/wav/visec_057_neutral_03488.wav",
+    "duration": 1.66,
+    "speaker_id": "visec_spk_057",
+    "emotion_label": "neutral",
+    "accent": "north",
+    "gender": "male",
+    "acoustic_phys": [
+      162.17999267578125,
+      149.5800018310547,
+      5.3420000076293945,
+      21.2322998046875,
+      4.460000038146973
+    ],
+    "stress_label": "normal"
+  },
+  "visec_063_neutral_03497": {
+    "wav": "data/raw/ViSEC/wav/visec_063_neutral_03497.wav",
+    "duration": 1.6,
+    "speaker_id": "visec_spk_063",
+    "emotion_label": "neutral",
+    "accent": "south",
+    "gender": "male",
+    "acoustic_phys": [
+      132.5399932861328,
+      26.280000686645508,
+      2.690000057220459,
+      14.450599670410156,
+      10.119999885559082
+    ],
+    "stress_label": "normal"
+  },
+  "visec_003_neutral_03506": {
+    "wav": "data/raw/ViSEC/wav/visec_003_neutral_03506.wav",
+    "duration": 1.6,
+    "speaker_id": "visec_spk_003",
+    "emotion_label": "neutral",
+    "accent": "north",
+    "gender": "female",
+    "acoustic_phys": [
+      201.67999267578125,
+      47.310001373291016,
+      3.217600107192993,
+      11.712599754333496,
+      13.319999694824219
+    ],
+    "stress_label": "normal"
+  },
+  "visec_015_neutral_03522": {
+    "wav": "data/raw/ViSEC/wav/visec_015_neutral_03522.wav",
+    "duration": 3.97,
+    "speaker_id": "visec_spk_015",
+    "emotion_label": "neutral",
+    "accent": "south",
+    "gender": "male",
+    "acoustic_phys": [
+      132.0500030517578,
+      76.36000061035156,
+      2.512700080871582,
+      15.004899978637695,
+      4.789999961853027
+    ],
+    "stress_label": "normal"
+  },
+  "visec_015_angry_03539": {
+    "wav": "data/raw/ViSEC/wav/visec_015_angry_03539.wav",
+    "duration": 4.42,
+    "speaker_id": "visec_spk_015",
+    "emotion_label": "angry",
+    "accent": "south",
+    "gender": "male",
+    "acoustic_phys": [
+      160.17999267578125,
+      37.150001525878906,
+      2.319200038909912,
+      14.846500396728516,
+      6.21999979019165
+    ],
+    "stress_label": "stress"
+  },
+  "visec_033_neutral_03548": {
+    "wav": "data/raw/ViSEC/wav/visec_033_neutral_03548.wav",
+    "duration": 3.97,
+    "speaker_id": "visec_spk_033",
+    "emotion_label": "neutral",
+    "accent": "mid",
+    "gender": "female",
+    "acoustic_phys": [
+      254.99000549316406,
+      84.95999908447266,
+      2.2632999420166016,
+      9.266900062561035,
+      13.399999618530273
+    ],
+    "stress_label": "normal"
+  },
+  "visec_012_angry_03556": {
+    "wav": "data/raw/ViSEC/wav/visec_012_angry_03556.wav",
+    "duration": 4.86,
+    "speaker_id": "visec_spk_012",
+    "emotion_label": "angry",
+    "accent": "north",
+    "gender": "male",
+    "acoustic_phys": [
+      246.9499969482422,
+      90.33999633789062,
+      2.5601000785827637,
+      15.065899848937988,
+      8.220000267028809
+    ],
+    "stress_label": "stress"
+  },
+  "visec_057_neutral_03617": {
+    "wav": "data/raw/ViSEC/wav/visec_057_neutral_03617.wav",
+    "duration": 1.79,
+    "speaker_id": "visec_spk_057",
+    "emotion_label": "neutral",
+    "accent": "north",
+    "gender": "male",
+    "acoustic_phys": [
+      135.25999450683594,
+      126.22000122070312,
+      7.7108001708984375,
+      21.252300262451172,
+      5.53000020980835
+    ],
+    "stress_label": "normal"
+  },
+  "visec_057_neutral_03624": {
+    "wav": "data/raw/ViSEC/wav/visec_057_neutral_03624.wav",
+    "duration": 1.86,
+    "speaker_id": "visec_spk_057",
+    "emotion_label": "neutral",
+    "accent": "north",
+    "gender": "male",
+    "acoustic_phys": [
+      100.95999908447266,
+      13.020000457763672,
+      4.934700012207031,
+      19.19409942626953,
+      5.880000114440918
+    ],
+    "stress_label": "normal"
+  },
+  "visec_087_angry_03632": {
+    "wav": "data/raw/ViSEC/wav/visec_087_angry_03632.wav",
+    "duration": 1.6,
+    "speaker_id": "visec_spk_087",
+    "emotion_label": "angry",
+    "accent": "north",
+    "gender": "male",
+    "acoustic_phys": [
+      297.67999267578125,
+      88.56999969482422,
+      3.854300022125244,
+      12.826299667358398,
+      7.0
+    ],
+    "stress_label": "stress"
+  },
+  "visec_057_neutral_03640": {
+    "wav": "data/raw/ViSEC/wav/visec_057_neutral_03640.wav",
+    "duration": 3.52,
+    "speaker_id": "visec_spk_057",
+    "emotion_label": "neutral",
+    "accent": "north",
+    "gender": "male",
+    "acoustic_phys": [
+      121.16000366210938,
+      23.84000015258789,
+      2.644399881362915,
+      13.70199966430664,
+      10.069999694824219
+    ],
+    "stress_label": "normal"
+  },
+  "visec_008_angry_03654": {
+    "wav": "data/raw/ViSEC/wav/visec_008_angry_03654.wav",
+    "duration": 1.54,
+    "speaker_id": "visec_spk_008",
+    "emotion_label": "angry",
+    "accent": "south",
+    "gender": "female",
+    "acoustic_phys": [
+      329.2300109863281,
+      77.75,
+      1.2111999988555908,
+      8.10099983215332,
+      14.479999542236328
+    ],
+    "stress_label": "stress"
+  },
+  "visec_015_neutral_03675": {
+    "wav": "data/raw/ViSEC/wav/visec_015_neutral_03675.wav",
+    "duration": 2.37,
+    "speaker_id": "visec_spk_015",
+    "emotion_label": "neutral",
+    "accent": "south",
+    "gender": "male",
+    "acoustic_phys": [
+      110.12999725341797,
+      13.710000038146973,
+      6.442800045013428,
+      23.31839942932129,
+      3.4100000858306885
+    ],
+    "stress_label": "normal"
+  },
+  "visec_031_neutral_03687": {
+    "wav": "data/raw/ViSEC/wav/visec_031_neutral_03687.wav",
+    "duration": 2.37,
+    "speaker_id": "visec_spk_031",
+    "emotion_label": "neutral",
+    "accent": "north",
+    "gender": "female",
+    "acoustic_phys": [
+      194.60000610351562,
+      26.68000030517578,
+      1.6685999631881714,
+      9.872900009155273,
+      13.640000343322754
+    ],
+    "stress_label": "normal"
+  },
+  "visec_012_neutral_03690": {
+    "wav": "data/raw/ViSEC/wav/visec_012_neutral_03690.wav",
+    "duration": 1.47,
+    "speaker_id": "visec_spk_012",
+    "emotion_label": "neutral",
+    "accent": "north",
+    "gender": "male",
+    "acoustic_phys": [
+      183.8000030517578,
+      93.38999938964844,
+      3.0973000526428223,
+      16.72599983215332,
+      3.700000047683716
+    ],
+    "stress_label": "normal"
+  },
+  "visec_003_angry_03693": {
+    "wav": "data/raw/ViSEC/wav/visec_003_angry_03693.wav",
+    "duration": 2.82,
+    "speaker_id": "visec_spk_003",
+    "emotion_label": "angry",
+    "accent": "north",
+    "gender": "female",
+    "acoustic_phys": [
+      343.2900085449219,
+      71.66000366210938,
+      2.0589001178741455,
+      11.729100227355957,
+      9.9399995803833
+    ],
+    "stress_label": "stress"
+  },
+  "visec_015_neutral_03736": {
+    "wav": "data/raw/ViSEC/wav/visec_015_neutral_03736.wav",
+    "duration": 2.37,
+    "speaker_id": "visec_spk_015",
+    "emotion_label": "neutral",
+    "accent": "south",
+    "gender": "male",
+    "acoustic_phys": [
+      185.08999633789062,
+      105.7699966430664,
+      3.31820011138916,
+      19.25550079345703,
+      4.110000133514404
+    ],
+    "stress_label": "normal"
+  },
+  "visec_087_neutral_03762": {
+    "wav": "data/raw/ViSEC/wav/visec_087_neutral_03762.wav",
+    "duration": 1.47,
+    "speaker_id": "visec_spk_087",
+    "emotion_label": "neutral",
+    "accent": "north",
+    "gender": "male",
+    "acoustic_phys": [
+      177.83999633789062,
+      91.1500015258789,
+      4.222400188446045,
+      18.878999710083008,
+      3.4200000762939453
+    ],
+    "stress_label": "normal"
+  },
+  "visec_015_neutral_03767": {
+    "wav": "data/raw/ViSEC/wav/visec_015_neutral_03767.wav",
+    "duration": 1.47,
+    "speaker_id": "visec_spk_015",
+    "emotion_label": "neutral",
+    "accent": "south",
+    "gender": "male",
+    "acoustic_phys": [
+      93.86000061035156,
+      12.699999809265137,
+      3.3842999935150146,
+      16.626800537109375,
+      4.639999866485596
+    ],
+    "stress_label": "normal"
+  },
+  "visec_015_neutral_03773": {
+    "wav": "data/raw/ViSEC/wav/visec_015_neutral_03773.wav",
+    "duration": 3.97,
+    "speaker_id": "visec_spk_015",
+    "emotion_label": "neutral",
+    "accent": "south",
+    "gender": "male",
+    "acoustic_phys": [
+      116.47000122070312,
+      71.36000061035156,
+      3.5471999645233154,
+      18.340999603271484,
+      3.8399999141693115
+    ],
+    "stress_label": "normal"
+  },
+  "visec_032_neutral_03774": {
+    "wav": "data/raw/ViSEC/wav/visec_032_neutral_03774.wav",
+    "duration": 2.37,
+    "speaker_id": "visec_spk_032",
+    "emotion_label": "neutral",
+    "accent": "south",
+    "gender": "female",
+    "acoustic_phys": [
+      227.11000061035156,
+      52.63999938964844,
+      2.0769999027252197,
+      11.805299758911133,
+      13.09000015258789
+    ],
+    "stress_label": "normal"
+  },
+  "visec_131_neutral_03781": {
+    "wav": "data/raw/ViSEC/wav/visec_131_neutral_03781.wav",
+    "duration": 2.43,
+    "speaker_id": "visec_spk_131",
+    "emotion_label": "neutral",
+    "accent": "north",
+    "gender": "female",
+    "acoustic_phys": [
+      178.58999633789062,
+      71.12999725341797,
+      3.398900032043457,
+      19.661300659179688,
+      6.489999771118164
+    ],
+    "stress_label": "normal"
+  },
+  "visec_032_neutral_03822": {
+    "wav": "data/raw/ViSEC/wav/visec_032_neutral_03822.wav",
+    "duration": 3.65,
+    "speaker_id": "visec_spk_032",
+    "emotion_label": "neutral",
+    "accent": "south",
+    "gender": "female",
+    "acoustic_phys": [
+      206.0800018310547,
+      46.22999954223633,
+      2.5878000259399414,
+      14.786600112915039,
+      10.239999771118164
+    ],
+    "stress_label": "normal"
+  },
+  "visec_015_neutral_03826": {
+    "wav": "data/raw/ViSEC/wav/visec_015_neutral_03826.wav",
+    "duration": 3.58,
+    "speaker_id": "visec_spk_015",
+    "emotion_label": "neutral",
+    "accent": "south",
+    "gender": "male",
+    "acoustic_phys": [
+      143.77999877929688,
+      19.920000076293945,
+      2.794300079345703,
+      16.206300735473633,
+      4.480000019073486
+    ],
+    "stress_label": "normal"
+  },
+  "visec_015_neutral_03844": {
+    "wav": "data/raw/ViSEC/wav/visec_015_neutral_03844.wav",
+    "duration": 3.58,
+    "speaker_id": "visec_spk_015",
+    "emotion_label": "neutral",
+    "accent": "south",
+    "gender": "male",
+    "acoustic_phys": [
+      128.50999450683594,
+      46.540000915527344,
+      2.562000036239624,
+      14.259499549865723,
+      6.739999771118164
+    ],
+    "stress_label": "normal"
+  },
+  "visec_012_neutral_03852": {
+    "wav": "data/raw/ViSEC/wav/visec_012_neutral_03852.wav",
+    "duration": 1.09,
+    "speaker_id": "visec_spk_012",
+    "emotion_label": "neutral",
+    "accent": "north",
+    "gender": "male",
+    "acoustic_phys": [
+      220.38999938964844,
+      76.22000122070312,
+      2.572000026702881,
+      18.172500610351562,
+      8.369999885559082
+    ],
+    "stress_label": "normal"
+  },
+  "visec_057_angry_03868": {
+    "wav": "data/raw/ViSEC/wav/visec_057_angry_03868.wav",
+    "duration": 2.75,
+    "speaker_id": "visec_spk_057",
+    "emotion_label": "angry",
+    "accent": "north",
+    "gender": "male",
+    "acoustic_phys": [
+      135.1199951171875,
+      27.950000762939453,
+      4.097799777984619,
+      15.490599632263184,
+      5.900000095367432
+    ],
+    "stress_label": "stress"
+  },
+  "visec_033_neutral_03869": {
+    "wav": "data/raw/ViSEC/wav/visec_033_neutral_03869.wav",
+    "duration": 4.74,
+    "speaker_id": "visec_spk_033",
+    "emotion_label": "neutral",
+    "accent": "mid",
+    "gender": "female",
+    "acoustic_phys": [
+      204.24000549316406,
+      49.029998779296875,
+      2.330199956893921,
+      11.899399757385254,
+      12.369999885559082
+    ],
+    "stress_label": "normal"
+  },
+  "visec_003_neutral_03888": {
+    "wav": "data/raw/ViSEC/wav/visec_003_neutral_03888.wav",
+    "duration": 3.58,
+    "speaker_id": "visec_spk_003",
+    "emotion_label": "neutral",
+    "accent": "north",
+    "gender": "female",
+    "acoustic_phys": [
+      203.50999450683594,
+      54.869998931884766,
+      1.8207000494003296,
+      10.41670036315918,
+      12.15999984741211
+    ],
+    "stress_label": "normal"
+  },
+  "visec_003_angry_03898": {
+    "wav": "data/raw/ViSEC/wav/visec_003_angry_03898.wav",
+    "duration": 4.42,
+    "speaker_id": "visec_spk_003",
+    "emotion_label": "angry",
+    "accent": "north",
+    "gender": "female",
+    "acoustic_phys": [
+      196.3800048828125,
+      52.59000015258789,
+      2.1059999465942383,
+      9.9443998336792,
+      12.5
+    ],
+    "stress_label": "stress"
+  },
+  "visec_113_neutral_03911": {
+    "wav": "data/raw/ViSEC/wav/visec_113_neutral_03911.wav",
+    "duration": 1.15,
+    "speaker_id": "visec_spk_113",
+    "emotion_label": "neutral",
+    "accent": "south",
+    "gender": "male",
+    "acoustic_phys": [
+      106.94000244140625,
+      11.760000228881836,
+      1.9000999927520752,
+      15.462699890136719,
+      8.90999984741211
+    ],
+    "stress_label": "normal"
+  },
+  "visec_003_angry_03915": {
+    "wav": "data/raw/ViSEC/wav/visec_003_angry_03915.wav",
+    "duration": 6.78,
+    "speaker_id": "visec_spk_003",
+    "emotion_label": "angry",
+    "accent": "north",
+    "gender": "female",
+    "acoustic_phys": [
+      278.3299865722656,
+      75.2699966430664,
+      2.5899999141693115,
+      12.165300369262695,
+      9.3100004196167
+    ],
+    "stress_label": "stress"
+  },
+  "visec_057_angry_03933": {
+    "wav": "data/raw/ViSEC/wav/visec_057_angry_03933.wav",
+    "duration": 1.6,
+    "speaker_id": "visec_spk_057",
+    "emotion_label": "angry",
+    "accent": "north",
+    "gender": "male",
+    "acoustic_phys": [
+      119.22000122070312,
+      20.860000610351562,
+      3.122499942779541,
+      12.428799629211426,
+      7.800000190734863
+    ],
+    "stress_label": "stress"
+  },
+  "visec_012_angry_03936": {
+    "wav": "data/raw/ViSEC/wav/visec_012_angry_03936.wav",
+    "duration": 3.65,
+    "speaker_id": "visec_spk_012",
+    "emotion_label": "angry",
+    "accent": "north",
+    "gender": "male",
+    "acoustic_phys": [
+      263.989990234375,
+      86.2699966430664,
+      2.4235000610351562,
+      13.490400314331055,
+      9.600000381469727
+    ],
+    "stress_label": "stress"
+  },
+  "visec_078_neutral_03939": {
+    "wav": "data/raw/ViSEC/wav/visec_078_neutral_03939.wav",
+    "duration": 1.15,
+    "speaker_id": "visec_spk_078",
+    "emotion_label": "neutral",
+    "accent": "north",
+    "gender": "female",
+    "acoustic_phys": [
+      220.7899932861328,
+      66.5199966430664,
+      3.3620998859405518,
+      11.57800006866455,
+      11.289999961853027
+    ],
+    "stress_label": "normal"
+  },
+  "visec_003_neutral_03967": {
+    "wav": "data/raw/ViSEC/wav/visec_003_neutral_03967.wav",
+    "duration": 3.39,
+    "speaker_id": "visec_spk_003",
+    "emotion_label": "neutral",
+    "accent": "north",
+    "gender": "female",
+    "acoustic_phys": [
+      190.25999450683594,
+      52.22999954223633,
+      2.7021000385284424,
+      10.212300300598145,
+      8.880000114440918
+    ],
+    "stress_label": "normal"
+  },
+  "visec_015_neutral_03989": {
+    "wav": "data/raw/ViSEC/wav/visec_015_neutral_03989.wav",
+    "duration": 3.9,
+    "speaker_id": "visec_spk_015",
+    "emotion_label": "neutral",
+    "accent": "south",
+    "gender": "male",
+    "acoustic_phys": [
+      123.62999725341797,
+      67.13999938964844,
+      3.325700044631958,
+      15.141200065612793,
+      6.880000114440918
+    ],
+    "stress_label": "normal"
+  },
+  "visec_015_neutral_03990": {
+    "wav": "data/raw/ViSEC/wav/visec_015_neutral_03990.wav",
+    "duration": 3.97,
+    "speaker_id": "visec_spk_015",
+    "emotion_label": "neutral",
+    "accent": "south",
+    "gender": "male",
+    "acoustic_phys": [
+      127.83000183105469,
+      102.26000213623047,
+      4.648900032043457,
+      18.8346004486084,
+      3.7300000190734863
+    ],
+    "stress_label": "normal"
+  },
+  "visec_003_neutral_03993": {
+    "wav": "data/raw/ViSEC/wav/visec_003_neutral_03993.wav",
+    "duration": 2.37,
+    "speaker_id": "visec_spk_003",
+    "emotion_label": "neutral",
+    "accent": "north",
+    "gender": "female",
+    "acoustic_phys": [
+      225.4600067138672,
+      37.040000915527344,
+      2.3336000442504883,
+      9.505800247192383,
+      10.399999618530273
+    ],
+    "stress_label": "normal"
+  },
+  "visec_057_neutral_03998": {
+    "wav": "data/raw/ViSEC/wav/visec_057_neutral_03998.wav",
+    "duration": 1.28,
+    "speaker_id": "visec_spk_057",
+    "emotion_label": "neutral",
+    "accent": "north",
+    "gender": "male",
+    "acoustic_phys": [
+      112.87000274658203,
+      22.760000228881836,
+      2.891900062561035,
+      10.50979995727539,
+      10.319999694824219
+    ],
+    "stress_label": "normal"
+  },
+  "visec_012_angry_04015": {
+    "wav": "data/raw/ViSEC/wav/visec_012_angry_04015.wav",
+    "duration": 1.6,
+    "speaker_id": "visec_spk_012",
+    "emotion_label": "angry",
+    "accent": "north",
+    "gender": "male",
+    "acoustic_phys": [
+      270.29998779296875,
+      113.8499984741211,
+      3.1909000873565674,
+      16.735599517822266,
+      5.510000228881836
+    ],
+    "stress_label": "stress"
+  },
+  "visec_113_neutral_04018": {
+    "wav": "data/raw/ViSEC/wav/visec_113_neutral_04018.wav",
+    "duration": 2.82,
+    "speaker_id": "visec_spk_113",
+    "emotion_label": "neutral",
+    "accent": "south",
+    "gender": "male",
+    "acoustic_phys": [
+      155.4199981689453,
+      34.439998626708984,
+      2.6314001083374023,
+      17.635000228881836,
+      7.139999866485596
+    ],
+    "stress_label": "normal"
+  },
+  "visec_063_angry_04019": {
+    "wav": "data/raw/ViSEC/wav/visec_063_angry_04019.wav",
+    "duration": 1.09,
+    "speaker_id": "visec_spk_063",
+    "emotion_label": "angry",
+    "accent": "south",
+    "gender": "male",
+    "acoustic_phys": [
+      208.52000427246094,
+      75.75,
+      3.402600049972534,
+      11.487199783325195,
+      4.400000095367432
+    ],
+    "stress_label": "stress"
+  },
+  "visec_057_neutral_04026": {
+    "wav": "data/raw/ViSEC/wav/visec_057_neutral_04026.wav",
+    "duration": 1.28,
+    "speaker_id": "visec_spk_057",
+    "emotion_label": "neutral",
+    "accent": "north",
+    "gender": "male",
+    "acoustic_phys": [
+      106.75,
+      30.639999389648438,
+      3.3129000663757324,
+      11.118300437927246,
+      2.119999885559082
+    ],
+    "stress_label": "normal"
+  },
+  "visec_015_neutral_04035": {
+    "wav": "data/raw/ViSEC/wav/visec_015_neutral_04035.wav",
+    "duration": 1.41,
+    "speaker_id": "visec_spk_015",
+    "emotion_label": "neutral",
+    "accent": "south",
+    "gender": "male",
+    "acoustic_phys": [
+      158.9499969482422,
+      90.22000122070312,
+      3.126800060272217,
+      18.290599822998047,
+      4.940000057220459
+    ],
+    "stress_label": "normal"
+  },
+  "visec_024_neutral_04039": {
+    "wav": "data/raw/ViSEC/wav/visec_024_neutral_04039.wav",
+    "duration": 1.15,
+    "speaker_id": "visec_spk_024",
+    "emotion_label": "neutral",
+    "accent": "south",
+    "gender": "male",
+    "acoustic_phys": [
+      171.4600067138672,
+      25.1200008392334,
+      2.024899959564209,
+      13.730999946594238,
+      7.150000095367432
+    ],
+    "stress_label": "normal"
+  },
+  "visec_015_neutral_04052": {
+    "wav": "data/raw/ViSEC/wav/visec_015_neutral_04052.wav",
+    "duration": 1.66,
+    "speaker_id": "visec_spk_015",
+    "emotion_label": "neutral",
+    "accent": "south",
+    "gender": "male",
+    "acoustic_phys": [
+      149.85000610351562,
+      67.69999694824219,
+      3.0629000663757324,
+      13.841300010681152,
+      5.21999979019165
+    ],
+    "stress_label": "normal"
+  },
+  "visec_033_neutral_04073": {
+    "wav": "data/raw/ViSEC/wav/visec_033_neutral_04073.wav",
+    "duration": 2.24,
+    "speaker_id": "visec_spk_033",
+    "emotion_label": "neutral",
+    "accent": "mid",
+    "gender": "female",
+    "acoustic_phys": [
+      207.6699981689453,
+      43.22999954223633,
+      2.125,
+      8.796099662780762,
+      14.15999984741211
+    ],
+    "stress_label": "normal"
+  },
+  "visec_015_neutral_04079": {
+    "wav": "data/raw/ViSEC/wav/visec_015_neutral_04079.wav",
+    "duration": 1.54,
+    "speaker_id": "visec_spk_015",
+    "emotion_label": "neutral",
+    "accent": "south",
+    "gender": "male",
+    "acoustic_phys": [
+      94.2300033569336,
+      14.140000343322754,
+      4.525400161743164,
+      15.59630012512207,
+      5.300000190734863
+    ],
+    "stress_label": "normal"
+  },
+  "visec_057_neutral_04094": {
+    "wav": "data/raw/ViSEC/wav/visec_057_neutral_04094.wav",
+    "duration": 1.41,
+    "speaker_id": "visec_spk_057",
+    "emotion_label": "neutral",
+    "accent": "north",
+    "gender": "male",
+    "acoustic_phys": [
+      122.68000030517578,
+      28.6200008392334,
+      4.269999980926514,
+      14.31309986114502,
+      7.110000133514404
+    ],
+    "stress_label": "normal"
+  },
+  "visec_063_angry_04095": {
+    "wav": "data/raw/ViSEC/wav/visec_063_angry_04095.wav",
+    "duration": 2.75,
+    "speaker_id": "visec_spk_063",
+    "emotion_label": "angry",
+    "accent": "south",
+    "gender": "male",
+    "acoustic_phys": [
+      223.36000061035156,
+      48.5,
+      2.7751998901367188,
+      14.03689956665039,
+      6.960000038146973
+    ],
+    "stress_label": "stress"
+  },
+  "visec_024_angry_04111": {
+    "wav": "data/raw/ViSEC/wav/visec_024_angry_04111.wav",
+    "duration": 1.22,
+    "speaker_id": "visec_spk_024",
+    "emotion_label": "angry",
+    "accent": "south",
+    "gender": "male",
+    "acoustic_phys": [
+      160.8800048828125,
+      13.859999656677246,
+      3.1631999015808105,
+      12.29580020904541,
+      8.869999885559082
+    ],
+    "stress_label": "stress"
+  },
+  "visec_031_neutral_04114": {
+    "wav": "data/raw/ViSEC/wav/visec_031_neutral_04114.wav",
+    "duration": 1.28,
+    "speaker_id": "visec_spk_031",
+    "emotion_label": "neutral",
+    "accent": "north",
+    "gender": "female",
+    "acoustic_phys": [
+      199.44000244140625,
+      21.6200008392334,
+      2.2118000984191895,
+      9.220800399780273,
+      10.25
+    ],
+    "stress_label": "normal"
+  },
+  "visec_012_angry_04187": {
+    "wav": "data/raw/ViSEC/wav/visec_012_angry_04187.wav",
+    "duration": 1.41,
+    "speaker_id": "visec_spk_012",
+    "emotion_label": "angry",
+    "accent": "north",
+    "gender": "male",
+    "acoustic_phys": [
+      168.22999572753906,
+      43.86000061035156,
+      3.0754001140594482,
+      13.766300201416016,
+      7.800000190734863
+    ],
+    "stress_label": "stress"
+  },
+  "visec_057_angry_04215": {
+    "wav": "data/raw/ViSEC/wav/visec_057_angry_04215.wav",
+    "duration": 1.98,
+    "speaker_id": "visec_spk_057",
+    "emotion_label": "angry",
+    "accent": "north",
+    "gender": "male",
+    "acoustic_phys": [
+      131.77999877929688,
+      30.979999542236328,
+      2.9084999561309814,
+      13.409099578857422,
+      8.729999542236328
+    ],
+    "stress_label": "stress"
+  },
+  "visec_015_neutral_04220": {
+    "wav": "data/raw/ViSEC/wav/visec_015_neutral_04220.wav",
+    "duration": 1.34,
+    "speaker_id": "visec_spk_015",
+    "emotion_label": "neutral",
+    "accent": "south",
+    "gender": "male",
+    "acoustic_phys": [
+      98.33000183105469,
+      6.570000171661377,
+      1.2253999710083008,
+      13.491800308227539,
+      8.40999984741211
+    ],
+    "stress_label": "normal"
+  },
+  "visec_087_angry_04226": {
+    "wav": "data/raw/ViSEC/wav/visec_087_angry_04226.wav",
+    "duration": 3.39,
+    "speaker_id": "visec_spk_087",
+    "emotion_label": "angry",
+    "accent": "north",
+    "gender": "male",
+    "acoustic_phys": [
+      261.3500061035156,
+      76.70999908447266,
+      2.4570000171661377,
+      11.523599624633789,
+      9.479999542236328
+    ],
+    "stress_label": "stress"
+  },
+  "visec_003_neutral_04232": {
+    "wav": "data/raw/ViSEC/wav/visec_003_neutral_04232.wav",
+    "duration": 2.88,
+    "speaker_id": "visec_spk_003",
+    "emotion_label": "neutral",
+    "accent": "north",
+    "gender": "female",
+    "acoustic_phys": [
+      213.39999389648438,
+      48.790000915527344,
+      3.8650999069213867,
+      19.20240020751953,
+      5.019999980926514
+    ],
+    "stress_label": "normal"
+  },
+  "visec_057_neutral_04234": {
+    "wav": "data/raw/ViSEC/wav/visec_057_neutral_04234.wav",
+    "duration": 1.6,
+    "speaker_id": "visec_spk_057",
+    "emotion_label": "neutral",
+    "accent": "north",
+    "gender": "male",
+    "acoustic_phys": [
+      115.02999877929688,
+      23.809999465942383,
+      4.654799938201904,
+      11.562000274658203,
+      5.940000057220459
+    ],
+    "stress_label": "normal"
+  },
+  "visec_003_angry_04241": {
+    "wav": "data/raw/ViSEC/wav/visec_003_angry_04241.wav",
+    "duration": 3.2,
+    "speaker_id": "visec_spk_003",
+    "emotion_label": "angry",
+    "accent": "north",
+    "gender": "female",
+    "acoustic_phys": [
+      274.1300048828125,
+      97.83999633789062,
+      2.4767000675201416,
+      13.237500190734863,
+      9.40999984741211
+    ],
+    "stress_label": "stress"
+  },
+  "visec_104_neutral_04265": {
+    "wav": "data/raw/ViSEC/wav/visec_104_neutral_04265.wav",
+    "duration": 3.2,
+    "speaker_id": "visec_spk_104",
+    "emotion_label": "neutral",
+    "accent": "north",
+    "gender": "female",
+    "acoustic_phys": [
+      228.19000244140625,
+      99.30999755859375,
+      2.1347999572753906,
+      22.071800231933594,
+      2.0399999618530273
+    ],
+    "stress_label": "normal"
+  },
+  "visec_032_neutral_04268": {
+    "wav": "data/raw/ViSEC/wav/visec_032_neutral_04268.wav",
+    "duration": 1.98,
+    "speaker_id": "visec_spk_032",
+    "emotion_label": "neutral",
+    "accent": "south",
+    "gender": "female",
+    "acoustic_phys": [
+      197.08999633789062,
+      60.72999954223633,
+      2.592400074005127,
+      12.327799797058105,
+      11.34000015258789
+    ],
+    "stress_label": "normal"
+  },
+  "visec_042_neutral_04279": {
+    "wav": "data/raw/ViSEC/wav/visec_042_neutral_04279.wav",
+    "duration": 1.73,
+    "speaker_id": "visec_spk_042",
+    "emotion_label": "neutral",
+    "accent": "south",
+    "gender": "female",
+    "acoustic_phys": [
+      170.6300048828125,
+      38.869998931884766,
+      2.3115999698638916,
+      11.619000434875488,
+      9.489999771118164
+    ],
+    "stress_label": "normal"
+  },
+  "visec_113_neutral_04332": {
+    "wav": "data/raw/ViSEC/wav/visec_113_neutral_04332.wav",
+    "duration": 3.2,
+    "speaker_id": "visec_spk_113",
+    "emotion_label": "neutral",
+    "accent": "south",
+    "gender": "male",
+    "acoustic_phys": [
+      140.17999267578125,
+      69.5199966430664,
+      2.0290000438690186,
+      14.970100402832031,
+      6.690000057220459
+    ],
+    "stress_label": "normal"
+  },
+  "visec_015_neutral_04339": {
+    "wav": "data/raw/ViSEC/wav/visec_015_neutral_04339.wav",
+    "duration": 1.92,
+    "speaker_id": "visec_spk_015",
+    "emotion_label": "neutral",
+    "accent": "south",
+    "gender": "male",
+    "acoustic_phys": [
+      147.8300018310547,
+      16.979999542236328,
+      2.0799999237060547,
+      15.077500343322754,
+      4.900000095367432
+    ],
+    "stress_label": "normal"
+  },
+  "visec_063_angry_04341": {
+    "wav": "data/raw/ViSEC/wav/visec_063_angry_04341.wav",
+    "duration": 1.22,
+    "speaker_id": "visec_spk_063",
+    "emotion_label": "angry",
+    "accent": "south",
+    "gender": "male",
+    "acoustic_phys": [
+      150.88999938964844,
+      40.04999923706055,
+      4.550300121307373,
+      16.945999145507812,
+      5.889999866485596
+    ],
+    "stress_label": "stress"
+  },
+  "visec_057_neutral_04363": {
+    "wav": "data/raw/ViSEC/wav/visec_057_neutral_04363.wav",
+    "duration": 2.56,
+    "speaker_id": "visec_spk_057",
+    "emotion_label": "neutral",
+    "accent": "north",
+    "gender": "male",
+    "acoustic_phys": [
+      113.7300033569336,
+      21.510000228881836,
+      4.0335001945495605,
+      15.543800354003906,
+      6.630000114440918
+    ],
+    "stress_label": "normal"
+  },
+  "visec_015_neutral_04364": {
+    "wav": "data/raw/ViSEC/wav/visec_015_neutral_04364.wav",
+    "duration": 1.73,
+    "speaker_id": "visec_spk_015",
+    "emotion_label": "neutral",
+    "accent": "south",
+    "gender": "male",
+    "acoustic_phys": [
+      99.18000030517578,
+      53.16999816894531,
+      3.2532999515533447,
+      19.58690071105957,
+      4.010000228881836
+    ],
+    "stress_label": "normal"
+  },
+  "visec_012_neutral_04368": {
+    "wav": "data/raw/ViSEC/wav/visec_012_neutral_04368.wav",
+    "duration": 1.98,
+    "speaker_id": "visec_spk_012",
+    "emotion_label": "neutral",
+    "accent": "north",
+    "gender": "male",
+    "acoustic_phys": [
+      264.8699951171875,
+      81.87000274658203,
+      3.845599889755249,
+      15.57800006866455,
+      5.96999979019165
+    ],
+    "stress_label": "normal"
+  },
+  "visec_032_neutral_04381": {
+    "wav": "data/raw/ViSEC/wav/visec_032_neutral_04381.wav",
+    "duration": 5.57,
+    "speaker_id": "visec_spk_032",
+    "emotion_label": "neutral",
+    "accent": "south",
+    "gender": "female",
+    "acoustic_phys": [
+      191.35000610351562,
+      117.83000183105469,
+      2.6830999851226807,
+      16.27090072631836,
+      7.380000114440918
+    ],
+    "stress_label": "normal"
+  },
+  "visec_015_neutral_04382": {
+    "wav": "data/raw/ViSEC/wav/visec_015_neutral_04382.wav",
+    "duration": 2.69,
+    "speaker_id": "visec_spk_015",
+    "emotion_label": "neutral",
+    "accent": "south",
+    "gender": "male",
+    "acoustic_phys": [
+      124.19999694824219,
+      28.110000610351562,
+      2.561800003051758,
+      15.43970012664795,
+      5.710000038146973
+    ],
+    "stress_label": "normal"
+  },
+  "visec_012_angry_04403": {
+    "wav": "data/raw/ViSEC/wav/visec_012_angry_04403.wav",
+    "duration": 3.2,
+    "speaker_id": "visec_spk_012",
+    "emotion_label": "angry",
+    "accent": "north",
+    "gender": "male",
+    "acoustic_phys": [
+      207.85000610351562,
+      62.459999084472656,
+      2.90339994430542,
+      13.184800148010254,
+      5.440000057220459
+    ],
+    "stress_label": "stress"
+  },
+  "visec_012_angry_04404": {
+    "wav": "data/raw/ViSEC/wav/visec_012_angry_04404.wav",
+    "duration": 4.1,
+    "speaker_id": "visec_spk_012",
+    "emotion_label": "angry",
+    "accent": "north",
+    "gender": "male",
+    "acoustic_phys": [
+      233.50999450683594,
+      69.16999816894531,
+      3.1565001010894775,
+      16.584999084472656,
+      7.230000019073486
+    ],
+    "stress_label": "stress"
+  },
+  "visec_003_neutral_04409": {
+    "wav": "data/raw/ViSEC/wav/visec_003_neutral_04409.wav",
+    "duration": 1.73,
+    "speaker_id": "visec_spk_003",
+    "emotion_label": "neutral",
+    "accent": "north",
+    "gender": "female",
+    "acoustic_phys": [
+      208.60000610351562,
+      45.779998779296875,
+      3.319999933242798,
+      16.72760009765625,
+      7.090000152587891
+    ],
+    "stress_label": "normal"
+  },
+  "visec_057_neutral_04421": {
+    "wav": "data/raw/ViSEC/wav/visec_057_neutral_04421.wav",
+    "duration": 3.97,
+    "speaker_id": "visec_spk_057",
+    "emotion_label": "neutral",
+    "accent": "north",
+    "gender": "male",
+    "acoustic_phys": [
+      110.83000183105469,
+      44.810001373291016,
+      2.8261001110076904,
+      12.525799751281738,
+      11.180000305175781
+    ],
+    "stress_label": "normal"
+  },
+  "visec_003_neutral_04423": {
+    "wav": "data/raw/ViSEC/wav/visec_003_neutral_04423.wav",
+    "duration": 1.98,
+    "speaker_id": "visec_spk_003",
+    "emotion_label": "neutral",
+    "accent": "north",
+    "gender": "female",
+    "acoustic_phys": [
+      161.74000549316406,
+      55.970001220703125,
+      1.6908999681472778,
+      10.040599822998047,
+      13.90999984741211
+    ],
+    "stress_label": "normal"
+  },
+  "visec_015_neutral_04462": {
+    "wav": "data/raw/ViSEC/wav/visec_015_neutral_04462.wav",
+    "duration": 1.6,
+    "speaker_id": "visec_spk_015",
+    "emotion_label": "neutral",
+    "accent": "south",
+    "gender": "male",
+    "acoustic_phys": [
+      138.1699981689453,
+      26.010000228881836,
+      3.063999891281128,
+      15.387399673461914,
+      7.230000019073486
+    ],
+    "stress_label": "normal"
+  },
+  "visec_012_angry_04483": {
+    "wav": "data/raw/ViSEC/wav/visec_012_angry_04483.wav",
+    "duration": 4.42,
+    "speaker_id": "visec_spk_012",
+    "emotion_label": "angry",
+    "accent": "north",
+    "gender": "male",
+    "acoustic_phys": [
+      212.52999877929688,
+      88.2300033569336,
+      2.350600004196167,
+      15.59939956665039,
+      3.509999990463257
+    ],
+    "stress_label": "stress"
+  },
+  "visec_104_neutral_04497": {
+    "wav": "data/raw/ViSEC/wav/visec_104_neutral_04497.wav",
+    "duration": 3.97,
+    "speaker_id": "visec_spk_104",
+    "emotion_label": "neutral",
+    "accent": "north",
+    "gender": "female",
+    "acoustic_phys": [
+      272.70001220703125,
+      58.5099983215332,
+      1.9282000064849854,
+      20.09939956665039,
+      4.590000152587891
+    ],
+    "stress_label": "normal"
+  },
+  "visec_003_neutral_04518": {
+    "wav": "data/raw/ViSEC/wav/visec_003_neutral_04518.wav",
+    "duration": 1.98,
+    "speaker_id": "visec_spk_003",
+    "emotion_label": "neutral",
+    "accent": "north",
+    "gender": "female",
+    "acoustic_phys": [
+      186.02000427246094,
+      81.70999908447266,
+      3.0534000396728516,
+      16.191099166870117,
+      4.789999961853027
+    ],
+    "stress_label": "normal"
+  },
+  "visec_003_angry_04534": {
+    "wav": "data/raw/ViSEC/wav/visec_003_angry_04534.wav",
+    "duration": 3.2,
+    "speaker_id": "visec_spk_003",
+    "emotion_label": "angry",
+    "accent": "north",
+    "gender": "female",
+    "acoustic_phys": [
+      296.3399963378906,
+      47.65999984741211,
+      2.132499933242798,
+      9.121800422668457,
+      10.399999618530273
+    ],
+    "stress_label": "stress"
+  },
+  "visec_003_neutral_04536": {
+    "wav": "data/raw/ViSEC/wav/visec_003_neutral_04536.wav",
+    "duration": 1.98,
+    "speaker_id": "visec_spk_003",
+    "emotion_label": "neutral",
+    "accent": "north",
+    "gender": "female",
+    "acoustic_phys": [
+      244.1199951171875,
+      40.619998931884766,
+      1.8884999752044678,
+      7.197700023651123,
+      12.75
+    ],
+    "stress_label": "normal"
+  },
+  "visec_015_neutral_04541": {
+    "wav": "data/raw/ViSEC/wav/visec_015_neutral_04541.wav",
+    "duration": 3.58,
+    "speaker_id": "visec_spk_015",
+    "emotion_label": "neutral",
+    "accent": "south",
+    "gender": "male",
+    "acoustic_phys": [
+      168.47999572753906,
+      100.80000305175781,
+      3.888200044631958,
+      16.673500061035156,
+      4.78000020980835
+    ],
+    "stress_label": "normal"
+  },
+  "visec_015_neutral_04559": {
+    "wav": "data/raw/ViSEC/wav/visec_015_neutral_04559.wav",
+    "duration": 1.41,
+    "speaker_id": "visec_spk_015",
+    "emotion_label": "neutral",
+    "accent": "south",
+    "gender": "male",
+    "acoustic_phys": [
+      154.99000549316406,
+      129.0800018310547,
+      3.9965999126434326,
+      17.79829978942871,
+      4.449999809265137
+    ],
+    "stress_label": "normal"
+  },
+  "visec_032_neutral_04560": {
+    "wav": "data/raw/ViSEC/wav/visec_032_neutral_04560.wav",
+    "duration": 1.28,
+    "speaker_id": "visec_spk_032",
+    "emotion_label": "neutral",
+    "accent": "south",
+    "gender": "female",
+    "acoustic_phys": [
+      220.47999572753906,
+      97.62999725341797,
+      2.906599998474121,
+      11.461400032043457,
+      8.199999809265137
+    ],
+    "stress_label": "normal"
+  },
+  "visec_063_angry_04566": {
+    "wav": "data/raw/ViSEC/wav/visec_063_angry_04566.wav",
+    "duration": 1.28,
+    "speaker_id": "visec_spk_063",
+    "emotion_label": "angry",
+    "accent": "south",
+    "gender": "male",
+    "acoustic_phys": [
+      191.27999877929688,
+      29.18000030517578,
+      5.2932000160217285,
+      16.523300170898438,
+      6.239999771118164
+    ],
+    "stress_label": "stress"
+  },
+  "visec_012_neutral_04581": {
+    "wav": "data/raw/ViSEC/wav/visec_012_neutral_04581.wav",
+    "duration": 3.26,
+    "speaker_id": "visec_spk_012",
+    "emotion_label": "neutral",
+    "accent": "north",
+    "gender": "male",
+    "acoustic_phys": [
+      207.5399932861328,
+      51.41999816894531,
+      2.927999973297119,
+      14.243900299072266,
+      7.429999828338623
+    ],
+    "stress_label": "normal"
+  },
+  "visec_087_neutral_04583": {
+    "wav": "data/raw/ViSEC/wav/visec_087_neutral_04583.wav",
+    "duration": 2.05,
+    "speaker_id": "visec_spk_087",
+    "emotion_label": "neutral",
+    "accent": "north",
+    "gender": "male",
+    "acoustic_phys": [
+      207.27999877929688,
+      49.060001373291016,
+      1.5920000076293945,
+      7.284999847412109,
+      10.850000381469727
+    ],
+    "stress_label": "normal"
+  },
+  "visec_015_neutral_04618": {
+    "wav": "data/raw/ViSEC/wav/visec_015_neutral_04618.wav",
+    "duration": 3.01,
+    "speaker_id": "visec_spk_015",
+    "emotion_label": "neutral",
+    "accent": "south",
+    "gender": "male",
+    "acoustic_phys": [
+      134.3800048828125,
+      71.80000305175781,
+      4.890500068664551,
+      19.089799880981445,
+      4.239999771118164
+    ],
+    "stress_label": "normal"
+  },
+  "visec_015_neutral_04638": {
+    "wav": "data/raw/ViSEC/wav/visec_015_neutral_04638.wav",
+    "duration": 1.28,
+    "speaker_id": "visec_spk_015",
+    "emotion_label": "neutral",
+    "accent": "south",
+    "gender": "male",
+    "acoustic_phys": [
+      130.89999389648438,
+      94.5999984741211,
+      4.427000045776367,
+      17.173900604248047,
+      4.210000038146973
+    ],
+    "stress_label": "normal"
+  },
+  "visec_104_neutral_04643": {
+    "wav": "data/raw/ViSEC/wav/visec_104_neutral_04643.wav",
+    "duration": 6.4,
+    "speaker_id": "visec_spk_104",
+    "emotion_label": "neutral",
+    "accent": "north",
+    "gender": "female",
+    "acoustic_phys": [
+      247.02999877929688,
+      84.56999969482422,
+      1.7209999561309814,
+      13.718000411987305,
+      7.619999885559082
+    ],
+    "stress_label": "normal"
+  },
+  "visec_012_angry_04645": {
+    "wav": "data/raw/ViSEC/wav/visec_012_angry_04645.wav",
+    "duration": 3.65,
+    "speaker_id": "visec_spk_012",
+    "emotion_label": "angry",
+    "accent": "north",
+    "gender": "male",
+    "acoustic_phys": [
+      210.3699951171875,
+      64.58000183105469,
+      2.603800058364868,
+      10.028200149536133,
+      10.420000076293945
+    ],
+    "stress_label": "stress"
+  },
+  "visec_015_neutral_04671": {
+    "wav": "data/raw/ViSEC/wav/visec_015_neutral_04671.wav",
+    "duration": 3.2,
+    "speaker_id": "visec_spk_015",
+    "emotion_label": "neutral",
+    "accent": "south",
+    "gender": "male",
+    "acoustic_phys": [
+      123.1500015258789,
+      65.56999969482422,
+      3.294800043106079,
+      17.959400177001953,
+      3.890000104904175
+    ],
+    "stress_label": "normal"
+  },
+  "visec_015_neutral_04701": {
+    "wav": "data/raw/ViSEC/wav/visec_015_neutral_04701.wav",
+    "duration": 1.41,
+    "speaker_id": "visec_spk_015",
+    "emotion_label": "neutral",
+    "accent": "south",
+    "gender": "male",
+    "acoustic_phys": [
+      167.72000122070312,
+      118.81999969482422,
+      7.504499912261963,
+      26.29599952697754,
+      1.399999976158142
+    ],
+    "stress_label": "normal"
+  },
+  "visec_087_angry_04705": {
+    "wav": "data/raw/ViSEC/wav/visec_087_angry_04705.wav",
+    "duration": 1.28,
+    "speaker_id": "visec_spk_087",
+    "emotion_label": "angry",
+    "accent": "north",
+    "gender": "male",
+    "acoustic_phys": [
+      320.19000244140625,
+      62.34000015258789,
+      3.158600091934204,
+      13.637900352478027,
+      10.65999984741211
+    ],
+    "stress_label": "stress"
+  },
+  "visec_012_angry_04708": {
+    "wav": "data/raw/ViSEC/wav/visec_012_angry_04708.wav",
+    "duration": 1.73,
+    "speaker_id": "visec_spk_012",
+    "emotion_label": "angry",
+    "accent": "north",
+    "gender": "male",
+    "acoustic_phys": [
+      267.760009765625,
+      109.66999816894531,
+      3.1789000034332275,
+      17.523099899291992,
+      5.519999980926514
+    ],
+    "stress_label": "stress"
+  },
+  "visec_057_angry_04715": {
+    "wav": "data/raw/ViSEC/wav/visec_057_angry_04715.wav",
+    "duration": 3.2,
+    "speaker_id": "visec_spk_057",
+    "emotion_label": "angry",
+    "accent": "north",
+    "gender": "male",
+    "acoustic_phys": [
+      165.13999938964844,
+      100.18000030517578,
+      3.40910005569458,
+      15.089599609375,
+      8.880000114440918
+    ],
+    "stress_label": "stress"
+  },
+  "visec_024_angry_04728": {
+    "wav": "data/raw/ViSEC/wav/visec_024_angry_04728.wav",
+    "duration": 1.15,
+    "speaker_id": "visec_spk_024",
+    "emotion_label": "angry",
+    "accent": "south",
+    "gender": "male",
+    "acoustic_phys": [
+      174.64999389648438,
+      33.7400016784668,
+      3.247499942779541,
+      11.396400451660156,
+      7.21999979019165
+    ],
+    "stress_label": "stress"
+  },
+  "visec_015_neutral_04737": {
+    "wav": "data/raw/ViSEC/wav/visec_015_neutral_04737.wav",
+    "duration": 1.22,
+    "speaker_id": "visec_spk_015",
+    "emotion_label": "neutral",
+    "accent": "south",
+    "gender": "male",
+    "acoustic_phys": [
+      121.47000122070312,
+      21.190000534057617,
+      4.772600173950195,
+      15.760100364685059,
+      7.570000171661377
+    ],
+    "stress_label": "normal"
+  },
+  "visec_087_angry_04742": {
+    "wav": "data/raw/ViSEC/wav/visec_087_angry_04742.wav",
+    "duration": 1.98,
+    "speaker_id": "visec_spk_087",
+    "emotion_label": "angry",
+    "accent": "north",
+    "gender": "male",
+    "acoustic_phys": [
+      273.0299987792969,
+      128.39999389648438,
+      2.2743000984191895,
+      10.257800102233887,
+      11.420000076293945
+    ],
+    "stress_label": "stress"
+  },
+  "visec_042_neutral_04747": {
+    "wav": "data/raw/ViSEC/wav/visec_042_neutral_04747.wav",
+    "duration": 2.05,
+    "speaker_id": "visec_spk_042",
+    "emotion_label": "neutral",
+    "accent": "south",
+    "gender": "female",
+    "acoustic_phys": [
+      156.4499969482422,
+      38.75,
+      2.872999906539917,
+      11.128000259399414,
+      8.640000343322754
+    ],
+    "stress_label": "normal"
+  },
+  "visec_033_neutral_04759": {
+    "wav": "data/raw/ViSEC/wav/visec_033_neutral_04759.wav",
+    "duration": 3.97,
+    "speaker_id": "visec_spk_033",
+    "emotion_label": "neutral",
+    "accent": "mid",
+    "gender": "female",
+    "acoustic_phys": [
+      224.3699951171875,
+      81.27999877929688,
+      2.809299945831299,
+      13.166299819946289,
+      12.130000114440918
+    ],
+    "stress_label": "normal"
+  },
+  "visec_015_angry_04770": {
+    "wav": "data/raw/ViSEC/wav/visec_015_angry_04770.wav",
+    "duration": 1.47,
+    "speaker_id": "visec_spk_015",
+    "emotion_label": "angry",
+    "accent": "south",
+    "gender": "male",
+    "acoustic_phys": [
+      168.8800048828125,
+      150.1300048828125,
+      7.167600154876709,
+      21.520299911499023,
+      2.9200000762939453
+    ],
+    "stress_label": "stress"
+  },
+  "visec_012_angry_04782": {
+    "wav": "data/raw/ViSEC/wav/visec_012_angry_04782.wav",
+    "duration": 3.97,
+    "speaker_id": "visec_spk_012",
+    "emotion_label": "angry",
+    "accent": "north",
+    "gender": "male",
+    "acoustic_phys": [
+      218.22000122070312,
+      71.75,
+      2.4728000164031982,
+      13.249300003051758,
+      7.929999828338623
+    ],
+    "stress_label": "stress"
+  },
+  "visec_057_neutral_04789": {
+    "wav": "data/raw/ViSEC/wav/visec_057_neutral_04789.wav",
+    "duration": 1.73,
+    "speaker_id": "visec_spk_057",
+    "emotion_label": "neutral",
+    "accent": "north",
+    "gender": "male",
+    "acoustic_phys": [
+      143.2899932861328,
+      32.27000045776367,
+      1.8600000143051147,
+      11.114299774169922,
+      11.350000381469727
+    ],
+    "stress_label": "normal"
+  },
+  "visec_087_angry_04799": {
+    "wav": "data/raw/ViSEC/wav/visec_087_angry_04799.wav",
+    "duration": 2.82,
+    "speaker_id": "visec_spk_087",
+    "emotion_label": "angry",
+    "accent": "north",
+    "gender": "male",
+    "acoustic_phys": [
+      288.6099853515625,
+      69.80999755859375,
+      2.8232998847961426,
+      14.04640007019043,
+      7.170000076293945
+    ],
+    "stress_label": "stress"
+  },
+  "visec_022_angry_04823": {
+    "wav": "data/raw/ViSEC/wav/visec_022_angry_04823.wav",
+    "duration": 2.82,
+    "speaker_id": "visec_spk_022",
+    "emotion_label": "angry",
+    "accent": "north",
+    "gender": "female",
+    "acoustic_phys": [
+      319.3999938964844,
+      83.8499984741211,
+      2.7011001110076904,
+      17.777599334716797,
+      7.900000095367432
+    ],
+    "stress_label": "stress"
+  },
+  "visec_003_neutral_04828": {
+    "wav": "data/raw/ViSEC/wav/visec_003_neutral_04828.wav",
+    "duration": 1.98,
+    "speaker_id": "visec_spk_003",
+    "emotion_label": "neutral",
+    "accent": "north",
+    "gender": "female",
+    "acoustic_phys": [
+      191.0800018310547,
+      28.299999237060547,
+      1.986899971961975,
+      11.887499809265137,
+      11.100000381469727
+    ],
+    "stress_label": "normal"
+  },
+  "visec_015_neutral_04837": {
+    "wav": "data/raw/ViSEC/wav/visec_015_neutral_04837.wav",
+    "duration": 1.73,
+    "speaker_id": "visec_spk_015",
+    "emotion_label": "neutral",
+    "accent": "south",
+    "gender": "male",
+    "acoustic_phys": [
+      181.75,
+      103.7300033569336,
+      3.1201999187469482,
+      16.40130043029785,
+      3.859999895095825
+    ],
+    "stress_label": "normal"
+  },
+  "visec_063_neutral_04844": {
+    "wav": "data/raw/ViSEC/wav/visec_063_neutral_04844.wav",
+    "duration": 1.28,
+    "speaker_id": "visec_spk_063",
+    "emotion_label": "neutral",
+    "accent": "south",
+    "gender": "male",
+    "acoustic_phys": [
+      125.16999816894531,
+      20.6200008392334,
+      7.4207000732421875,
+      16.946699142456055,
+      0.7699999809265137
+    ],
+    "stress_label": "normal"
+  },
+  "visec_024_angry_04869": {
+    "wav": "data/raw/ViSEC/wav/visec_024_angry_04869.wav",
+    "duration": 1.34,
+    "speaker_id": "visec_spk_024",
+    "emotion_label": "angry",
+    "accent": "south",
+    "gender": "male",
+    "acoustic_phys": [
+      140.25,
+      20.6299991607666,
+      1.943600058555603,
+      13.06659984588623,
+      8.029999732971191
+    ],
+    "stress_label": "stress"
+  },
+  "visec_057_neutral_04885": {
+    "wav": "data/raw/ViSEC/wav/visec_057_neutral_04885.wav",
+    "duration": 1.09,
+    "speaker_id": "visec_spk_057",
+    "emotion_label": "neutral",
+    "accent": "north",
+    "gender": "male",
+    "acoustic_phys": [
+      82.38999938964844,
+      12.920000076293945,
+      5.931099891662598,
+      14.381799697875977,
+      0.6499999761581421
+    ],
+    "stress_label": "normal"
+  },
+  "visec_024_angry_04892": {
+    "wav": "data/raw/ViSEC/wav/visec_024_angry_04892.wav",
+    "duration": 1.22,
+    "speaker_id": "visec_spk_024",
+    "emotion_label": "angry",
+    "accent": "south",
+    "gender": "male",
+    "acoustic_phys": [
+      123.5199966430664,
+      12.0600004196167,
+      3.598400115966797,
+      13.966699600219727,
+      6.690000057220459
+    ],
+    "stress_label": "stress"
+  },
+  "visec_024_angry_04910": {
+    "wav": "data/raw/ViSEC/wav/visec_024_angry_04910.wav",
+    "duration": 2.3,
+    "speaker_id": "visec_spk_024",
+    "emotion_label": "angry",
+    "accent": "south",
+    "gender": "male",
+    "acoustic_phys": [
+      222.92999267578125,
+      43.790000915527344,
+      3.1875,
+      14.988100051879883,
+      8.5
+    ],
+    "stress_label": "stress"
+  },
+  "visec_015_neutral_04916": {
+    "wav": "data/raw/ViSEC/wav/visec_015_neutral_04916.wav",
+    "duration": 1.54,
+    "speaker_id": "visec_spk_015",
+    "emotion_label": "neutral",
+    "accent": "south",
+    "gender": "male",
+    "acoustic_phys": [
+      118.79000091552734,
+      16.1200008392334,
+      3.9644999504089355,
+      20.452699661254883,
+      5.900000095367432
+    ],
+    "stress_label": "normal"
+  },
+  "visec_015_angry_04933": {
+    "wav": "data/raw/ViSEC/wav/visec_015_angry_04933.wav",
+    "duration": 2.37,
+    "speaker_id": "visec_spk_015",
+    "emotion_label": "angry",
+    "accent": "south",
+    "gender": "male",
+    "acoustic_phys": [
+      128.80999755859375,
+      29.40999984741211,
+      3.339400053024292,
+      14.777099609375,
+      8.619999885559082
+    ],
+    "stress_label": "stress"
+  },
+  "visec_015_neutral_04935": {
+    "wav": "data/raw/ViSEC/wav/visec_015_neutral_04935.wav",
+    "duration": 1.6,
+    "speaker_id": "visec_spk_015",
+    "emotion_label": "neutral",
+    "accent": "south",
+    "gender": "male",
+    "acoustic_phys": [
+      125.02999877929688,
+      66.48999786376953,
+      4.223199844360352,
+      24.11639976501465,
+      2.2799999713897705
+    ],
+    "stress_label": "normal"
+  },
+  "visec_057_neutral_04939": {
+    "wav": "data/raw/ViSEC/wav/visec_057_neutral_04939.wav",
+    "duration": 2.05,
+    "speaker_id": "visec_spk_057",
+    "emotion_label": "neutral",
+    "accent": "north",
+    "gender": "male",
+    "acoustic_phys": [
+      112.56999969482422,
+      26.770000457763672,
+      4.225800037384033,
+      16.59600067138672,
+      7.25
+    ],
+    "stress_label": "normal"
+  },
+  "visec_015_neutral_04950": {
+    "wav": "data/raw/ViSEC/wav/visec_015_neutral_04950.wav",
+    "duration": 1.66,
+    "speaker_id": "visec_spk_015",
+    "emotion_label": "neutral",
+    "accent": "south",
+    "gender": "male",
+    "acoustic_phys": [
+      152.00999450683594,
+      101.56999969482422,
+      4.233099937438965,
+      18.209999084472656,
+      4.760000228881836
+    ],
+    "stress_label": "normal"
+  },
+  "visec_063_neutral_04951": {
+    "wav": "data/raw/ViSEC/wav/visec_063_neutral_04951.wav",
+    "duration": 1.15,
+    "speaker_id": "visec_spk_063",
+    "emotion_label": "neutral",
+    "accent": "south",
+    "gender": "male",
+    "acoustic_phys": [
+      131.1199951171875,
+      20.75,
+      2.9335999488830566,
+      16.699100494384766,
+      5.159999847412109
+    ],
+    "stress_label": "normal"
+  },
+  "visec_057_neutral_04952": {
+    "wav": "data/raw/ViSEC/wav/visec_057_neutral_04952.wav",
+    "duration": 1.54,
+    "speaker_id": "visec_spk_057",
+    "emotion_label": "neutral",
+    "accent": "north",
+    "gender": "male",
+    "acoustic_phys": [
+      118.33999633789062,
+      19.31999969482422,
+      3.933799982070923,
+      15.223600387573242,
+      7.369999885559082
+    ],
+    "stress_label": "normal"
+  },
+  "visec_003_neutral_04982": {
+    "wav": "data/raw/ViSEC/wav/visec_003_neutral_04982.wav",
+    "duration": 1.02,
+    "speaker_id": "visec_spk_003",
+    "emotion_label": "neutral",
+    "accent": "north",
+    "gender": "female",
+    "acoustic_phys": [
+      185.8699951171875,
+      68.06999969482422,
+      3.0696001052856445,
+      8.827199935913086,
+      12.829999923706055
+    ],
+    "stress_label": "normal"
+  },
+  "visec_012_neutral_04984": {
+    "wav": "data/raw/ViSEC/wav/visec_012_neutral_04984.wav",
+    "duration": 5.18,
+    "speaker_id": "visec_spk_012",
+    "emotion_label": "neutral",
+    "accent": "north",
+    "gender": "male",
+    "acoustic_phys": [
+      214.83999633789062,
+      51.75,
+      2.2808001041412354,
+      11.020500183105469,
+      9.989999771118164
+    ],
+    "stress_label": "normal"
+  },
+  "visec_015_neutral_04987": {
+    "wav": "data/raw/ViSEC/wav/visec_015_neutral_04987.wav",
+    "duration": 3.58,
+    "speaker_id": "visec_spk_015",
+    "emotion_label": "neutral",
+    "accent": "south",
+    "gender": "male",
+    "acoustic_phys": [
+      108.43000030517578,
+      70.01000213623047,
+      3.592099905014038,
+      17.994699478149414,
+      3.869999885559082
+    ],
+    "stress_label": "normal"
+  },
+  "visec_024_angry_05003": {
+    "wav": "data/raw/ViSEC/wav/visec_024_angry_05003.wav",
+    "duration": 1.79,
+    "speaker_id": "visec_spk_024",
+    "emotion_label": "angry",
+    "accent": "south",
+    "gender": "male",
+    "acoustic_phys": [
+      149.3300018310547,
+      53.779998779296875,
+      3.065000057220459,
+      11.733200073242188,
+      7.25
+    ],
+    "stress_label": "stress"
+  },
+  "visec_032_neutral_05010": {
+    "wav": "data/raw/ViSEC/wav/visec_032_neutral_05010.wav",
+    "duration": 1.09,
+    "speaker_id": "visec_spk_032",
+    "emotion_label": "neutral",
+    "accent": "south",
+    "gender": "female",
+    "acoustic_phys": [
+      206.92999267578125,
+      50.7599983215332,
+      2.2360999584198,
+      13.030599594116211,
+      11.170000076293945
+    ],
+    "stress_label": "normal"
+  },
+  "visec_015_neutral_05013": {
+    "wav": "data/raw/ViSEC/wav/visec_015_neutral_05013.wav",
+    "duration": 3.58,
+    "speaker_id": "visec_spk_015",
+    "emotion_label": "neutral",
+    "accent": "south",
+    "gender": "male",
+    "acoustic_phys": [
+      128.75999450683594,
+      88.58999633789062,
+      5.022799968719482,
+      15.333600044250488,
+      2.809999942779541
+    ],
+    "stress_label": "normal"
+  },
+  "visec_057_angry_05035": {
+    "wav": "data/raw/ViSEC/wav/visec_057_angry_05035.wav",
+    "duration": 1.66,
+    "speaker_id": "visec_spk_057",
+    "emotion_label": "angry",
+    "accent": "north",
+    "gender": "male",
+    "acoustic_phys": [
+      107.73999786376953,
+      10.399999618530273,
+      2.283799886703491,
+      11.543700218200684,
+      10.430000305175781
+    ],
+    "stress_label": "stress"
+  },
+  "visec_015_neutral_05043": {
+    "wav": "data/raw/ViSEC/wav/visec_015_neutral_05043.wav",
+    "duration": 1.22,
+    "speaker_id": "visec_spk_015",
+    "emotion_label": "neutral",
+    "accent": "south",
+    "gender": "male",
+    "acoustic_phys": [
+      81.66999816894531,
+      4.380000114440918,
+      3.853800058364868,
+      20.26889991760254,
+      1.6100000143051147
+    ],
+    "stress_label": "normal"
+  },
+  "visec_012_angry_05053": {
+    "wav": "data/raw/ViSEC/wav/visec_012_angry_05053.wav",
+    "duration": 5.57,
+    "speaker_id": "visec_spk_012",
+    "emotion_label": "angry",
+    "accent": "north",
+    "gender": "male",
+    "acoustic_phys": [
+      191.02000427246094,
+      55.560001373291016,
+      2.4249000549316406,
+      10.653400421142578,
+      10.369999885559082
+    ],
+    "stress_label": "stress"
+  },
+  "visec_057_neutral_05054": {
+    "wav": "data/raw/ViSEC/wav/visec_057_neutral_05054.wav",
+    "duration": 1.54,
+    "speaker_id": "visec_spk_057",
+    "emotion_label": "neutral",
+    "accent": "north",
+    "gender": "male",
+    "acoustic_phys": [
+      103.22000122070312,
+      14.069999694824219,
+      1.795300006866455,
+      10.396300315856934,
+      10.210000038146973
+    ],
+    "stress_label": "normal"
+  },
+  "visec_032_neutral_05057": {
+    "wav": "data/raw/ViSEC/wav/visec_032_neutral_05057.wav",
+    "duration": 3.65,
+    "speaker_id": "visec_spk_032",
+    "emotion_label": "neutral",
+    "accent": "south",
+    "gender": "female",
+    "acoustic_phys": [
+      197.50999450683594,
+      69.43000030517578,
+      1.8676999807357788,
+      13.635000228881836,
+      10.760000228881836
+    ],
+    "stress_label": "normal"
+  },
+  "visec_063_angry_05062": {
+    "wav": "data/raw/ViSEC/wav/visec_063_angry_05062.wav",
+    "duration": 1.86,
+    "speaker_id": "visec_spk_063",
+    "emotion_label": "angry",
+    "accent": "south",
+    "gender": "male",
+    "acoustic_phys": [
+      136.02000427246094,
+      23.700000762939453,
+      4.483500003814697,
+      13.236499786376953,
+      8.180000305175781
+    ],
+    "stress_label": "stress"
+  },
+  "visec_015_angry_05078": {
+    "wav": "data/raw/ViSEC/wav/visec_015_angry_05078.wav",
+    "duration": 1.09,
+    "speaker_id": "visec_spk_015",
+    "emotion_label": "angry",
+    "accent": "south",
+    "gender": "male",
+    "acoustic_phys": [
+      239.5500030517578,
+      96.29000091552734,
+      2.822000026702881,
+      18.794099807739258,
+      4.610000133514404
+    ],
+    "stress_label": "stress"
+  },
+  "visec_015_neutral_05081": {
+    "wav": "data/raw/ViSEC/wav/visec_015_neutral_05081.wav",
+    "duration": 1.22,
+    "speaker_id": "visec_spk_015",
+    "emotion_label": "neutral",
+    "accent": "south",
+    "gender": "male",
+    "acoustic_phys": [
+      182.50999450683594,
+      171.3699951171875,
+      4.954699993133545,
+      23.8794002532959,
+      1.6299999952316284
+    ],
+    "stress_label": "normal"
+  },
+  "visec_015_neutral_05086": {
+    "wav": "data/raw/ViSEC/wav/visec_015_neutral_05086.wav",
+    "duration": 1.41,
+    "speaker_id": "visec_spk_015",
+    "emotion_label": "neutral",
+    "accent": "south",
+    "gender": "male",
+    "acoustic_phys": [
+      151.8699951171875,
+      38.540000915527344,
+      3.5443999767303467,
+      19.01689910888672,
+      2.950000047683716
+    ],
+    "stress_label": "normal"
+  },
+  "visec_057_neutral_05091": {
+    "wav": "data/raw/ViSEC/wav/visec_057_neutral_05091.wav",
+    "duration": 2.37,
+    "speaker_id": "visec_spk_057",
+    "emotion_label": "neutral",
+    "accent": "north",
+    "gender": "male",
+    "acoustic_phys": [
+      128.83999633789062,
+      18.440000534057617,
+      2.414400100708008,
+      10.520999908447266,
+      10.279999732971191
+    ],
+    "stress_label": "normal"
+  },
+  "visec_063_angry_05099": {
+    "wav": "data/raw/ViSEC/wav/visec_063_angry_05099.wav",
+    "duration": 1.34,
+    "speaker_id": "visec_spk_063",
+    "emotion_label": "angry",
+    "accent": "south",
+    "gender": "male",
+    "acoustic_phys": [
+      171.72999572753906,
+      43.7599983215332,
+      3.296600103378296,
+      11.09589958190918,
+      10.020000457763672
+    ],
+    "stress_label": "stress"
+  },
+  "visec_003_neutral_05103": {
+    "wav": "data/raw/ViSEC/wav/visec_003_neutral_05103.wav",
+    "duration": 1.47,
+    "speaker_id": "visec_spk_003",
+    "emotion_label": "neutral",
+    "accent": "north",
+    "gender": "female",
+    "acoustic_phys": [
+      218.63999938964844,
+      65.22000122070312,
+      2.178299903869629,
+      8.021200180053711,
+      13.149999618530273
+    ],
+    "stress_label": "normal"
+  },
+  "visec_015_neutral_05124": {
+    "wav": "data/raw/ViSEC/wav/visec_015_neutral_05124.wav",
+    "duration": 1.66,
+    "speaker_id": "visec_spk_015",
+    "emotion_label": "neutral",
+    "accent": "south",
+    "gender": "male",
+    "acoustic_phys": [
+      99.73999786376953,
+      11.880000114440918,
+      3.14520001411438,
+      15.342599868774414,
+      8.0
+    ],
+    "stress_label": "normal"
+  },
+  "visec_015_neutral_05128": {
+    "wav": "data/raw/ViSEC/wav/visec_015_neutral_05128.wav",
+    "duration": 3.2,
+    "speaker_id": "visec_spk_015",
+    "emotion_label": "neutral",
+    "accent": "south",
+    "gender": "male",
+    "acoustic_phys": [
+      119.0,
+      35.58000183105469,
+      3.1565001010894775,
+      16.06909942626953,
+      5.769999980926514
+    ],
+    "stress_label": "normal"
+  },
+  "visec_012_angry_05131": {
+    "wav": "data/raw/ViSEC/wav/visec_012_angry_05131.wav",
+    "duration": 3.2,
+    "speaker_id": "visec_spk_012",
+    "emotion_label": "angry",
+    "accent": "north",
+    "gender": "male",
+    "acoustic_phys": [
+      170.74000549316406,
+      74.77999877929688,
+      3.117000102996826,
+      14.432900428771973,
+      7.71999979019165
+    ],
+    "stress_label": "stress"
+  },
+  "visec_015_neutral_05141": {
+    "wav": "data/raw/ViSEC/wav/visec_015_neutral_05141.wav",
+    "duration": 2.05,
+    "speaker_id": "visec_spk_015",
+    "emotion_label": "neutral",
+    "accent": "south",
+    "gender": "male",
+    "acoustic_phys": [
+      120.93000030517578,
+      88.54000091552734,
+      3.774199962615967,
+      20.12310028076172,
+      3.430000066757202
+    ],
+    "stress_label": "normal"
+  },
+  "visec_015_neutral_05147": {
+    "wav": "data/raw/ViSEC/wav/visec_015_neutral_05147.wav",
+    "duration": 2.05,
+    "speaker_id": "visec_spk_015",
+    "emotion_label": "neutral",
+    "accent": "south",
+    "gender": "male",
+    "acoustic_phys": [
+      123.3499984741211,
+      115.37999725341797,
+      3.99399995803833,
+      14.901599884033203,
+      3.75
+    ],
+    "stress_label": "normal"
+  },
+  "visec_015_neutral_05161": {
+    "wav": "data/raw/ViSEC/wav/visec_015_neutral_05161.wav",
+    "duration": 1.15,
+    "speaker_id": "visec_spk_015",
+    "emotion_label": "neutral",
+    "accent": "south",
+    "gender": "male",
+    "acoustic_phys": [
+      120.7300033569336,
+      15.390000343322754,
+      2.2258999347686768,
+      10.831700325012207,
+      7.289999961853027
+    ],
+    "stress_label": "normal"
+  },
+  "visec_015_neutral_05173": {
+    "wav": "data/raw/ViSEC/wav/visec_015_neutral_05173.wav",
+    "duration": 1.28,
+    "speaker_id": "visec_spk_015",
+    "emotion_label": "neutral",
+    "accent": "south",
+    "gender": "male",
+    "acoustic_phys": [
+      150.27000427246094,
+      86.41000366210938,
+      2.7678000926971436,
+      17.74679946899414,
+      4.860000133514404
+    ],
+    "stress_label": "normal"
+  },
+  "visec_012_angry_05179": {
+    "wav": "data/raw/ViSEC/wav/visec_012_angry_05179.wav",
+    "duration": 1.98,
+    "speaker_id": "visec_spk_012",
+    "emotion_label": "angry",
+    "accent": "north",
+    "gender": "male",
+    "acoustic_phys": [
+      262.8800048828125,
+      84.11000061035156,
+      2.9189999103546143,
+      13.52929973602295,
+      6.869999885559082
+    ],
+    "stress_label": "stress"
+  },
+  "visec_015_neutral_05235": {
+    "wav": "data/raw/ViSEC/wav/visec_015_neutral_05235.wav",
+    "duration": 2.37,
+    "speaker_id": "visec_spk_015",
+    "emotion_label": "neutral",
+    "accent": "south",
+    "gender": "male",
+    "acoustic_phys": [
+      111.5199966430664,
+      43.779998779296875,
+      2.9769999980926514,
+      16.404699325561523,
+      5.650000095367432
+    ],
+    "stress_label": "normal"
+  },
+  "visec_012_neutral_05246": {
+    "wav": "data/raw/ViSEC/wav/visec_012_neutral_05246.wav",
+    "duration": 1.09,
+    "speaker_id": "visec_spk_012",
+    "emotion_label": "neutral",
+    "accent": "north",
+    "gender": "male",
+    "acoustic_phys": [
+      205.27999877929688,
+      97.37999725341797,
+      2.8973000049591064,
+      16.881399154663086,
+      6.260000228881836
+    ],
+    "stress_label": "normal"
+  },
+  "visec_063_angry_05248": {
+    "wav": "data/raw/ViSEC/wav/visec_063_angry_05248.wav",
+    "duration": 1.22,
+    "speaker_id": "visec_spk_063",
+    "emotion_label": "angry",
+    "accent": "south",
+    "gender": "male",
+    "acoustic_phys": [
+      227.19000244140625,
+      59.369998931884766,
+      3.956700086593628,
+      17.18779945373535,
+      2.680000066757202
+    ],
+    "stress_label": "stress"
+  },
+  "visec_057_neutral_05255": {
+    "wav": "data/raw/ViSEC/wav/visec_057_neutral_05255.wav",
+    "duration": 3.46,
+    "speaker_id": "visec_spk_057",
+    "emotion_label": "neutral",
+    "accent": "north",
+    "gender": "male",
+    "acoustic_phys": [
+      114.33000183105469,
+      21.770000457763672,
+      2.66759991645813,
+      12.01360034942627,
+      7.550000190734863
+    ],
+    "stress_label": "normal"
+  },
+  "visec_087_angry_05268": {
+    "wav": "data/raw/ViSEC/wav/visec_087_angry_05268.wav",
+    "duration": 1.98,
+    "speaker_id": "visec_spk_087",
+    "emotion_label": "angry",
+    "accent": "north",
+    "gender": "male",
+    "acoustic_phys": [
+      344.6499938964844,
+      102.61000061035156,
+      3.359100103378296,
+      11.22439956665039,
+      9.130000114440918
+    ],
+    "stress_label": "stress"
+  },
+  "visec_003_angry_05270": {
+    "wav": "data/raw/ViSEC/wav/visec_003_angry_05270.wav",
+    "duration": 3.52,
+    "speaker_id": "visec_spk_003",
+    "emotion_label": "angry",
+    "accent": "north",
+    "gender": "female",
+    "acoustic_phys": [
+      253.36000061035156,
+      93.5199966430664,
+      2.2009999752044678,
+      9.642200469970703,
+      9.609999656677246
+    ],
+    "stress_label": "stress"
+  },
+  "visec_012_angry_05275": {
+    "wav": "data/raw/ViSEC/wav/visec_012_angry_05275.wav",
+    "duration": 4.42,
+    "speaker_id": "visec_spk_012",
+    "emotion_label": "angry",
+    "accent": "north",
+    "gender": "male",
+    "acoustic_phys": [
+      254.50999450683594,
+      65.77999877929688,
+      3.3505001068115234,
+      14.555899620056152,
+      7.480000019073486
+    ],
+    "stress_label": "stress"
+  }
+}

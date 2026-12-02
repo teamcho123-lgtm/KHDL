@@ -1,0 +1,3072 @@
+{
+  "user_phuoc_001_calm": {
+    "wav": "data/user_test_100/wav/user_phuoc_001_calm.wav",
+    "duration": 3.74,
+    "speaker_id": "user_phuoc",
+    "language": "vi",
+    "stress_label": "normal",
+    "sub_label": "calm",
+    "expected_status": "CALM",
+    "source_segment_sec": [
+      67.24,
+      70.99
+    ],
+    "augmentation": {
+      "sub_label": "calm",
+      "mode": "original_clean"
+    },
+    "acoustic_phys": [
+      132.74,
+      58.74,
+      1.8309,
+      12.4511,
+      10.73
+    ],
+    "voiced_fraction": 0.5499,
+    "speaker_similarity_to_baseline": 0.7259
+  },
+  "user_phuoc_002_calm": {
+    "wav": "data/user_test_100/wav/user_phuoc_002_calm.wav",
+    "duration": 3.08,
+    "speaker_id": "user_phuoc",
+    "language": "vi",
+    "stress_label": "normal",
+    "sub_label": "calm",
+    "expected_status": "CALM",
+    "source_segment_sec": [
+      45.64,
+      48.73
+    ],
+    "augmentation": {
+      "sub_label": "calm",
+      "mode": "original_clean"
+    },
+    "acoustic_phys": [
+      141.83,
+      71.28,
+      1.8738,
+      12.8079,
+      6.96
+    ],
+    "voiced_fraction": 0.3705,
+    "speaker_similarity_to_baseline": 0.5877
+  },
+  "user_phuoc_003_calm": {
+    "wav": "data/user_test_100/wav/user_phuoc_003_calm.wav",
+    "duration": 3.92,
+    "speaker_id": "user_phuoc",
+    "language": "vi",
+    "stress_label": "normal",
+    "sub_label": "calm",
+    "expected_status": "CALM",
+    "source_segment_sec": [
+      38.75,
+      42.67
+    ],
+    "augmentation": {
+      "sub_label": "calm",
+      "mode": "original_clean"
+    },
+    "acoustic_phys": [
+      127.17,
+      13.86,
+      1.7351,
+      11.3222,
+      10.49
+    ],
+    "voiced_fraction": 0.3985,
+    "speaker_similarity_to_baseline": 0.8096
+  },
+  "user_phuoc_004_calm": {
+    "wav": "data/user_test_100/wav/user_phuoc_004_calm.wav",
+    "duration": 3.52,
+    "speaker_id": "user_phuoc",
+    "language": "vi",
+    "stress_label": "normal",
+    "sub_label": "calm",
+    "expected_status": "CALM",
+    "source_segment_sec": [
+      24.3,
+      27.82
+    ],
+    "augmentation": {
+      "sub_label": "calm",
+      "mode": "original_clean"
+    },
+    "acoustic_phys": [
+      132.02,
+      12.47,
+      1.6094,
+      10.1057,
+      8.06
+    ],
+    "voiced_fraction": 0.2607,
+    "speaker_similarity_to_baseline": 0.6467
+  },
+  "user_phuoc_005_calm": {
+    "wav": "data/user_test_100/wav/user_phuoc_005_calm.wav",
+    "duration": 3.98,
+    "speaker_id": "user_phuoc",
+    "language": "vi",
+    "stress_label": "normal",
+    "sub_label": "calm",
+    "expected_status": "CALM",
+    "source_segment_sec": [
+      154.48,
+      158.46
+    ],
+    "augmentation": {
+      "sub_label": "calm",
+      "mode": "original_clean"
+    },
+    "acoustic_phys": [
+      131.18,
+      19.81,
+      2.3227,
+      10.6015,
+      9.23
+    ],
+    "voiced_fraction": 0.4304,
+    "speaker_similarity_to_baseline": 0.7559
+  },
+  "user_phuoc_006_calm": {
+    "wav": "data/user_test_100/wav/user_phuoc_006_calm.wav",
+    "duration": 3.38,
+    "speaker_id": "user_phuoc",
+    "language": "vi",
+    "stress_label": "normal",
+    "sub_label": "calm",
+    "expected_status": "CALM",
+    "source_segment_sec": [
+      35.52,
+      38.91
+    ],
+    "augmentation": {
+      "sub_label": "calm",
+      "mode": "original_clean"
+    },
+    "acoustic_phys": [
+      126.0,
+      12.02,
+      1.8412,
+      10.6502,
+      9.98
+    ],
+    "voiced_fraction": 0.5612,
+    "speaker_similarity_to_baseline": 0.8391
+  },
+  "user_phuoc_007_calm": {
+    "wav": "data/user_test_100/wav/user_phuoc_007_calm.wav",
+    "duration": 3.58,
+    "speaker_id": "user_phuoc",
+    "language": "vi",
+    "stress_label": "normal",
+    "sub_label": "calm",
+    "expected_status": "CALM",
+    "source_segment_sec": [
+      126.12,
+      129.71
+    ],
+    "augmentation": {
+      "sub_label": "calm",
+      "mode": "original_clean"
+    },
+    "acoustic_phys": [
+      136.38,
+      19.06,
+      1.8963,
+      8.6184,
+      10.29
+    ],
+    "voiced_fraction": 0.4085,
+    "speaker_similarity_to_baseline": 0.7212
+  },
+  "user_phuoc_008_calm": {
+    "wav": "data/user_test_100/wav/user_phuoc_008_calm.wav",
+    "duration": 2.98,
+    "speaker_id": "user_phuoc",
+    "language": "vi",
+    "stress_label": "normal",
+    "sub_label": "calm",
+    "expected_status": "CALM",
+    "source_segment_sec": [
+      143.34,
+      146.32
+    ],
+    "augmentation": {
+      "sub_label": "calm",
+      "mode": "original_clean"
+    },
+    "acoustic_phys": [
+      118.07,
+      20.08,
+      2.8361,
+      10.588,
+      10.72
+    ],
+    "voiced_fraction": 0.6542,
+    "speaker_similarity_to_baseline": 0.7216
+  },
+  "user_phuoc_009_calm": {
+    "wav": "data/user_test_100/wav/user_phuoc_009_calm.wav",
+    "duration": 3.17,
+    "speaker_id": "user_phuoc",
+    "language": "vi",
+    "stress_label": "normal",
+    "sub_label": "calm",
+    "expected_status": "CALM",
+    "source_segment_sec": [
+      168.11,
+      171.28
+    ],
+    "augmentation": {
+      "sub_label": "calm",
+      "mode": "original_clean"
+    },
+    "acoustic_phys": [
+      131.45,
+      11.33,
+      1.5284,
+      8.8119,
+      11.6
+    ],
+    "voiced_fraction": 0.5911,
+    "speaker_similarity_to_baseline": 0.6844
+  },
+  "user_phuoc_010_calm": {
+    "wav": "data/user_test_100/wav/user_phuoc_010_calm.wav",
+    "duration": 3.29,
+    "speaker_id": "user_phuoc",
+    "language": "vi",
+    "stress_label": "normal",
+    "sub_label": "calm",
+    "expected_status": "CALM",
+    "source_segment_sec": [
+      32.4,
+      35.68
+    ],
+    "augmentation": {
+      "sub_label": "calm",
+      "mode": "original_clean"
+    },
+    "acoustic_phys": [
+      118.93,
+      12.71,
+      1.5199,
+      10.2298,
+      9.79
+    ],
+    "voiced_fraction": 0.5477,
+    "speaker_similarity_to_baseline": 0.7654
+  },
+  "user_phuoc_011_calm": {
+    "wav": "data/user_test_100/wav/user_phuoc_011_calm.wav",
+    "duration": 4.55,
+    "speaker_id": "user_phuoc",
+    "language": "vi",
+    "stress_label": "normal",
+    "sub_label": "calm",
+    "expected_status": "CALM",
+    "source_segment_sec": [
+      62.76,
+      67.31
+    ],
+    "augmentation": {
+      "sub_label": "calm",
+      "mode": "original_clean"
+    },
+    "acoustic_phys": [
+      121.01,
+      13.69,
+      1.7416,
+      10.7739,
+      10.69
+    ],
+    "voiced_fraction": 0.4735,
+    "speaker_similarity_to_baseline": 0.7468
+  },
+  "user_phuoc_012_calm": {
+    "wav": "data/user_test_100/wav/user_phuoc_012_calm.wav",
+    "duration": 3.58,
+    "speaker_id": "user_phuoc",
+    "language": "vi",
+    "stress_label": "normal",
+    "sub_label": "calm",
+    "expected_status": "CALM",
+    "source_segment_sec": [
+      20.84,
+      24.43
+    ],
+    "augmentation": {
+      "sub_label": "calm",
+      "mode": "original_clean"
+    },
+    "acoustic_phys": [
+      116.89,
+      5.96,
+      1.4224,
+      10.06,
+      9.76
+    ],
+    "voiced_fraction": 0.3099,
+    "speaker_similarity_to_baseline": 0.6014
+  },
+  "user_phuoc_013_calm": {
+    "wav": "data/user_test_100/wav/user_phuoc_013_calm.wav",
+    "duration": 3.26,
+    "speaker_id": "user_phuoc",
+    "language": "vi",
+    "stress_label": "normal",
+    "sub_label": "calm",
+    "expected_status": "CALM",
+    "source_segment_sec": [
+      50.8,
+      54.06
+    ],
+    "augmentation": {
+      "sub_label": "calm",
+      "mode": "original_clean"
+    },
+    "acoustic_phys": [
+      130.3,
+      12.81,
+      2.0144,
+      8.1203,
+      11.92
+    ],
+    "voiced_fraction": 0.4303,
+    "speaker_similarity_to_baseline": 0.7489
+  },
+  "user_phuoc_014_calm": {
+    "wav": "data/user_test_100/wav/user_phuoc_014_calm.wav",
+    "duration": 3.41,
+    "speaker_id": "user_phuoc",
+    "language": "vi",
+    "stress_label": "normal",
+    "sub_label": "calm",
+    "expected_status": "CALM",
+    "source_segment_sec": [
+      17.5,
+      20.91
+    ],
+    "augmentation": {
+      "sub_label": "calm",
+      "mode": "original_clean"
+    },
+    "acoustic_phys": [
+      127.34,
+      18.16,
+      2.0832,
+      10.3764,
+      10.48
+    ],
+    "voiced_fraction": 0.5193,
+    "speaker_similarity_to_baseline": 0.8234
+  },
+  "user_phuoc_015_calm": {
+    "wav": "data/user_test_100/wav/user_phuoc_015_calm.wav",
+    "duration": 3.06,
+    "speaker_id": "user_phuoc",
+    "language": "vi",
+    "stress_label": "normal",
+    "sub_label": "calm",
+    "expected_status": "CALM",
+    "source_segment_sec": [
+      146.16,
+      149.23
+    ],
+    "augmentation": {
+      "sub_label": "calm",
+      "mode": "original_clean"
+    },
+    "acoustic_phys": [
+      106.72,
+      19.61,
+      2.3878,
+      14.1975,
+      12.02
+    ],
+    "voiced_fraction": 0.3531,
+    "speaker_similarity_to_baseline": 0.5934
+  },
+  "user_phuoc_016_calm": {
+    "wav": "data/user_test_100/wav/user_phuoc_016_calm.wav",
+    "duration": 4.16,
+    "speaker_id": "user_phuoc",
+    "language": "vi",
+    "stress_label": "normal",
+    "sub_label": "calm",
+    "expected_status": "CALM",
+    "source_segment_sec": [
+      108.09,
+      112.2
+    ],
+    "augmentation": {
+      "sub_label": "calm",
+      "mode": "mild_calm_variation",
+      "pitch_factor": 0.981,
+      "duration_factor": 1.012
+    },
+    "acoustic_phys": [
+      122.84,
+      10.04,
+      1.1016,
+      11.4194,
+      12.17
+    ],
+    "voiced_fraction": 0.5218,
+    "speaker_similarity_to_baseline": 0.7022
+  },
+  "user_phuoc_017_calm": {
+    "wav": "data/user_test_100/wav/user_phuoc_017_calm.wav",
+    "duration": 4.21,
+    "speaker_id": "user_phuoc",
+    "language": "vi",
+    "stress_label": "normal",
+    "sub_label": "calm",
+    "expected_status": "CALM",
+    "source_segment_sec": [
+      82.54,
+      86.72
+    ],
+    "augmentation": {
+      "sub_label": "calm",
+      "mode": "mild_calm_variation",
+      "pitch_factor": 0.971,
+      "duration_factor": 1.007
+    },
+    "acoustic_phys": [
+      125.03,
+      12.5,
+      1.4954,
+      10.336,
+      11.26
+    ],
+    "voiced_fraction": 0.5287,
+    "speaker_similarity_to_baseline": 0.7286
+  },
+  "user_phuoc_018_calm": {
+    "wav": "data/user_test_100/wav/user_phuoc_018_calm.wav",
+    "duration": 2.83,
+    "speaker_id": "user_phuoc",
+    "language": "vi",
+    "stress_label": "normal",
+    "sub_label": "calm",
+    "expected_status": "CALM",
+    "source_segment_sec": [
+      149.64,
+      152.46
+    ],
+    "augmentation": {
+      "sub_label": "calm",
+      "mode": "mild_calm_variation",
+      "pitch_factor": 1.0,
+      "duration_factor": 1.006
+    },
+    "acoustic_phys": [
+      132.43,
+      12.03,
+      1.0278,
+      9.2376,
+      13.51
+    ],
+    "voiced_fraction": 0.5714,
+    "speaker_similarity_to_baseline": 0.6501
+  },
+  "user_phuoc_019_calm": {
+    "wav": "data/user_test_100/wav/user_phuoc_019_calm.wav",
+    "duration": 3.74,
+    "speaker_id": "user_phuoc",
+    "language": "vi",
+    "stress_label": "normal",
+    "sub_label": "calm",
+    "expected_status": "CALM",
+    "source_segment_sec": [
+      104.62,
+      108.25
+    ],
+    "augmentation": {
+      "sub_label": "calm",
+      "mode": "mild_calm_variation",
+      "pitch_factor": 1.014,
+      "duration_factor": 1.028
+    },
+    "acoustic_phys": [
+      130.24,
+      13.37,
+      1.2279,
+      8.7695,
+      11.18
+    ],
+    "voiced_fraction": 0.5162,
+    "speaker_similarity_to_baseline": 0.6773
+  },
+  "user_phuoc_020_calm": {
+    "wav": "data/user_test_100/wav/user_phuoc_020_calm.wav",
+    "duration": 3.79,
+    "speaker_id": "user_phuoc",
+    "language": "vi",
+    "stress_label": "normal",
+    "sub_label": "calm",
+    "expected_status": "CALM",
+    "source_segment_sec": [
+      71.21,
+      74.95
+    ],
+    "augmentation": {
+      "sub_label": "calm",
+      "mode": "mild_calm_variation",
+      "pitch_factor": 1.017,
+      "duration_factor": 1.014
+    },
+    "acoustic_phys": [
+      143.38,
+      13.42,
+      1.5236,
+      9.8392,
+      10.18
+    ],
+    "voiced_fraction": 0.424,
+    "speaker_similarity_to_baseline": 0.6286
+  },
+  "user_phuoc_021_calm": {
+    "wav": "data/user_test_100/wav/user_phuoc_021_calm.wav",
+    "duration": 4.58,
+    "speaker_id": "user_phuoc",
+    "language": "vi",
+    "stress_label": "normal",
+    "sub_label": "calm",
+    "expected_status": "CALM",
+    "source_segment_sec": [
+      92.97,
+      97.46
+    ],
+    "augmentation": {
+      "sub_label": "calm",
+      "mode": "mild_calm_variation",
+      "pitch_factor": 0.986,
+      "duration_factor": 1.022
+    },
+    "acoustic_phys": [
+      125.75,
+      13.63,
+      1.0594,
+      8.1889,
+      13.6
+    ],
+    "voiced_fraction": 0.4198,
+    "speaker_similarity_to_baseline": 0.6576
+  },
+  "user_phuoc_022_calm": {
+    "wav": "data/user_test_100/wav/user_phuoc_022_calm.wav",
+    "duration": 4.31,
+    "speaker_id": "user_phuoc",
+    "language": "vi",
+    "stress_label": "normal",
+    "sub_label": "calm",
+    "expected_status": "CALM",
+    "source_segment_sec": [
+      133.74,
+      138.07
+    ],
+    "augmentation": {
+      "sub_label": "calm",
+      "mode": "mild_calm_variation",
+      "pitch_factor": 1.005,
+      "duration_factor": 0.994
+    },
+    "acoustic_phys": [
+      125.39,
+      10.28,
+      1.3182,
+      11.2481,
+      10.73
+    ],
+    "voiced_fraction": 0.5152,
+    "speaker_similarity_to_baseline": 0.6773
+  },
+  "user_phuoc_023_calm": {
+    "wav": "data/user_test_100/wav/user_phuoc_023_calm.wav",
+    "duration": 4.21,
+    "speaker_id": "user_phuoc",
+    "language": "vi",
+    "stress_label": "normal",
+    "sub_label": "calm",
+    "expected_status": "CALM",
+    "source_segment_sec": [
+      108.09,
+      112.2
+    ],
+    "augmentation": {
+      "sub_label": "calm",
+      "mode": "mild_calm_variation",
+      "pitch_factor": 0.979,
+      "duration_factor": 1.024
+    },
+    "acoustic_phys": [
+      122.44,
+      10.15,
+      1.1116,
+      11.3296,
+      12.04
+    ],
+    "voiced_fraction": 0.5252,
+    "speaker_similarity_to_baseline": 0.7116
+  },
+  "user_phuoc_024_calm": {
+    "wav": "data/user_test_100/wav/user_phuoc_024_calm.wav",
+    "duration": 3.15,
+    "speaker_id": "user_phuoc",
+    "language": "vi",
+    "stress_label": "normal",
+    "sub_label": "calm",
+    "expected_status": "CALM",
+    "source_segment_sec": [
+      42.57,
+      45.71
+    ],
+    "augmentation": {
+      "sub_label": "calm",
+      "mode": "mild_calm_variation",
+      "pitch_factor": 0.989,
+      "duration_factor": 1.005
+    },
+    "acoustic_phys": [
+      108.9,
+      5.68,
+      0.8434,
+      10.3844,
+      9.57
+    ],
+    "voiced_fraction": 0.3462,
+    "speaker_similarity_to_baseline": 0.5516
+  },
+  "user_phuoc_025_calm": {
+    "wav": "data/user_test_100/wav/user_phuoc_025_calm.wav",
+    "duration": 3.8,
+    "speaker_id": "user_phuoc",
+    "language": "vi",
+    "stress_label": "normal",
+    "sub_label": "calm",
+    "expected_status": "CALM",
+    "source_segment_sec": [
+      171.4,
+      175.15
+    ],
+    "augmentation": {
+      "sub_label": "calm",
+      "mode": "mild_calm_variation",
+      "pitch_factor": 1.004,
+      "duration_factor": 1.015
+    },
+    "acoustic_phys": [
+      134.25,
+      11.98,
+      1.6384,
+      11.0091,
+      11.6
+    ],
+    "voiced_fraction": 0.5532,
+    "speaker_similarity_to_baseline": 0.7043
+  },
+  "user_phuoc_026_neutral": {
+    "wav": "data/user_test_100/wav/user_phuoc_026_neutral.wav",
+    "duration": 3.92,
+    "speaker_id": "user_phuoc",
+    "language": "vi",
+    "stress_label": "normal",
+    "sub_label": "neutral",
+    "expected_status": "CALM",
+    "source_segment_sec": [
+      154.48,
+      158.46
+    ],
+    "augmentation": {
+      "sub_label": "neutral",
+      "mode": "neutral_room_variation",
+      "pitch_factor": 1.031,
+      "pitch_range_factor": 1.017,
+      "duration_factor": 0.983,
+      "room_snr_db": 32.0
+    },
+    "acoustic_phys": [
+      135.55,
+      20.5,
+      1.5548,
+      10.6388,
+      10.64
+    ],
+    "voiced_fraction": 0.4201,
+    "speaker_similarity_to_baseline": 0.7675
+  },
+  "user_phuoc_027_neutral": {
+    "wav": "data/user_test_100/wav/user_phuoc_027_neutral.wav",
+    "duration": 3.88,
+    "speaker_id": "user_phuoc",
+    "language": "vi",
+    "stress_label": "normal",
+    "sub_label": "neutral",
+    "expected_status": "CALM",
+    "source_segment_sec": [
+      38.75,
+      42.67
+    ],
+    "augmentation": {
+      "sub_label": "neutral",
+      "mode": "neutral_room_variation",
+      "pitch_factor": 1.015,
+      "pitch_range_factor": 1.009,
+      "duration_factor": 0.989,
+      "room_snr_db": 30.8
+    },
+    "acoustic_phys": [
+      129.04,
+      13.62,
+      1.1735,
+      11.2327,
+      10.92
+    ],
+    "voiced_fraction": 0.3932,
+    "speaker_similarity_to_baseline": 0.7907
+  },
+  "user_phuoc_028_neutral": {
+    "wav": "data/user_test_100/wav/user_phuoc_028_neutral.wav",
+    "duration": 3.4,
+    "speaker_id": "user_phuoc",
+    "language": "vi",
+    "stress_label": "normal",
+    "sub_label": "neutral",
+    "expected_status": "CALM",
+    "source_segment_sec": [
+      32.4,
+      35.68
+    ],
+    "augmentation": {
+      "sub_label": "neutral",
+      "mode": "neutral_room_variation",
+      "pitch_factor": 0.996,
+      "pitch_range_factor": 1.016,
+      "duration_factor": 1.035,
+      "room_snr_db": 34.0
+    },
+    "acoustic_phys": [
+      123.93,
+      42.68,
+      1.2872,
+      10.0841,
+      10.74
+    ],
+    "voiced_fraction": 0.5608,
+    "speaker_similarity_to_baseline": 0.7659
+  },
+  "user_phuoc_029_neutral": {
+    "wav": "data/user_test_100/wav/user_phuoc_029_neutral.wav",
+    "duration": 3.88,
+    "speaker_id": "user_phuoc",
+    "language": "vi",
+    "stress_label": "normal",
+    "sub_label": "neutral",
+    "expected_status": "CALM",
+    "source_segment_sec": [
+      171.4,
+      175.15
+    ],
+    "augmentation": {
+      "sub_label": "neutral",
+      "mode": "neutral_room_variation",
+      "pitch_factor": 1.043,
+      "pitch_range_factor": 1.017,
+      "duration_factor": 1.037,
+      "room_snr_db": 35.0
+    },
+    "acoustic_phys": [
+      138.41,
+      13.91,
+      1.5421,
+      9.057,
+      12.49
+    ],
+    "voiced_fraction": 0.5325,
+    "speaker_similarity_to_baseline": 0.6916
+  },
+  "user_phuoc_030_neutral": {
+    "wav": "data/user_test_100/wav/user_phuoc_030_neutral.wav",
+    "duration": 2.48,
+    "speaker_id": "user_phuoc",
+    "language": "vi",
+    "stress_label": "normal",
+    "sub_label": "neutral",
+    "expected_status": "CALM",
+    "source_segment_sec": [
+      77.04,
+      79.6
+    ],
+    "augmentation": {
+      "sub_label": "neutral",
+      "mode": "neutral_room_variation",
+      "pitch_factor": 1.016,
+      "pitch_range_factor": 0.964,
+      "duration_factor": 0.969,
+      "room_snr_db": 30.3
+    },
+    "acoustic_phys": [
+      136.17,
+      12.47,
+      1.5405,
+      9.0344,
+      11.25
+    ],
+    "voiced_fraction": 0.3755,
+    "speaker_similarity_to_baseline": 0.5503
+  },
+  "user_phuoc_031_neutral": {
+    "wav": "data/user_test_100/wav/user_phuoc_031_neutral.wav",
+    "duration": 4.53,
+    "speaker_id": "user_phuoc",
+    "language": "vi",
+    "stress_label": "normal",
+    "sub_label": "neutral",
+    "expected_status": "CALM",
+    "source_segment_sec": [
+      27.92,
+      32.49
+    ],
+    "augmentation": {
+      "sub_label": "neutral",
+      "mode": "neutral_room_variation",
+      "pitch_factor": 0.989,
+      "pitch_range_factor": 1.03,
+      "duration_factor": 0.991,
+      "room_snr_db": 29.6
+    },
+    "acoustic_phys": [
+      118.28,
+      7.91,
+      1.1724,
+      8.6885,
+      12.01
+    ],
+    "voiced_fraction": 0.5111,
+    "speaker_similarity_to_baseline": 0.5663
+  },
+  "user_phuoc_032_neutral": {
+    "wav": "data/user_test_100/wav/user_phuoc_032_neutral.wav",
+    "duration": 3.57,
+    "speaker_id": "user_phuoc",
+    "language": "vi",
+    "stress_label": "normal",
+    "sub_label": "neutral",
+    "expected_status": "CALM",
+    "source_segment_sec": [
+      71.21,
+      74.95
+    ],
+    "augmentation": {
+      "sub_label": "neutral",
+      "mode": "neutral_room_variation",
+      "pitch_factor": 1.047,
+      "pitch_range_factor": 1.054,
+      "duration_factor": 0.955,
+      "room_snr_db": 34.5
+    },
+    "acoustic_phys": [
+      146.19,
+      15.8,
+      1.7006,
+      10.3358,
+      10.99
+    ],
+    "voiced_fraction": 0.4306,
+    "speaker_similarity_to_baseline": 0.6388
+  },
+  "user_phuoc_033_neutral": {
+    "wav": "data/user_test_100/wav/user_phuoc_033_neutral.wav",
+    "duration": 3.25,
+    "speaker_id": "user_phuoc",
+    "language": "vi",
+    "stress_label": "normal",
+    "sub_label": "neutral",
+    "expected_status": "CALM",
+    "source_segment_sec": [
+      35.52,
+      38.91
+    ],
+    "augmentation": {
+      "sub_label": "neutral",
+      "mode": "neutral_room_variation",
+      "pitch_factor": 1.013,
+      "pitch_range_factor": 1.043,
+      "duration_factor": 0.959,
+      "room_snr_db": 31.2
+    },
+    "acoustic_phys": [
+      128.21,
+      12.66,
+      1.267,
+      10.6994,
+      10.41
+    ],
+    "voiced_fraction": 0.5576,
+    "speaker_similarity_to_baseline": 0.8134
+  },
+  "user_phuoc_034_neutral": {
+    "wav": "data/user_test_100/wav/user_phuoc_034_neutral.wav",
+    "duration": 3.43,
+    "speaker_id": "user_phuoc",
+    "language": "vi",
+    "stress_label": "normal",
+    "sub_label": "neutral",
+    "expected_status": "CALM",
+    "source_segment_sec": [
+      17.5,
+      20.91
+    ],
+    "augmentation": {
+      "sub_label": "neutral",
+      "mode": "neutral_room_variation",
+      "pitch_factor": 0.961,
+      "pitch_range_factor": 1.037,
+      "duration_factor": 1.005,
+      "room_snr_db": 30.8
+    },
+    "acoustic_phys": [
+      122.62,
+      17.66,
+      1.4049,
+      10.0703,
+      11.43
+    ],
+    "voiced_fraction": 0.5162,
+    "speaker_similarity_to_baseline": 0.7833
+  },
+  "user_phuoc_035_neutral": {
+    "wav": "data/user_test_100/wav/user_phuoc_035_neutral.wav",
+    "duration": 3.42,
+    "speaker_id": "user_phuoc",
+    "language": "vi",
+    "stress_label": "normal",
+    "sub_label": "neutral",
+    "expected_status": "CALM",
+    "source_segment_sec": [
+      32.4,
+      35.68
+    ],
+    "augmentation": {
+      "sub_label": "neutral",
+      "mode": "neutral_room_variation",
+      "pitch_factor": 1.035,
+      "pitch_range_factor": 0.977,
+      "duration_factor": 1.042,
+      "room_snr_db": 29.1
+    },
+    "acoustic_phys": [
+      123.21,
+      12.78,
+      1.2516,
+      10.0254,
+      10.73
+    ],
+    "voiced_fraction": 0.5546,
+    "speaker_similarity_to_baseline": 0.7722
+  },
+  "user_phuoc_036_neutral": {
+    "wav": "data/user_test_100/wav/user_phuoc_036_neutral.wav",
+    "duration": 4.0,
+    "speaker_id": "user_phuoc",
+    "language": "vi",
+    "stress_label": "normal",
+    "sub_label": "neutral",
+    "expected_status": "CALM",
+    "source_segment_sec": [
+      82.54,
+      86.72
+    ],
+    "augmentation": {
+      "sub_label": "neutral",
+      "mode": "neutral_room_variation",
+      "pitch_factor": 0.973,
+      "pitch_range_factor": 0.968,
+      "duration_factor": 0.955,
+      "room_snr_db": 32.2
+    },
+    "acoustic_phys": [
+      125.09,
+      11.89,
+      1.5552,
+      10.4636,
+      11.09
+    ],
+    "voiced_fraction": 0.5278,
+    "speaker_similarity_to_baseline": 0.7049
+  },
+  "user_phuoc_037_neutral": {
+    "wav": "data/user_test_100/wav/user_phuoc_037_neutral.wav",
+    "duration": 4.64,
+    "speaker_id": "user_phuoc",
+    "language": "vi",
+    "stress_label": "normal",
+    "sub_label": "neutral",
+    "expected_status": "CALM",
+    "source_segment_sec": [
+      160.56,
+      165.16
+    ],
+    "augmentation": {
+      "sub_label": "neutral",
+      "mode": "neutral_room_variation",
+      "pitch_factor": 1.014,
+      "pitch_range_factor": 1.041,
+      "duration_factor": 1.008,
+      "room_snr_db": 34.5
+    },
+    "acoustic_phys": [
+      128.8,
+      10.78,
+      1.0682,
+      8.6193,
+      12.39
+    ],
+    "voiced_fraction": 0.5141,
+    "speaker_similarity_to_baseline": 0.5995
+  },
+  "user_phuoc_038_neutral": {
+    "wav": "data/user_test_100/wav/user_phuoc_038_neutral.wav",
+    "duration": 4.32,
+    "speaker_id": "user_phuoc",
+    "language": "vi",
+    "stress_label": "normal",
+    "sub_label": "neutral",
+    "expected_status": "CALM",
+    "source_segment_sec": [
+      133.74,
+      138.07
+    ],
+    "augmentation": {
+      "sub_label": "neutral",
+      "mode": "neutral_room_variation",
+      "pitch_factor": 1.006,
+      "pitch_range_factor": 0.993,
+      "duration_factor": 0.997,
+      "room_snr_db": 28.2
+    },
+    "acoustic_phys": [
+      125.2,
+      10.36,
+      1.3099,
+      11.3023,
+      10.71
+    ],
+    "voiced_fraction": 0.5152,
+    "speaker_similarity_to_baseline": 0.653
+  },
+  "user_phuoc_039_neutral": {
+    "wav": "data/user_test_100/wav/user_phuoc_039_neutral.wav",
+    "duration": 4.28,
+    "speaker_id": "user_phuoc",
+    "language": "vi",
+    "stress_label": "normal",
+    "sub_label": "neutral",
+    "expected_status": "CALM",
+    "source_segment_sec": [
+      108.09,
+      112.2
+    ],
+    "augmentation": {
+      "sub_label": "neutral",
+      "mode": "neutral_room_variation",
+      "pitch_factor": 0.988,
+      "pitch_range_factor": 1.042,
+      "duration_factor": 1.042,
+      "room_snr_db": 33.3
+    },
+    "acoustic_phys": [
+      123.93,
+      10.43,
+      1.1169,
+      11.0076,
+      12.03
+    ],
+    "voiced_fraction": 0.52,
+    "speaker_similarity_to_baseline": 0.6945
+  },
+  "user_phuoc_040_neutral": {
+    "wav": "data/user_test_100/wav/user_phuoc_040_neutral.wav",
+    "duration": 3.55,
+    "speaker_id": "user_phuoc",
+    "language": "vi",
+    "stress_label": "normal",
+    "sub_label": "neutral",
+    "expected_status": "CALM",
+    "source_segment_sec": [
+      24.3,
+      27.82
+    ],
+    "augmentation": {
+      "sub_label": "neutral",
+      "mode": "neutral_room_variation",
+      "pitch_factor": 1.016,
+      "pitch_range_factor": 1.065,
+      "duration_factor": 1.009,
+      "room_snr_db": 31.4
+    },
+    "acoustic_phys": [
+      134.01,
+      13.2,
+      1.1706,
+      9.4677,
+      9.33
+    ],
+    "voiced_fraction": 0.2585,
+    "speaker_similarity_to_baseline": 0.6078
+  },
+  "user_phuoc_041_neutral": {
+    "wav": "data/user_test_100/wav/user_phuoc_041_neutral.wav",
+    "duration": 2.99,
+    "speaker_id": "user_phuoc",
+    "language": "vi",
+    "stress_label": "normal",
+    "sub_label": "neutral",
+    "expected_status": "CALM",
+    "source_segment_sec": [
+      146.16,
+      149.23
+    ],
+    "augmentation": {
+      "sub_label": "neutral",
+      "mode": "neutral_room_variation",
+      "pitch_factor": 0.964,
+      "pitch_range_factor": 1.042,
+      "duration_factor": 0.978,
+      "room_snr_db": 31.4
+    },
+    "acoustic_phys": [
+      104.08,
+      19.59,
+      1.5321,
+      14.597,
+      12.54
+    ],
+    "voiced_fraction": 0.3446,
+    "speaker_similarity_to_baseline": 0.5775
+  },
+  "user_phuoc_042_neutral": {
+    "wav": "data/user_test_100/wav/user_phuoc_042_neutral.wav",
+    "duration": 3.12,
+    "speaker_id": "user_phuoc",
+    "language": "vi",
+    "stress_label": "normal",
+    "sub_label": "neutral",
+    "expected_status": "CALM",
+    "source_segment_sec": [
+      50.8,
+      54.06
+    ],
+    "augmentation": {
+      "sub_label": "neutral",
+      "mode": "neutral_room_variation",
+      "pitch_factor": 1.003,
+      "pitch_range_factor": 1.039,
+      "duration_factor": 0.955,
+      "room_snr_db": 28.3
+    },
+    "acoustic_phys": [
+      130.95,
+      13.54,
+      1.5933,
+      7.6058,
+      12.35
+    ],
+    "voiced_fraction": 0.4286,
+    "speaker_similarity_to_baseline": 0.7286
+  },
+  "user_phuoc_043_neutral": {
+    "wav": "data/user_test_100/wav/user_phuoc_043_neutral.wav",
+    "duration": 3.55,
+    "speaker_id": "user_phuoc",
+    "language": "vi",
+    "stress_label": "normal",
+    "sub_label": "neutral",
+    "expected_status": "CALM",
+    "source_segment_sec": [
+      104.62,
+      108.25
+    ],
+    "augmentation": {
+      "sub_label": "neutral",
+      "mode": "neutral_room_variation",
+      "pitch_factor": 1.025,
+      "pitch_range_factor": 1.051,
+      "duration_factor": 0.978,
+      "room_snr_db": 28.8
+    },
+    "acoustic_phys": [
+      132.24,
+      14.65,
+      1.3318,
+      9.6219,
+      10.77
+    ],
+    "voiced_fraction": 0.5199,
+    "speaker_similarity_to_baseline": 0.6279
+  },
+  "user_phuoc_044_neutral": {
+    "wav": "data/user_test_100/wav/user_phuoc_044_neutral.wav",
+    "duration": 4.42,
+    "speaker_id": "user_phuoc",
+    "language": "vi",
+    "stress_label": "normal",
+    "sub_label": "neutral",
+    "expected_status": "CALM",
+    "source_segment_sec": [
+      92.97,
+      97.46
+    ],
+    "augmentation": {
+      "sub_label": "neutral",
+      "mode": "neutral_room_variation",
+      "pitch_factor": 0.974,
+      "pitch_range_factor": 0.96,
+      "duration_factor": 0.985,
+      "room_snr_db": 33.4
+    },
+    "acoustic_phys": [
+      125.1,
+      11.56,
+      1.0237,
+      8.3172,
+      13.35
+    ],
+    "voiced_fraction": 0.411,
+    "speaker_similarity_to_baseline": 0.6238
+  },
+  "user_phuoc_045_neutral": {
+    "wav": "data/user_test_100/wav/user_phuoc_045_neutral.wav",
+    "duration": 3.65,
+    "speaker_id": "user_phuoc",
+    "language": "vi",
+    "stress_label": "normal",
+    "sub_label": "neutral",
+    "expected_status": "CALM",
+    "source_segment_sec": [
+      126.12,
+      129.71
+    ],
+    "augmentation": {
+      "sub_label": "neutral",
+      "mode": "neutral_room_variation",
+      "pitch_factor": 1.031,
+      "pitch_range_factor": 1.018,
+      "duration_factor": 1.017,
+      "room_snr_db": 33.9
+    },
+    "acoustic_phys": [
+      141.07,
+      19.66,
+      1.3967,
+      8.4875,
+      11.33
+    ],
+    "voiced_fraction": 0.4155,
+    "speaker_similarity_to_baseline": 0.6914
+  },
+  "user_phuoc_046_neutral": {
+    "wav": "data/user_test_100/wav/user_phuoc_046_neutral.wav",
+    "duration": 3.92,
+    "speaker_id": "user_phuoc",
+    "language": "vi",
+    "stress_label": "normal",
+    "sub_label": "neutral",
+    "expected_status": "CALM",
+    "source_segment_sec": [
+      53.93,
+      57.71
+    ],
+    "augmentation": {
+      "sub_label": "neutral",
+      "mode": "neutral_room_variation",
+      "pitch_factor": 1.048,
+      "pitch_range_factor": 0.971,
+      "duration_factor": 1.037,
+      "room_snr_db": 34.2
+    },
+    "acoustic_phys": [
+      129.29,
+      9.75,
+      1.1618,
+      10.3424,
+      11.69
+    ],
+    "voiced_fraction": 0.5825,
+    "speaker_similarity_to_baseline": 0.8017
+  },
+  "user_phuoc_047_neutral": {
+    "wav": "data/user_test_100/wav/user_phuoc_047_neutral.wav",
+    "duration": 3.44,
+    "speaker_id": "user_phuoc",
+    "language": "vi",
+    "stress_label": "normal",
+    "sub_label": "neutral",
+    "expected_status": "CALM",
+    "source_segment_sec": [
+      24.3,
+      27.82
+    ],
+    "augmentation": {
+      "sub_label": "neutral",
+      "mode": "neutral_room_variation",
+      "pitch_factor": 0.962,
+      "pitch_range_factor": 1.019,
+      "duration_factor": 0.978,
+      "room_snr_db": 32.3
+    },
+    "acoustic_phys": [
+      127.0,
+      11.93,
+      1.3161,
+      9.9609,
+      8.56
+    ],
+    "voiced_fraction": 0.261,
+    "speaker_similarity_to_baseline": 0.5941
+  },
+  "user_phuoc_048_neutral": {
+    "wav": "data/user_test_100/wav/user_phuoc_048_neutral.wav",
+    "duration": 4.72,
+    "speaker_id": "user_phuoc",
+    "language": "vi",
+    "stress_label": "normal",
+    "sub_label": "neutral",
+    "expected_status": "CALM",
+    "source_segment_sec": [
+      119.18,
+      123.69
+    ],
+    "augmentation": {
+      "sub_label": "neutral",
+      "mode": "neutral_room_variation",
+      "pitch_factor": 1.004,
+      "pitch_range_factor": 0.975,
+      "duration_factor": 1.045,
+      "room_snr_db": 33.8
+    },
+    "acoustic_phys": [
+      121.68,
+      25.84,
+      0.7946,
+      9.1672,
+      12.49
+    ],
+    "voiced_fraction": 0.4274,
+    "speaker_similarity_to_baseline": 0.666
+  },
+  "user_phuoc_049_neutral": {
+    "wav": "data/user_test_100/wav/user_phuoc_049_neutral.wav",
+    "duration": 3.64,
+    "speaker_id": "user_phuoc",
+    "language": "vi",
+    "stress_label": "normal",
+    "sub_label": "neutral",
+    "expected_status": "CALM",
+    "source_segment_sec": [
+      88.68,
+      92.2
+    ],
+    "augmentation": {
+      "sub_label": "neutral",
+      "mode": "neutral_room_variation",
+      "pitch_factor": 0.965,
+      "pitch_range_factor": 0.994,
+      "duration_factor": 1.035,
+      "room_snr_db": 29.7
+    },
+    "acoustic_phys": [
+      115.91,
+      15.26,
+      1.4622,
+      10.3186,
+      11.44
+    ],
+    "voiced_fraction": 0.4321,
+    "speaker_similarity_to_baseline": 0.7054
+  },
+  "user_phuoc_050_neutral": {
+    "wav": "data/user_test_100/wav/user_phuoc_050_neutral.wav",
+    "duration": 2.93,
+    "speaker_id": "user_phuoc",
+    "language": "vi",
+    "stress_label": "normal",
+    "sub_label": "neutral",
+    "expected_status": "CALM",
+    "source_segment_sec": [
+      143.34,
+      146.32
+    ],
+    "augmentation": {
+      "sub_label": "neutral",
+      "mode": "neutral_room_variation",
+      "pitch_factor": 1.031,
+      "pitch_range_factor": 0.984,
+      "duration_factor": 0.981,
+      "room_snr_db": 31.6
+    },
+    "acoustic_phys": [
+      122.5,
+      19.28,
+      2.106,
+      10.3296,
+      11.2
+    ],
+    "voiced_fraction": 0.6574,
+    "speaker_similarity_to_baseline": 0.6534
+  },
+  "user_phuoc_051_moderate_stress": {
+    "wav": "data/user_test_100/wav/user_phuoc_051_moderate_stress.wav",
+    "duration": 4.18,
+    "speaker_id": "user_phuoc",
+    "language": "vi",
+    "stress_label": "stress",
+    "sub_label": "moderate_stress",
+    "expected_status": "MODERATE_STRESS",
+    "source_segment_sec": [
+      62.76,
+      67.31
+    ],
+    "augmentation": {
+      "sub_label": "moderate_stress",
+      "mode": "psola_moderate_arousal",
+      "pitch_factor": 1.138,
+      "pitch_range_factor": 1.151,
+      "duration_factor": 0.919,
+      "fm_tremor_hz": 3.16,
+      "am_depth": 0.172,
+      "high_shelf_db": 0.8,
+      "breath_snr_db": 25.0
+    },
+    "acoustic_phys": [
+      137.93,
+      15.48,
+      2.0579,
+      13.3173,
+      10.81
+    ],
+    "voiced_fraction": 0.4675,
+    "speaker_similarity_to_baseline": 0.5415
+  },
+  "user_phuoc_052_moderate_stress": {
+    "wav": "data/user_test_100/wav/user_phuoc_052_moderate_stress.wav",
+    "duration": 3.04,
+    "speaker_id": "user_phuoc",
+    "language": "vi",
+    "stress_label": "stress",
+    "sub_label": "moderate_stress",
+    "expected_status": "MODERATE_STRESS",
+    "source_segment_sec": [
+      32.4,
+      35.68
+    ],
+    "augmentation": {
+      "sub_label": "moderate_stress",
+      "mode": "psola_moderate_arousal",
+      "pitch_factor": 1.134,
+      "pitch_range_factor": 1.214,
+      "duration_factor": 0.924,
+      "fm_tremor_hz": 3.51,
+      "am_depth": 0.156,
+      "high_shelf_db": 0.7,
+      "breath_snr_db": 26.2
+    },
+    "acoustic_phys": [
+      135.68,
+      18.08,
+      2.1035,
+      13.1047,
+      9.21
+    ],
+    "voiced_fraction": 0.5533,
+    "speaker_similarity_to_baseline": 0.6266
+  },
+  "user_phuoc_053_moderate_stress": {
+    "wav": "data/user_test_100/wav/user_phuoc_053_moderate_stress.wav",
+    "duration": 3.53,
+    "speaker_id": "user_phuoc",
+    "language": "vi",
+    "stress_label": "stress",
+    "sub_label": "moderate_stress",
+    "expected_status": "MODERATE_STRESS",
+    "source_segment_sec": [
+      53.93,
+      57.71
+    ],
+    "augmentation": {
+      "sub_label": "moderate_stress",
+      "mode": "psola_moderate_arousal",
+      "pitch_factor": 1.117,
+      "pitch_range_factor": 1.23,
+      "duration_factor": 0.934,
+      "fm_tremor_hz": 3.65,
+      "am_depth": 0.148,
+      "high_shelf_db": 0.8,
+      "breath_snr_db": 27.2
+    },
+    "acoustic_phys": [
+      138.21,
+      13.52,
+      1.7225,
+      12.7274,
+      10.06
+    ],
+    "voiced_fraction": 0.5845,
+    "speaker_similarity_to_baseline": 0.6125
+  },
+  "user_phuoc_054_moderate_stress": {
+    "wav": "data/user_test_100/wav/user_phuoc_054_moderate_stress.wav",
+    "duration": 3.1,
+    "speaker_id": "user_phuoc",
+    "language": "vi",
+    "stress_label": "stress",
+    "sub_label": "moderate_stress",
+    "expected_status": "MODERATE_STRESS",
+    "source_segment_sec": [
+      35.52,
+      38.91
+    ],
+    "augmentation": {
+      "sub_label": "moderate_stress",
+      "mode": "psola_moderate_arousal",
+      "pitch_factor": 1.127,
+      "pitch_range_factor": 1.154,
+      "duration_factor": 0.915,
+      "fm_tremor_hz": 2.87,
+      "am_depth": 0.2,
+      "high_shelf_db": 1.1,
+      "breath_snr_db": 25.8
+    },
+    "acoustic_phys": [
+      143.28,
+      15.76,
+      1.8479,
+      14.6954,
+      9.37
+    ],
+    "voiced_fraction": 0.5621,
+    "speaker_similarity_to_baseline": 0.6021
+  },
+  "user_phuoc_055_moderate_stress": {
+    "wav": "data/user_test_100/wav/user_phuoc_055_moderate_stress.wav",
+    "duration": 3.58,
+    "speaker_id": "user_phuoc",
+    "language": "vi",
+    "stress_label": "stress",
+    "sub_label": "moderate_stress",
+    "expected_status": "MODERATE_STRESS",
+    "source_segment_sec": [
+      53.93,
+      57.71
+    ],
+    "augmentation": {
+      "sub_label": "moderate_stress",
+      "mode": "psola_moderate_arousal",
+      "pitch_factor": 1.112,
+      "pitch_range_factor": 1.166,
+      "duration_factor": 0.947,
+      "fm_tremor_hz": 3.55,
+      "am_depth": 0.189,
+      "high_shelf_db": 1.1,
+      "breath_snr_db": 24.1
+    },
+    "acoustic_phys": [
+      141.82,
+      44.6,
+      1.7341,
+      14.1272,
+      10.08
+    ],
+    "voiced_fraction": 0.5904,
+    "speaker_similarity_to_baseline": 0.6534
+  },
+  "user_phuoc_056_moderate_stress": {
+    "wav": "data/user_test_100/wav/user_phuoc_056_moderate_stress.wav",
+    "duration": 2.29,
+    "speaker_id": "user_phuoc",
+    "language": "vi",
+    "stress_label": "stress",
+    "sub_label": "moderate_stress",
+    "expected_status": "MODERATE_STRESS",
+    "source_segment_sec": [
+      77.04,
+      79.6
+    ],
+    "augmentation": {
+      "sub_label": "moderate_stress",
+      "mode": "psola_moderate_arousal",
+      "pitch_factor": 1.094,
+      "pitch_range_factor": 1.136,
+      "duration_factor": 0.894,
+      "fm_tremor_hz": 4.3,
+      "am_depth": 0.143,
+      "high_shelf_db": 1.1,
+      "breath_snr_db": 24.6
+    },
+    "acoustic_phys": [
+      144.31,
+      15.34,
+      2.0748,
+      10.1148,
+      9.7
+    ],
+    "voiced_fraction": 0.36,
+    "speaker_similarity_to_baseline": 0.507
+  },
+  "user_phuoc_057_moderate_stress": {
+    "wav": "data/user_test_100/wav/user_phuoc_057_moderate_stress.wav",
+    "duration": 2.85,
+    "speaker_id": "user_phuoc",
+    "language": "vi",
+    "stress_label": "stress",
+    "sub_label": "moderate_stress",
+    "expected_status": "MODERATE_STRESS",
+    "source_segment_sec": [
+      168.11,
+      171.28
+    ],
+    "augmentation": {
+      "sub_label": "moderate_stress",
+      "mode": "psola_moderate_arousal",
+      "pitch_factor": 1.148,
+      "pitch_range_factor": 1.177,
+      "duration_factor": 0.9,
+      "fm_tremor_hz": 3.48,
+      "am_depth": 0.204,
+      "high_shelf_db": 1.2,
+      "breath_snr_db": 25.9
+    },
+    "acoustic_phys": [
+      151.24,
+      15.33,
+      1.6689,
+      12.9371,
+      10.66
+    ],
+    "voiced_fraction": 0.578,
+    "speaker_similarity_to_baseline": 0.5247
+  },
+  "user_phuoc_058_moderate_stress": {
+    "wav": "data/user_test_100/wav/user_phuoc_058_moderate_stress.wav",
+    "duration": 3.58,
+    "speaker_id": "user_phuoc",
+    "language": "vi",
+    "stress_label": "stress",
+    "sub_label": "moderate_stress",
+    "expected_status": "MODERATE_STRESS",
+    "source_segment_sec": [
+      38.75,
+      42.67
+    ],
+    "augmentation": {
+      "sub_label": "moderate_stress",
+      "mode": "psola_moderate_arousal",
+      "pitch_factor": 1.113,
+      "pitch_range_factor": 1.212,
+      "duration_factor": 0.912,
+      "fm_tremor_hz": 4.01,
+      "am_depth": 0.192,
+      "high_shelf_db": 1.0,
+      "breath_snr_db": 25.4
+    },
+    "acoustic_phys": [
+      142.44,
+      18.45,
+      2.108,
+      13.5312,
+      10.72
+    ],
+    "voiced_fraction": 0.3927,
+    "speaker_similarity_to_baseline": 0.6277
+  },
+  "user_phuoc_059_moderate_stress": {
+    "wav": "data/user_test_100/wav/user_phuoc_059_moderate_stress.wav",
+    "duration": 3.17,
+    "speaker_id": "user_phuoc",
+    "language": "vi",
+    "stress_label": "stress",
+    "sub_label": "moderate_stress",
+    "expected_status": "MODERATE_STRESS",
+    "source_segment_sec": [
+      17.5,
+      20.91
+    ],
+    "augmentation": {
+      "sub_label": "moderate_stress",
+      "mode": "psola_moderate_arousal",
+      "pitch_factor": 1.129,
+      "pitch_range_factor": 1.149,
+      "duration_factor": 0.931,
+      "fm_tremor_hz": 4.08,
+      "am_depth": 0.181,
+      "high_shelf_db": 0.6,
+      "breath_snr_db": 24.8
+    },
+    "acoustic_phys": [
+      143.88,
+      21.32,
+      1.9975,
+      12.7457,
+      10.75
+    ],
+    "voiced_fraction": 0.5032,
+    "speaker_similarity_to_baseline": 0.613
+  },
+  "user_phuoc_060_moderate_stress": {
+    "wav": "data/user_test_100/wav/user_phuoc_060_moderate_stress.wav",
+    "duration": 4.26,
+    "speaker_id": "user_phuoc",
+    "language": "vi",
+    "stress_label": "stress",
+    "sub_label": "moderate_stress",
+    "expected_status": "MODERATE_STRESS",
+    "source_segment_sec": [
+      119.18,
+      123.69
+    ],
+    "augmentation": {
+      "sub_label": "moderate_stress",
+      "mode": "psola_moderate_arousal",
+      "pitch_factor": 1.115,
+      "pitch_range_factor": 1.135,
+      "duration_factor": 0.944,
+      "fm_tremor_hz": 3.73,
+      "am_depth": 0.194,
+      "high_shelf_db": 1.0,
+      "breath_snr_db": 25.6
+    },
+    "acoustic_phys": [
+      135.49,
+      31.78,
+      1.5684,
+      11.929,
+      10.83
+    ],
+    "voiced_fraction": 0.4242,
+    "speaker_similarity_to_baseline": 0.5335
+  },
+  "user_phuoc_061_moderate_stress": {
+    "wav": "data/user_test_100/wav/user_phuoc_061_moderate_stress.wav",
+    "duration": 3.89,
+    "speaker_id": "user_phuoc",
+    "language": "vi",
+    "stress_label": "stress",
+    "sub_label": "moderate_stress",
+    "expected_status": "MODERATE_STRESS",
+    "source_segment_sec": [
+      133.74,
+      138.07
+    ],
+    "augmentation": {
+      "sub_label": "moderate_stress",
+      "mode": "psola_moderate_arousal",
+      "pitch_factor": 1.111,
+      "pitch_range_factor": 1.193,
+      "duration_factor": 0.897,
+      "fm_tremor_hz": 3.12,
+      "am_depth": 0.14,
+      "high_shelf_db": 1.1,
+      "breath_snr_db": 26.0
+    },
+    "acoustic_phys": [
+      139.03,
+      13.45,
+      1.8941,
+      11.9579,
+      10.33
+    ],
+    "voiced_fraction": 0.5117,
+    "speaker_similarity_to_baseline": 0.5002
+  },
+  "user_phuoc_062_moderate_stress": {
+    "wav": "data/user_test_100/wav/user_phuoc_062_moderate_stress.wav",
+    "duration": 3.17,
+    "speaker_id": "user_phuoc",
+    "language": "vi",
+    "stress_label": "stress",
+    "sub_label": "moderate_stress",
+    "expected_status": "MODERATE_STRESS",
+    "source_segment_sec": [
+      24.3,
+      27.82
+    ],
+    "augmentation": {
+      "sub_label": "moderate_stress",
+      "mode": "psola_moderate_arousal",
+      "pitch_factor": 1.096,
+      "pitch_range_factor": 1.148,
+      "duration_factor": 0.901,
+      "fm_tremor_hz": 3.05,
+      "am_depth": 0.158,
+      "high_shelf_db": 1.3,
+      "breath_snr_db": 26.1
+    },
+    "acoustic_phys": [
+      144.31,
+      15.01,
+      1.8792,
+      12.3543,
+      8.1
+    ],
+    "voiced_fraction": 0.2643,
+    "speaker_similarity_to_baseline": 0.5307
+  },
+  "user_phuoc_063_moderate_stress": {
+    "wav": "data/user_test_100/wav/user_phuoc_063_moderate_stress.wav",
+    "duration": 2.91,
+    "speaker_id": "user_phuoc",
+    "language": "vi",
+    "stress_label": "stress",
+    "sub_label": "moderate_stress",
+    "expected_status": "MODERATE_STRESS",
+    "source_segment_sec": [
+      45.64,
+      48.73
+    ],
+    "augmentation": {
+      "sub_label": "moderate_stress",
+      "mode": "psola_moderate_arousal",
+      "pitch_factor": 1.092,
+      "pitch_range_factor": 1.179,
+      "duration_factor": 0.942,
+      "fm_tremor_hz": 3.74,
+      "am_depth": 0.169,
+      "high_shelf_db": 1.0,
+      "breath_snr_db": 24.1
+    },
+    "acoustic_phys": [
+      145.82,
+      37.28,
+      1.8018,
+      14.7626,
+      7.16
+    ],
+    "voiced_fraction": 0.3554,
+    "speaker_similarity_to_baseline": 0.5429
+  },
+  "user_phuoc_064_moderate_stress": {
+    "wav": "data/user_test_100/wav/user_phuoc_064_moderate_stress.wav",
+    "duration": 3.78,
+    "speaker_id": "user_phuoc",
+    "language": "vi",
+    "stress_label": "stress",
+    "sub_label": "moderate_stress",
+    "expected_status": "MODERATE_STRESS",
+    "source_segment_sec": [
+      154.48,
+      158.46
+    ],
+    "augmentation": {
+      "sub_label": "moderate_stress",
+      "mode": "psola_moderate_arousal",
+      "pitch_factor": 1.134,
+      "pitch_range_factor": 1.187,
+      "duration_factor": 0.949,
+      "fm_tremor_hz": 3.44,
+      "am_depth": 0.169,
+      "high_shelf_db": 1.3,
+      "breath_snr_db": 27.6
+    },
+    "acoustic_phys": [
+      149.63,
+      26.4,
+      2.178,
+      14.1792,
+      8.94
+    ],
+    "voiced_fraction": 0.432,
+    "speaker_similarity_to_baseline": 0.6379
+  },
+  "user_phuoc_065_moderate_stress": {
+    "wav": "data/user_test_100/wav/user_phuoc_065_moderate_stress.wav",
+    "duration": 3.06,
+    "speaker_id": "user_phuoc",
+    "language": "vi",
+    "stress_label": "stress",
+    "sub_label": "moderate_stress",
+    "expected_status": "MODERATE_STRESS",
+    "source_segment_sec": [
+      50.8,
+      54.06
+    ],
+    "augmentation": {
+      "sub_label": "moderate_stress",
+      "mode": "psola_moderate_arousal",
+      "pitch_factor": 1.124,
+      "pitch_range_factor": 1.121,
+      "duration_factor": 0.939,
+      "fm_tremor_hz": 3.82,
+      "am_depth": 0.181,
+      "high_shelf_db": 1.3,
+      "breath_snr_db": 25.0
+    },
+    "acoustic_phys": [
+      146.34,
+      15.65,
+      2.1766,
+      12.0322,
+      10.94
+    ],
+    "voiced_fraction": 0.4257,
+    "speaker_similarity_to_baseline": 0.5482
+  },
+  "user_phuoc_066_moderate_stress": {
+    "wav": "data/user_test_100/wav/user_phuoc_066_moderate_stress.wav",
+    "duration": 3.17,
+    "speaker_id": "user_phuoc",
+    "language": "vi",
+    "stress_label": "stress",
+    "sub_label": "moderate_stress",
+    "expected_status": "MODERATE_STRESS",
+    "source_segment_sec": [
+      17.5,
+      20.91
+    ],
+    "augmentation": {
+      "sub_label": "moderate_stress",
+      "mode": "psola_moderate_arousal",
+      "pitch_factor": 1.128,
+      "pitch_range_factor": 1.232,
+      "duration_factor": 0.931,
+      "fm_tremor_hz": 3.47,
+      "am_depth": 0.205,
+      "high_shelf_db": 1.0,
+      "breath_snr_db": 27.8
+    },
+    "acoustic_phys": [
+      143.54,
+      25.35,
+      2.2566,
+      12.5967,
+      10.85
+    ],
+    "voiced_fraction": 0.5191,
+    "speaker_similarity_to_baseline": 0.6854
+  },
+  "user_phuoc_067_moderate_stress": {
+    "wav": "data/user_test_100/wav/user_phuoc_067_moderate_stress.wav",
+    "duration": 4.19,
+    "speaker_id": "user_phuoc",
+    "language": "vi",
+    "stress_label": "stress",
+    "sub_label": "moderate_stress",
+    "expected_status": "MODERATE_STRESS",
+    "source_segment_sec": [
+      119.18,
+      123.69
+    ],
+    "augmentation": {
+      "sub_label": "moderate_stress",
+      "mode": "psola_moderate_arousal",
+      "pitch_factor": 1.133,
+      "pitch_range_factor": 1.176,
+      "duration_factor": 0.929,
+      "fm_tremor_hz": 3.31,
+      "am_depth": 0.145,
+      "high_shelf_db": 0.9,
+      "breath_snr_db": 26.3
+    },
+    "acoustic_phys": [
+      138.34,
+      33.44,
+      1.5757,
+      11.0876,
+      10.96
+    ],
+    "voiced_fraction": 0.4279,
+    "speaker_similarity_to_baseline": 0.5694
+  },
+  "user_phuoc_068_moderate_stress": {
+    "wav": "data/user_test_100/wav/user_phuoc_068_moderate_stress.wav",
+    "duration": 3.03,
+    "speaker_id": "user_phuoc",
+    "language": "vi",
+    "stress_label": "stress",
+    "sub_label": "moderate_stress",
+    "expected_status": "MODERATE_STRESS",
+    "source_segment_sec": [
+      32.4,
+      35.68
+    ],
+    "augmentation": {
+      "sub_label": "moderate_stress",
+      "mode": "psola_moderate_arousal",
+      "pitch_factor": 1.143,
+      "pitch_range_factor": 1.173,
+      "duration_factor": 0.921,
+      "fm_tremor_hz": 3.82,
+      "am_depth": 0.15,
+      "high_shelf_db": 0.7,
+      "breath_snr_db": 27.4
+    },
+    "acoustic_phys": [
+      144.29,
+      59.84,
+      2.0509,
+      12.64,
+      9.88
+    ],
+    "voiced_fraction": 0.5652,
+    "speaker_similarity_to_baseline": 0.6145
+  },
+  "user_phuoc_069_moderate_stress": {
+    "wav": "data/user_test_100/wav/user_phuoc_069_moderate_stress.wav",
+    "duration": 3.4,
+    "speaker_id": "user_phuoc",
+    "language": "vi",
+    "stress_label": "stress",
+    "sub_label": "moderate_stress",
+    "expected_status": "MODERATE_STRESS",
+    "source_segment_sec": [
+      53.93,
+      57.71
+    ],
+    "augmentation": {
+      "sub_label": "moderate_stress",
+      "mode": "psola_moderate_arousal",
+      "pitch_factor": 1.112,
+      "pitch_range_factor": 1.175,
+      "duration_factor": 0.902,
+      "fm_tremor_hz": 3.95,
+      "am_depth": 0.198,
+      "high_shelf_db": 0.9,
+      "breath_snr_db": 24.3
+    },
+    "acoustic_phys": [
+      137.06,
+      12.47,
+      1.7761,
+      13.9125,
+      9.79
+    ],
+    "voiced_fraction": 0.5846,
+    "speaker_similarity_to_baseline": 0.6599
+  },
+  "user_phuoc_070_moderate_stress": {
+    "wav": "data/user_test_100/wav/user_phuoc_070_moderate_stress.wav",
+    "duration": 2.83,
+    "speaker_id": "user_phuoc",
+    "language": "vi",
+    "stress_label": "stress",
+    "sub_label": "moderate_stress",
+    "expected_status": "MODERATE_STRESS",
+    "source_segment_sec": [
+      45.64,
+      48.73
+    ],
+    "augmentation": {
+      "sub_label": "moderate_stress",
+      "mode": "psola_moderate_arousal",
+      "pitch_factor": 1.148,
+      "pitch_range_factor": 1.175,
+      "duration_factor": 0.918,
+      "fm_tremor_hz": 3.27,
+      "am_depth": 0.162,
+      "high_shelf_db": 1.1,
+      "breath_snr_db": 26.3
+    },
+    "acoustic_phys": [
+      148.57,
+      30.15,
+      2.0515,
+      14.779,
+      7.59
+    ],
+    "voiced_fraction": 0.35,
+    "speaker_similarity_to_baseline": 0.5237
+  },
+  "user_phuoc_071_moderate_stress": {
+    "wav": "data/user_test_100/wav/user_phuoc_071_moderate_stress.wav",
+    "duration": 3.69,
+    "speaker_id": "user_phuoc",
+    "language": "vi",
+    "stress_label": "stress",
+    "sub_label": "moderate_stress",
+    "expected_status": "MODERATE_STRESS",
+    "source_segment_sec": [
+      154.48,
+      158.46
+    ],
+    "augmentation": {
+      "sub_label": "moderate_stress",
+      "mode": "psola_moderate_arousal",
+      "pitch_factor": 1.112,
+      "pitch_range_factor": 1.141,
+      "duration_factor": 0.926,
+      "fm_tremor_hz": 4.46,
+      "am_depth": 0.19,
+      "high_shelf_db": 0.6,
+      "breath_snr_db": 27.0
+    },
+    "acoustic_phys": [
+      146.38,
+      25.37,
+      2.4031,
+      12.1648,
+      8.88
+    ],
+    "voiced_fraction": 0.4329,
+    "speaker_similarity_to_baseline": 0.6621
+  },
+  "user_phuoc_072_moderate_stress": {
+    "wav": "data/user_test_100/wav/user_phuoc_072_moderate_stress.wav",
+    "duration": 2.38,
+    "speaker_id": "user_phuoc",
+    "language": "vi",
+    "stress_label": "stress",
+    "sub_label": "moderate_stress",
+    "expected_status": "MODERATE_STRESS",
+    "source_segment_sec": [
+      77.04,
+      79.6
+    ],
+    "augmentation": {
+      "sub_label": "moderate_stress",
+      "mode": "psola_moderate_arousal",
+      "pitch_factor": 1.11,
+      "pitch_range_factor": 1.207,
+      "duration_factor": 0.928,
+      "fm_tremor_hz": 4.28,
+      "am_depth": 0.15,
+      "high_shelf_db": 0.9,
+      "breath_snr_db": 27.8
+    },
+    "acoustic_phys": [
+      147.29,
+      16.17,
+      2.1618,
+      10.5033,
+      9.83
+    ],
+    "voiced_fraction": 0.3547,
+    "speaker_similarity_to_baseline": 0.5206
+  },
+  "user_phuoc_073_moderate_stress": {
+    "wav": "data/user_test_100/wav/user_phuoc_073_moderate_stress.wav",
+    "duration": 3.85,
+    "speaker_id": "user_phuoc",
+    "language": "vi",
+    "stress_label": "stress",
+    "sub_label": "moderate_stress",
+    "expected_status": "MODERATE_STRESS",
+    "source_segment_sec": [
+      82.54,
+      86.72
+    ],
+    "augmentation": {
+      "sub_label": "moderate_stress",
+      "mode": "psola_moderate_arousal",
+      "pitch_factor": 1.116,
+      "pitch_range_factor": 1.207,
+      "duration_factor": 0.921,
+      "fm_tremor_hz": 2.92,
+      "am_depth": 0.17,
+      "high_shelf_db": 1.2,
+      "breath_snr_db": 25.1
+    },
+    "acoustic_phys": [
+      139.81,
+      21.15,
+      2.2668,
+      12.9351,
+      10.33
+    ],
+    "voiced_fraction": 0.534,
+    "speaker_similarity_to_baseline": 0.5342
+  },
+  "user_phuoc_074_moderate_stress": {
+    "wav": "data/user_test_100/wav/user_phuoc_074_moderate_stress.wav",
+    "duration": 3.81,
+    "speaker_id": "user_phuoc",
+    "language": "vi",
+    "stress_label": "stress",
+    "sub_label": "moderate_stress",
+    "expected_status": "MODERATE_STRESS",
+    "source_segment_sec": [
+      108.09,
+      112.2
+    ],
+    "augmentation": {
+      "sub_label": "moderate_stress",
+      "mode": "psola_moderate_arousal",
+      "pitch_factor": 1.13,
+      "pitch_range_factor": 1.216,
+      "duration_factor": 0.928,
+      "fm_tremor_hz": 3.33,
+      "am_depth": 0.17,
+      "high_shelf_db": 0.8,
+      "breath_snr_db": 28.7
+    },
+    "acoustic_phys": [
+      141.06,
+      14.22,
+      1.9026,
+      14.0329,
+      10.93
+    ],
+    "voiced_fraction": 0.5238,
+    "speaker_similarity_to_baseline": 0.586
+  },
+  "user_phuoc_075_moderate_stress": {
+    "wav": "data/user_test_100/wav/user_phuoc_075_moderate_stress.wav",
+    "duration": 2.96,
+    "speaker_id": "user_phuoc",
+    "language": "vi",
+    "stress_label": "stress",
+    "sub_label": "moderate_stress",
+    "expected_status": "MODERATE_STRESS",
+    "source_segment_sec": [
+      32.4,
+      35.68
+    ],
+    "augmentation": {
+      "sub_label": "moderate_stress",
+      "mode": "psola_moderate_arousal",
+      "pitch_factor": 1.11,
+      "pitch_range_factor": 1.17,
+      "duration_factor": 0.903,
+      "fm_tremor_hz": 4.09,
+      "am_depth": 0.16,
+      "high_shelf_db": 0.6,
+      "breath_snr_db": 27.4
+    },
+    "acoustic_phys": [
+      132.74,
+      16.2,
+      2.4162,
+      12.6041,
+      9.16
+    ],
+    "voiced_fraction": 0.5529,
+    "speaker_similarity_to_baseline": 0.5702
+  },
+  "user_phuoc_076_high_stress": {
+    "wav": "data/user_test_100/wav/user_phuoc_076_high_stress.wav",
+    "duration": 3.43,
+    "speaker_id": "user_phuoc",
+    "language": "vi",
+    "stress_label": "stress",
+    "sub_label": "high_stress",
+    "expected_status": "HIGH_STRESS",
+    "source_segment_sec": [
+      53.93,
+      57.71
+    ],
+    "augmentation": {
+      "sub_label": "high_stress",
+      "mode": "psola_high_arousal",
+      "pitch_factor": 1.205,
+      "pitch_range_factor": 1.348,
+      "duration_factor": 0.909,
+      "fm_tremor_hz": 6.45,
+      "am_depth": 0.251,
+      "high_shelf_db": 1.6,
+      "breath_snr_db": 21.2
+    },
+    "acoustic_phys": [
+      149.61,
+      16.96,
+      2.4405,
+      14.4191,
+      9.26
+    ],
+    "voiced_fraction": 0.5794,
+    "speaker_similarity_to_baseline": 0.4589
+  },
+  "user_phuoc_077_high_stress": {
+    "wav": "data/user_test_100/wav/user_phuoc_077_high_stress.wav",
+    "duration": 3.41,
+    "speaker_id": "user_phuoc",
+    "language": "vi",
+    "stress_label": "stress",
+    "sub_label": "high_stress",
+    "expected_status": "HIGH_STRESS",
+    "source_segment_sec": [
+      38.75,
+      42.67
+    ],
+    "augmentation": {
+      "sub_label": "high_stress",
+      "mode": "psola_high_arousal",
+      "pitch_factor": 1.213,
+      "pitch_range_factor": 1.363,
+      "duration_factor": 0.87,
+      "fm_tremor_hz": 5.04,
+      "am_depth": 0.263,
+      "high_shelf_db": 1.4,
+      "breath_snr_db": 22.6
+    },
+    "acoustic_phys": [
+      155.61,
+      21.92,
+      2.1418,
+      14.2198,
+      10.1
+    ],
+    "voiced_fraction": 0.3787,
+    "speaker_similarity_to_baseline": 0.4754
+  },
+  "user_phuoc_078_high_stress": {
+    "wav": "data/user_test_100/wav/user_phuoc_078_high_stress.wav",
+    "duration": 3.38,
+    "speaker_id": "user_phuoc",
+    "language": "vi",
+    "stress_label": "stress",
+    "sub_label": "high_stress",
+    "expected_status": "HIGH_STRESS",
+    "source_segment_sec": [
+      53.93,
+      57.71
+    ],
+    "augmentation": {
+      "sub_label": "high_stress",
+      "mode": "psola_high_arousal",
+      "pitch_factor": 1.168,
+      "pitch_range_factor": 1.252,
+      "duration_factor": 0.894,
+      "fm_tremor_hz": 6.05,
+      "am_depth": 0.234,
+      "high_shelf_db": 1.6,
+      "breath_snr_db": 21.5
+    },
+    "acoustic_phys": [
+      149.29,
+      45.16,
+      2.5313,
+      14.1112,
+      9.01
+    ],
+    "voiced_fraction": 0.6018,
+    "speaker_similarity_to_baseline": 0.5047
+  },
+  "user_phuoc_079_high_stress": {
+    "wav": "data/user_test_100/wav/user_phuoc_079_high_stress.wav",
+    "duration": 3.6,
+    "speaker_id": "user_phuoc",
+    "language": "vi",
+    "stress_label": "stress",
+    "sub_label": "high_stress",
+    "expected_status": "HIGH_STRESS",
+    "source_segment_sec": [
+      154.48,
+      158.46
+    ],
+    "augmentation": {
+      "sub_label": "high_stress",
+      "mode": "psola_high_arousal",
+      "pitch_factor": 1.214,
+      "pitch_range_factor": 1.272,
+      "duration_factor": 0.903,
+      "fm_tremor_hz": 5.9,
+      "am_depth": 0.258,
+      "high_shelf_db": 1.2,
+      "breath_snr_db": 24.4
+    },
+    "acoustic_phys": [
+      161.66,
+      30.82,
+      3.1284,
+      14.3999,
+      8.16
+    ],
+    "voiced_fraction": 0.4326,
+    "speaker_similarity_to_baseline": 0.4896
+  },
+  "user_phuoc_080_high_stress": {
+    "wav": "data/user_test_100/wav/user_phuoc_080_high_stress.wav",
+    "duration": 2.92,
+    "speaker_id": "user_phuoc",
+    "language": "vi",
+    "stress_label": "stress",
+    "sub_label": "high_stress",
+    "expected_status": "HIGH_STRESS",
+    "source_segment_sec": [
+      35.52,
+      38.91
+    ],
+    "augmentation": {
+      "sub_label": "high_stress",
+      "mode": "psola_high_arousal",
+      "pitch_factor": 1.196,
+      "pitch_range_factor": 1.267,
+      "duration_factor": 0.864,
+      "fm_tremor_hz": 5.99,
+      "am_depth": 0.289,
+      "high_shelf_db": 1.4,
+      "breath_snr_db": 24.7
+    },
+    "acoustic_phys": [
+      152.02,
+      18.41,
+      2.6144,
+      14.943,
+      8.2
+    ],
+    "voiced_fraction": 0.5536,
+    "speaker_similarity_to_baseline": 0.4487
+  },
+  "user_phuoc_081_high_stress": {
+    "wav": "data/user_test_100/wav/user_phuoc_081_high_stress.wav",
+    "duration": 3.55,
+    "speaker_id": "user_phuoc",
+    "language": "vi",
+    "stress_label": "stress",
+    "sub_label": "high_stress",
+    "expected_status": "HIGH_STRESS",
+    "source_segment_sec": [
+      154.48,
+      158.46
+    ],
+    "augmentation": {
+      "sub_label": "high_stress",
+      "mode": "psola_high_arousal",
+      "pitch_factor": 1.189,
+      "pitch_range_factor": 1.32,
+      "duration_factor": 0.892,
+      "fm_tremor_hz": 5.78,
+      "am_depth": 0.235,
+      "high_shelf_db": 1.1,
+      "breath_snr_db": 25.0
+    },
+    "acoustic_phys": [
+      157.58,
+      32.27,
+      2.7785,
+      14.326,
+      8.35
+    ],
+    "voiced_fraction": 0.4403,
+    "speaker_similarity_to_baseline": 0.5815
+  },
+  "user_phuoc_082_high_stress": {
+    "wav": "data/user_test_100/wav/user_phuoc_082_high_stress.wav",
+    "duration": 3.72,
+    "speaker_id": "user_phuoc",
+    "language": "vi",
+    "stress_label": "stress",
+    "sub_label": "high_stress",
+    "expected_status": "HIGH_STRESS",
+    "source_segment_sec": [
+      108.09,
+      112.2
+    ],
+    "augmentation": {
+      "sub_label": "high_stress",
+      "mode": "psola_high_arousal",
+      "pitch_factor": 1.161,
+      "pitch_range_factor": 1.335,
+      "duration_factor": 0.906,
+      "fm_tremor_hz": 4.91,
+      "am_depth": 0.274,
+      "high_shelf_db": 1.5,
+      "breath_snr_db": 24.0
+    },
+    "acoustic_phys": [
+      145.39,
+      15.66,
+      2.1768,
+      14.0583,
+      10.03
+    ],
+    "voiced_fraction": 0.5149,
+    "speaker_similarity_to_baseline": 0.4927
+  },
+  "user_phuoc_083_high_stress": {
+    "wav": "data/user_test_100/wav/user_phuoc_083_high_stress.wav",
+    "duration": 2.86,
+    "speaker_id": "user_phuoc",
+    "language": "vi",
+    "stress_label": "stress",
+    "sub_label": "high_stress",
+    "expected_status": "HIGH_STRESS",
+    "source_segment_sec": [
+      32.4,
+      35.68
+    ],
+    "augmentation": {
+      "sub_label": "high_stress",
+      "mode": "psola_high_arousal",
+      "pitch_factor": 1.185,
+      "pitch_range_factor": 1.362,
+      "duration_factor": 0.869,
+      "fm_tremor_hz": 7.01,
+      "am_depth": 0.241,
+      "high_shelf_db": 1.6,
+      "breath_snr_db": 22.9
+    },
+    "acoustic_phys": [
+      142.17,
+      20.45,
+      3.2716,
+      13.6097,
+      8.17
+    ],
+    "voiced_fraction": 0.5496,
+    "speaker_similarity_to_baseline": 0.4378
+  },
+  "user_phuoc_084_high_stress": {
+    "wav": "data/user_test_100/wav/user_phuoc_084_high_stress.wav",
+    "duration": 3.37,
+    "speaker_id": "user_phuoc",
+    "language": "vi",
+    "stress_label": "stress",
+    "sub_label": "high_stress",
+    "expected_status": "HIGH_STRESS",
+    "source_segment_sec": [
+      171.4,
+      175.15
+    ],
+    "augmentation": {
+      "sub_label": "high_stress",
+      "mode": "psola_high_arousal",
+      "pitch_factor": 1.203,
+      "pitch_range_factor": 1.326,
+      "duration_factor": 0.9,
+      "fm_tremor_hz": 5.81,
+      "am_depth": 0.225,
+      "high_shelf_db": 1.5,
+      "breath_snr_db": 23.0
+    },
+    "acoustic_phys": [
+      157.2,
+      25.8,
+      2.3407,
+      12.3783,
+      9.13
+    ],
+    "voiced_fraction": 0.5586,
+    "speaker_similarity_to_baseline": 0.4779
+  },
+  "user_phuoc_085_high_stress": {
+    "wav": "data/user_test_100/wav/user_phuoc_085_high_stress.wav",
+    "duration": 2.89,
+    "speaker_id": "user_phuoc",
+    "language": "vi",
+    "stress_label": "stress",
+    "sub_label": "high_stress",
+    "expected_status": "HIGH_STRESS",
+    "source_segment_sec": [
+      32.4,
+      35.68
+    ],
+    "augmentation": {
+      "sub_label": "high_stress",
+      "mode": "psola_high_arousal",
+      "pitch_factor": 1.202,
+      "pitch_range_factor": 1.334,
+      "duration_factor": 0.879,
+      "fm_tremor_hz": 5.74,
+      "am_depth": 0.225,
+      "high_shelf_db": 1.3,
+      "breath_snr_db": 22.6
+    },
+    "acoustic_phys": [
+      143.63,
+      20.42,
+      2.5026,
+      13.1228,
+      8.41
+    ],
+    "voiced_fraction": 0.5544,
+    "speaker_similarity_to_baseline": 0.437
+  },
+  "user_phuoc_086_high_stress": {
+    "wav": "data/user_test_100/wav/user_phuoc_086_high_stress.wav",
+    "duration": 3.52,
+    "speaker_id": "user_phuoc",
+    "language": "vi",
+    "stress_label": "stress",
+    "sub_label": "high_stress",
+    "expected_status": "HIGH_STRESS",
+    "source_segment_sec": [
+      154.48,
+      158.46
+    ],
+    "augmentation": {
+      "sub_label": "high_stress",
+      "mode": "psola_high_arousal",
+      "pitch_factor": 1.204,
+      "pitch_range_factor": 1.261,
+      "duration_factor": 0.883,
+      "fm_tremor_hz": 5.17,
+      "am_depth": 0.232,
+      "high_shelf_db": 1.5,
+      "breath_snr_db": 22.6
+    },
+    "acoustic_phys": [
+      159.74,
+      30.57,
+      2.5354,
+      13.1421,
+      8.34
+    ],
+    "voiced_fraction": 0.4241,
+    "speaker_similarity_to_baseline": 0.5258
+  },
+  "user_phuoc_087_high_stress": {
+    "wav": "data/user_test_100/wav/user_phuoc_087_high_stress.wav",
+    "duration": 3.29,
+    "speaker_id": "user_phuoc",
+    "language": "vi",
+    "stress_label": "stress",
+    "sub_label": "high_stress",
+    "expected_status": "HIGH_STRESS",
+    "source_segment_sec": [
+      53.93,
+      57.71
+    ],
+    "augmentation": {
+      "sub_label": "high_stress",
+      "mode": "psola_high_arousal",
+      "pitch_factor": 1.207,
+      "pitch_range_factor": 1.325,
+      "duration_factor": 0.872,
+      "fm_tremor_hz": 6.51,
+      "am_depth": 0.236,
+      "high_shelf_db": 1.3,
+      "breath_snr_db": 21.9
+    },
+    "acoustic_phys": [
+      149.54,
+      15.82,
+      2.5743,
+      13.7839,
+      9.28
+    ],
+    "voiced_fraction": 0.5706,
+    "speaker_similarity_to_baseline": 0.4765
+  },
+  "user_phuoc_088_high_stress": {
+    "wav": "data/user_test_100/wav/user_phuoc_088_high_stress.wav",
+    "duration": 3.54,
+    "speaker_id": "user_phuoc",
+    "language": "vi",
+    "stress_label": "stress",
+    "sub_label": "high_stress",
+    "expected_status": "HIGH_STRESS",
+    "source_segment_sec": [
+      154.48,
+      158.46
+    ],
+    "augmentation": {
+      "sub_label": "high_stress",
+      "mode": "psola_high_arousal",
+      "pitch_factor": 1.206,
+      "pitch_range_factor": 1.365,
+      "duration_factor": 0.887,
+      "fm_tremor_hz": 5.67,
+      "am_depth": 0.248,
+      "high_shelf_db": 1.1,
+      "breath_snr_db": 23.5
+    },
+    "acoustic_phys": [
+      165.55,
+      50.89,
+      3.0442,
+      13.9407,
+      8.77
+    ],
+    "voiced_fraction": 0.4343,
+    "speaker_similarity_to_baseline": 0.4943
+  },
+  "user_phuoc_089_high_stress": {
+    "wav": "data/user_test_100/wav/user_phuoc_089_high_stress.wav",
+    "duration": 3.02,
+    "speaker_id": "user_phuoc",
+    "language": "vi",
+    "stress_label": "stress",
+    "sub_label": "high_stress",
+    "expected_status": "HIGH_STRESS",
+    "source_segment_sec": [
+      17.5,
+      20.91
+    ],
+    "augmentation": {
+      "sub_label": "high_stress",
+      "mode": "psola_high_arousal",
+      "pitch_factor": 1.2,
+      "pitch_range_factor": 1.309,
+      "duration_factor": 0.885,
+      "fm_tremor_hz": 4.97,
+      "am_depth": 0.283,
+      "high_shelf_db": 1.4,
+      "breath_snr_db": 22.8
+    },
+    "acoustic_phys": [
+      150.65,
+      19.73,
+      2.3819,
+      14.9603,
+      10.34
+    ],
+    "voiced_fraction": 0.4832,
+    "speaker_similarity_to_baseline": 0.5371
+  },
+  "user_phuoc_090_high_stress": {
+    "wav": "data/user_test_100/wav/user_phuoc_090_high_stress.wav",
+    "duration": 2.92,
+    "speaker_id": "user_phuoc",
+    "language": "vi",
+    "stress_label": "stress",
+    "sub_label": "high_stress",
+    "expected_status": "HIGH_STRESS",
+    "source_segment_sec": [
+      32.4,
+      35.68
+    ],
+    "augmentation": {
+      "sub_label": "high_stress",
+      "mode": "psola_high_arousal",
+      "pitch_factor": 1.173,
+      "pitch_range_factor": 1.385,
+      "duration_factor": 0.889,
+      "fm_tremor_hz": 5.48,
+      "am_depth": 0.229,
+      "high_shelf_db": 1.8,
+      "breath_snr_db": 23.1
+    },
+    "acoustic_phys": [
+      140.52,
+      20.64,
+      2.9938,
+      14.1027,
+      8.32
+    ],
+    "voiced_fraction": 0.5433,
+    "speaker_similarity_to_baseline": 0.4667
+  },
+  "user_phuoc_091_high_stress": {
+    "wav": "data/user_test_100/wav/user_phuoc_091_high_stress.wav",
+    "duration": 3.35,
+    "speaker_id": "user_phuoc",
+    "language": "vi",
+    "stress_label": "stress",
+    "sub_label": "high_stress",
+    "expected_status": "HIGH_STRESS",
+    "source_segment_sec": [
+      38.75,
+      42.67
+    ],
+    "augmentation": {
+      "sub_label": "high_stress",
+      "mode": "psola_high_arousal",
+      "pitch_factor": 1.174,
+      "pitch_range_factor": 1.309,
+      "duration_factor": 0.855,
+      "fm_tremor_hz": 5.94,
+      "am_depth": 0.222,
+      "high_shelf_db": 1.1,
+      "breath_snr_db": 24.7
+    },
+    "acoustic_phys": [
+      150.47,
+      19.61,
+      2.4606,
+      14.4067,
+      9.31
+    ],
+    "voiced_fraction": 0.3916,
+    "speaker_similarity_to_baseline": 0.473
+  },
+  "user_phuoc_092_high_stress": {
+    "wav": "data/user_test_100/wav/user_phuoc_092_high_stress.wav",
+    "duration": 2.89,
+    "speaker_id": "user_phuoc",
+    "language": "vi",
+    "stress_label": "stress",
+    "sub_label": "high_stress",
+    "expected_status": "HIGH_STRESS",
+    "source_segment_sec": [
+      32.4,
+      35.68
+    ],
+    "augmentation": {
+      "sub_label": "high_stress",
+      "mode": "psola_high_arousal",
+      "pitch_factor": 1.215,
+      "pitch_range_factor": 1.316,
+      "duration_factor": 0.881,
+      "fm_tremor_hz": 5.41,
+      "am_depth": 0.222,
+      "high_shelf_db": 1.3,
+      "breath_snr_db": 23.0
+    },
+    "acoustic_phys": [
+      145.93,
+      20.9,
+      2.4389,
+      13.8602,
+      9.61
+    ],
+    "voiced_fraction": 0.549,
+    "speaker_similarity_to_baseline": 0.4629
+  },
+  "user_phuoc_093_high_stress": {
+    "wav": "data/user_test_100/wav/user_phuoc_093_high_stress.wav",
+    "duration": 3.53,
+    "speaker_id": "user_phuoc",
+    "language": "vi",
+    "stress_label": "stress",
+    "sub_label": "high_stress",
+    "expected_status": "HIGH_STRESS",
+    "source_segment_sec": [
+      154.48,
+      158.46
+    ],
+    "augmentation": {
+      "sub_label": "high_stress",
+      "mode": "psola_high_arousal",
+      "pitch_factor": 1.173,
+      "pitch_range_factor": 1.285,
+      "duration_factor": 0.886,
+      "fm_tremor_hz": 6.08,
+      "am_depth": 0.283,
+      "high_shelf_db": 1.8,
+      "breath_snr_db": 24.1
+    },
+    "acoustic_phys": [
+      154.77,
+      30.32,
+      3.0022,
+      16.622,
+      8.33
+    ],
+    "voiced_fraction": 0.4257,
+    "speaker_similarity_to_baseline": 0.5512
+  },
+  "user_phuoc_094_high_stress": {
+    "wav": "data/user_test_100/wav/user_phuoc_094_high_stress.wav",
+    "duration": 3.01,
+    "speaker_id": "user_phuoc",
+    "language": "vi",
+    "stress_label": "stress",
+    "sub_label": "high_stress",
+    "expected_status": "HIGH_STRESS",
+    "source_segment_sec": [
+      35.52,
+      38.91
+    ],
+    "augmentation": {
+      "sub_label": "high_stress",
+      "mode": "psola_high_arousal",
+      "pitch_factor": 1.175,
+      "pitch_range_factor": 1.266,
+      "duration_factor": 0.89,
+      "fm_tremor_hz": 6.73,
+      "am_depth": 0.253,
+      "high_shelf_db": 1.0,
+      "breath_snr_db": 21.5
+    },
+    "acoustic_phys": [
+      149.37,
+      18.43,
+      2.6334,
+      14.1056,
+      8.49
+    ],
+    "voiced_fraction": 0.557,
+    "speaker_similarity_to_baseline": 0.4562
+  },
+  "user_phuoc_095_high_stress": {
+    "wav": "data/user_test_100/wav/user_phuoc_095_high_stress.wav",
+    "duration": 3.57,
+    "speaker_id": "user_phuoc",
+    "language": "vi",
+    "stress_label": "stress",
+    "sub_label": "high_stress",
+    "expected_status": "HIGH_STRESS",
+    "source_segment_sec": [
+      154.48,
+      158.46
+    ],
+    "augmentation": {
+      "sub_label": "high_stress",
+      "mode": "psola_high_arousal",
+      "pitch_factor": 1.205,
+      "pitch_range_factor": 1.245,
+      "duration_factor": 0.895,
+      "fm_tremor_hz": 5.98,
+      "am_depth": 0.283,
+      "high_shelf_db": 1.3,
+      "breath_snr_db": 22.5
+    },
+    "acoustic_phys": [
+      159.24,
+      29.31,
+      2.8846,
+      13.3686,
+      8.67
+    ],
+    "voiced_fraction": 0.4249,
+    "speaker_similarity_to_baseline": 0.5602
+  },
+  "user_phuoc_096_high_stress": {
+    "wav": "data/user_test_100/wav/user_phuoc_096_high_stress.wav",
+    "duration": 3.02,
+    "speaker_id": "user_phuoc",
+    "language": "vi",
+    "stress_label": "stress",
+    "sub_label": "high_stress",
+    "expected_status": "HIGH_STRESS",
+    "source_segment_sec": [
+      35.52,
+      38.91
+    ],
+    "augmentation": {
+      "sub_label": "high_stress",
+      "mode": "psola_high_arousal",
+      "pitch_factor": 1.187,
+      "pitch_range_factor": 1.292,
+      "duration_factor": 0.893,
+      "fm_tremor_hz": 5.2,
+      "am_depth": 0.232,
+      "high_shelf_db": 1.1,
+      "breath_snr_db": 23.1
+    },
+    "acoustic_phys": [
+      150.69,
+      19.11,
+      2.5657,
+      14.6859,
+      8.83
+    ],
+    "voiced_fraction": 0.5485,
+    "speaker_similarity_to_baseline": 0.4444
+  },
+  "user_phuoc_097_high_stress": {
+    "wav": "data/user_test_100/wav/user_phuoc_097_high_stress.wav",
+    "duration": 3.54,
+    "speaker_id": "user_phuoc",
+    "language": "vi",
+    "stress_label": "stress",
+    "sub_label": "high_stress",
+    "expected_status": "HIGH_STRESS",
+    "source_segment_sec": [
+      154.48,
+      158.46
+    ],
+    "augmentation": {
+      "sub_label": "high_stress",
+      "mode": "psola_high_arousal",
+      "pitch_factor": 1.179,
+      "pitch_range_factor": 1.312,
+      "duration_factor": 0.888,
+      "fm_tremor_hz": 5.57,
+      "am_depth": 0.224,
+      "high_shelf_db": 1.0,
+      "breath_snr_db": 22.9
+    },
+    "acoustic_phys": [
+      156.59,
+      30.77,
+      3.1076,
+      14.2179,
+      8.28
+    ],
+    "voiced_fraction": 0.4302,
+    "speaker_similarity_to_baseline": 0.5235
+  },
+  "user_phuoc_098_high_stress": {
+    "wav": "data/user_test_100/wav/user_phuoc_098_high_stress.wav",
+    "duration": 3.05,
+    "speaker_id": "user_phuoc",
+    "language": "vi",
+    "stress_label": "stress",
+    "sub_label": "high_stress",
+    "expected_status": "HIGH_STRESS",
+    "source_segment_sec": [
+      17.5,
+      20.91
+    ],
+    "augmentation": {
+      "sub_label": "high_stress",
+      "mode": "psola_high_arousal",
+      "pitch_factor": 1.191,
+      "pitch_range_factor": 1.286,
+      "duration_factor": 0.895,
+      "fm_tremor_hz": 5.79,
+      "am_depth": 0.264,
+      "high_shelf_db": 1.8,
+      "breath_snr_db": 23.6
+    },
+    "acoustic_phys": [
+      149.09,
+      20.58,
+      2.7441,
+      15.1113,
+      9.8
+    ],
+    "voiced_fraction": 0.5,
+    "speaker_similarity_to_baseline": 0.406
+  },
+  "user_phuoc_099_high_stress": {
+    "wav": "data/user_test_100/wav/user_phuoc_099_high_stress.wav",
+    "duration": 2.88,
+    "speaker_id": "user_phuoc",
+    "language": "vi",
+    "stress_label": "stress",
+    "sub_label": "high_stress",
+    "expected_status": "HIGH_STRESS",
+    "source_segment_sec": [
+      32.4,
+      35.68
+    ],
+    "augmentation": {
+      "sub_label": "high_stress",
+      "mode": "psola_high_arousal",
+      "pitch_factor": 1.182,
+      "pitch_range_factor": 1.278,
+      "duration_factor": 0.877,
+      "fm_tremor_hz": 5.94,
+      "am_depth": 0.236,
+      "high_shelf_db": 1.2,
+      "breath_snr_db": 22.5
+    },
+    "acoustic_phys": [
+      141.93,
+      19.37,
+      3.0032,
+      14.1445,
+      8.81
+    ],
+    "voiced_fraction": 0.5579,
+    "speaker_similarity_to_baseline": 0.5278
+  },
+  "user_phuoc_100_high_stress": {
+    "wav": "data/user_test_100/wav/user_phuoc_100_high_stress.wav",
+    "duration": 3.49,
+    "speaker_id": "user_phuoc",
+    "language": "vi",
+    "stress_label": "stress",
+    "sub_label": "high_stress",
+    "expected_status": "HIGH_STRESS",
+    "source_segment_sec": [
+      154.48,
+      158.46
+    ],
+    "augmentation": {
+      "sub_label": "high_stress",
+      "mode": "psola_high_arousal",
+      "pitch_factor": 1.169,
+      "pitch_range_factor": 1.295,
+      "duration_factor": 0.877,
+      "fm_tremor_hz": 6.71,
+      "am_depth": 0.238,
+      "high_shelf_db": 1.2,
+      "breath_snr_db": 23.3
+    },
+    "acoustic_phys": [
+      155.28,
+      30.49,
+      3.1292,
+      11.8284,
+      8.63
+    ],
+    "voiced_fraction": 0.4277,
+    "speaker_similarity_to_baseline": 0.5363
+  }
+}
