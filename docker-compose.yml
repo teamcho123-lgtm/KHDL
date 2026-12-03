@@ -1,0 +1,26 @@
+services:
+  speech-stress-analyzer:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: speech-stress-analyzer
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    environment:
+      - PORT=8000
+      # Đặt ALLOW_REMOTE_WITHOUT_KEY=true để người dùng vào web có thể dùng ngay không cần nhập API key.
+      # Nếu muốn kích hoạt bảo mật yêu cầu khóa, bỏ ghi chú dòng API_KEY và đặt chuỗi bí mật:
+      - ALLOW_REMOTE_WITHOUT_KEY=true
+      # - API_KEY=your_secret_api_key_here
+      - ALLOWED_ORIGINS=*
+    volumes:
+      # Lưu trữ bền vững dữ liệu baseline cá nhân và benchmark người dùng
+      - ./data/baseline_profiles:/app/data/baseline_profiles
+      - ./data/collected_benchmark:/app/data/collected_benchmark
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://127.0.0.1:8000/health/live"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 45s

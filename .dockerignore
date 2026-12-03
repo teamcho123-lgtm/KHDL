@@ -1,0 +1,31 @@
+.git
+.gitignore
+.venv
+venv/
+env/
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.pytest_cache/
+.coverage
+htmlcov/
+dist/
+build/
+*.egg-info/
+
+# Exclude raw training audio (760MB, not required for deployment inference)
+data/raw/
+data/manifests/train.json
+data/manifests/valid.json
+data/manifests/test.json
+
+# Exclude legacy cache folders
+wav2vec2_checkpoints/
+graphify-out/
+.agents/
+
+# Exclude temporary profiles and logs
+data/baseline_profiles/test_*
+tests/
+.env
