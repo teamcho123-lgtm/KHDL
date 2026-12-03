@@ -11,6 +11,7 @@ so the model leverages Vietnamese semantic content when expressive (ViSEC) while
 relying on vocal prosody when text is neutral or noisy (RAVDESS / short clips).
 """
 
+import json
 import os
 from typing import Any, Dict, List, Optional, Tuple
 
@@ -27,6 +28,7 @@ from transformers import (
     WhisperModel,
     WhisperProcessor,
 )
+from transformers.modeling_outputs import BaseModelOutput
 
 from src.audio_backbone import (
     AttentiveStatisticsPooling,
@@ -142,9 +144,11 @@ class MultimodalEmotionStressNet(nn.Module):
         if cache_dir:
             os.makedirs(cache_dir, exist_ok=True)
 
-        # 1. Whisper Audio Encoder
+        # 1. Whisper Audio Encoder (SDPA enabled for 2x faster CPU/GPU attention)
         if whisper_encoder_config is not None:
-            w_cfg = WhisperConfig(**whisper_encoder_config)
+            cfg_dict = dict(whisper_encoder_config)
+            cfg_dict.setdefault("_attn_implementation", "sdpa")
+            w_cfg = WhisperConfig(**cfg_dict)
             w_cfg.encoder_layerdrop = 0.0
             full_whisper = WhisperModel(w_cfg)
             self.audio_encoder = full_whisper.encoder
@@ -152,12 +156,13 @@ class MultimodalEmotionStressNet(nn.Module):
             w_cfg = WhisperConfig.from_pretrained(whisper_hub, cache_dir=cache_dir)
             w_cfg.encoder_layerdrop = 0.0
             full_whisper = WhisperModel.from_pretrained(
-                whisper_hub, config=w_cfg, cache_dir=cache_dir
+                whisper_hub, config=w_cfg, cache_dir=cache_dir, attn_implementation="sdpa"
             )
             self.audio_encoder = full_whisper.encoder
         else:
             w_cfg = WhisperConfig.from_pretrained(whisper_hub, cache_dir=cache_dir)
             w_cfg.encoder_layerdrop = 0.0
+            w_cfg._attn_implementation = "sdpa"
             self.audio_encoder = WhisperModel(w_cfg).encoder
 
         self.audio_encoder.config.encoder_layerdrop = 0.0
@@ -213,6 +218,23 @@ class MultimodalEmotionStressNet(nn.Module):
             weighted = augmentor.apply_spec_time_mask(weighted, audio_rel_lens)
         return self.audio_pool(weighted, audio_rel_lens)  # [B, 2*D_audio]
 
+    def encode_audio_from_prefix(
+        self,
+        prefix_hidden_states: Tuple[torch.Tensor, ...],
+        shared_prefix: int,
+        audio_rel_lens: torch.Tensor,
+    ) -> torch.Tensor:
+        """Fast exact inference reusing frozen lower Whisper encoder states from ASR pass."""
+        mm_states = list(prefix_hidden_states[: shared_prefix + 1])
+        h = mm_states[-1]
+        for layer in self.audio_encoder.layers[shared_prefix:]:
+            out = layer(h, None)
+            h = out[0] if isinstance(out, tuple) else out
+            mm_states.append(h)
+        mm_states[-1] = self.audio_encoder.layer_norm(mm_states[-1])
+        weighted = self.audio_layer_sum(mm_states)
+        return self.audio_pool(weighted, audio_rel_lens)
+
     def encode_text(
         self,
         input_ids: torch.Tensor,
@@ -254,7 +276,7 @@ class MultimodalEmotionStressNet(nn.Module):
 
 
 class MultimodalEmotionStressModel:
-    """Unified inference wrapper providing emotion (4-class), stress (2-class), and ASR transcript."""
+    """Unified inference wrapper providing calibrated emotion (4-class), stress (2-class), and ASR transcript."""
 
     def __init__(
         self,
@@ -267,6 +289,7 @@ class MultimodalEmotionStressModel:
             raise FileNotFoundError(f"Multimodal checkpoint not found: {checkpoint_path}")
 
         self.device = torch.device(device)
+        self.checkpoint_dir = os.path.dirname(os.path.abspath(checkpoint_path))
         payload = torch.load(checkpoint_path, map_location=self.device, weights_only=False)
 
         self.whisper_hub: str = str(payload["whisper_hub"])
@@ -279,6 +302,18 @@ class MultimodalEmotionStressModel:
         self.aux_mean = np.asarray(payload["aux_mean"], dtype=np.float32)
         self.aux_std = np.asarray(payload["aux_std"], dtype=np.float32)
         self.aux_std[self.aux_std < 1e-6] = 1.0
+
+        # Load post-hoc validation calibration (external calibration_config.json overrides embedded payload)
+        self.calibration: Optional[dict] = payload.get("calibration")
+        ext_calib_path = os.path.join(self.checkpoint_dir, "calibration_config.json")
+        if os.path.isfile(ext_calib_path):
+            try:
+                with open(ext_calib_path, "r", encoding="utf-8") as f:
+                    ext_data = json.load(f)
+                if isinstance(ext_data.get("standalone_1a"), dict):
+                    self.calibration = ext_data["standalone_1a"]
+            except Exception:
+                pass
 
         self.net = MultimodalEmotionStressNet(
             whisper_hub=self.whisper_hub,
@@ -294,44 +329,65 @@ class MultimodalEmotionStressModel:
         self.net.load_state_dict(payload["model_state_dict"], strict=True)
         self.net.eval()
 
-        cache_dir = asr_cache_dir or os.path.join(
-            os.path.dirname(os.path.abspath(checkpoint_path)), "hf_runtime_cache"
-        )
+        cache_dir = asr_cache_dir or os.path.join(self.checkpoint_dir, "hf_runtime_cache")
         os.makedirs(cache_dir, exist_ok=True)
 
-        # Feature extractor & text tokenizer (lightweight config files)
         num_mels = int(self.net.audio_encoder.config.num_mel_bins)
-        try:
-            self.feature_extractor = WhisperFeatureExtractor.from_pretrained(
-                self.whisper_hub, cache_dir=cache_dir
-            )
-        except Exception:
-            self.feature_extractor = WhisperFeatureExtractor(
-                feature_size=num_mels, sampling_rate=16000, chunk_length=30
-            )
+        self.feature_extractor = WhisperFeatureExtractor(
+            feature_size=num_mels, sampling_rate=16000, chunk_length=30
+        )
 
         self.tokenizer = None
         if enable_asr:
-            try:
-                self.tokenizer = AutoTokenizer.from_pretrained(self.text_hub, cache_dir=cache_dir)
-            except Exception:
-                self.tokenizer = None
+            for local_only in (True, False):
+                try:
+                    self.tokenizer = AutoTokenizer.from_pretrained(
+                        self.text_hub, cache_dir=cache_dir, local_files_only=local_only
+                    )
+                    break
+                except Exception:
+                    continue
 
-        # Optional ASR decoder for live transcript extraction on local CPU/GPU
         self.asr_processor = None
         self.asr_model = None
+        self.shared_whisper_prefix = 0
+        self._vi_token_id: Optional[int] = None
+        self._en_token_id: Optional[int] = None
+
         if enable_asr and self.tokenizer is not None:
-            try:
-                self.asr_processor = WhisperProcessor.from_pretrained(
-                    self.whisper_hub, cache_dir=cache_dir
-                )
-                self.asr_model = WhisperForConditionalGeneration.from_pretrained(
-                    self.whisper_hub, cache_dir=cache_dir
-                ).to(self.device)
-                self.asr_model.eval()
-            except Exception:
-                self.asr_processor = None
-                self.asr_model = None
+            for local_only in (True, False):
+                try:
+                    self.asr_processor = WhisperProcessor.from_pretrained(
+                        self.whisper_hub, cache_dir=cache_dir, local_files_only=local_only
+                    )
+                    self.asr_model = WhisperForConditionalGeneration.from_pretrained(
+                        self.whisper_hub,
+                        cache_dir=cache_dir,
+                        local_files_only=local_only,
+                        attn_implementation="sdpa",
+                    ).to(self.device)
+                    self.asr_model.eval()
+                    break
+                except Exception:
+                    self.asr_processor = None
+                    self.asr_model = None
+
+            if self.asr_model is not None and self.asr_processor is not None:
+                self._vi_token_id = self.asr_processor.tokenizer.convert_tokens_to_ids("<|vi|>")
+                self._en_token_id = self.asr_processor.tokenizer.convert_tokens_to_ids("<|en|>")
+                n_layers = min(len(self.asr_model.model.encoder.layers), len(self.net.audio_encoder.layers))
+                for idx in range(n_layers):
+                    max_d = max(
+                        (p1 - p2).abs().max().item()
+                        for p1, p2 in zip(
+                            self.asr_model.model.encoder.layers[idx].parameters(),
+                            self.net.audio_encoder.layers[idx].parameters(),
+                        )
+                    )
+                    if max_d < 1e-7:
+                        self.shared_whisper_prefix = idx + 1
+                    else:
+                        break
 
     def _chunk_waveform(self, wav: torch.Tensor, sample_rate: int) -> List[torch.Tensor]:
         max_chunk = int(sample_rate * 30)
@@ -341,36 +397,96 @@ class MultimodalEmotionStressModel:
             return [wav]
         chunks = [wav[i : i + max_chunk] for i in range(0, total, max_chunk)]
         if len(chunks) > 1 and chunks[-1].numel() < min_tail:
-            # Keep tail merged inside preceding chunk, clamped at 30s inside feature extractor
             chunks[-2] = torch.cat((chunks[-2], chunks[-1]), dim=0)
             chunks.pop()
         return chunks
 
     @torch.inference_mode()
+    def _decode_asr_from_encoder(self, asr_last_hidden: torch.Tensor) -> str:
+        """Decode VI/EN constrained transcript from precomputed Whisper encoder hidden states."""
+        if self.asr_model is None or self.asr_processor is None:
+            return ""
+        enc_out = BaseModelOutput(last_hidden_state=asr_last_hidden)
+        whisper_lang = None
+        if self._vi_token_id is not None and self._en_token_id is not None:
+            sot_id = self.asr_model.config.decoder_start_token_id
+            dec_in = torch.full((1, 1), sot_id, dtype=torch.long, device=self.device)
+            logits0 = self.asr_model(encoder_outputs=enc_out, decoder_input_ids=dec_in).logits[:, 0, :]
+            is_vi = bool((logits0[0, self._vi_token_id] >= logits0[0, self._en_token_id]).item())
+            whisper_lang = "vietnamese" if is_vi else "english"
+
+        gen_kwargs = {
+            "encoder_outputs": enc_out,
+            "task": "transcribe",
+            "num_beams": 1,
+            "do_sample": False,
+            "no_repeat_ngram_size": 3,
+            "max_new_tokens": 48,
+        }
+        if whisper_lang is not None:
+            gen_kwargs["language"] = whisper_lang
+
+        gen_ids = self.asr_model.generate(**gen_kwargs)
+        txt = self.asr_processor.batch_decode(gen_ids, skip_special_tokens=True)[0]
+        return " ".join(str(txt).strip().split())
+
+    @torch.inference_mode()
     def _transcribe_chunks(self, chunks: List[torch.Tensor]) -> str:
         if self.asr_model is None or self.asr_processor is None:
             return ""
-        # Cap live ASR to first 2 chunks (60s) to keep local CPU latency responsive
         texts = []
         for chunk in chunks[:2]:
-            arr = chunk.detach().cpu().numpy()
-            if arr.size > WHISPER_CHUNK_SAMPLES:
-                arr = arr[:WHISPER_CHUNK_SAMPLES]
-            feats = self.asr_processor(
-                arr, sampling_rate=16000, return_tensors="pt"
-            ).input_features.to(self.device)
-            gen_ids = self.asr_model.generate(
-                feats,
-                task="transcribe",
-                num_beams=1,
-                do_sample=False,
-                max_new_tokens=64,
-            )
-            txt = self.asr_processor.batch_decode(gen_ids, skip_special_tokens=True)[0]
-            txt = " ".join(str(txt).strip().split())
+            arr = chunk.detach().cpu().numpy()[:WHISPER_CHUNK_SAMPLES]
+            feats = self.asr_processor(arr, sampling_rate=16000, return_tensors="pt").input_features.to(self.device)
+            asr_out = self.asr_model.model.encoder(feats, return_dict=True)
+            txt = self._decode_asr_from_encoder(asr_out.last_hidden_state)
             if txt:
                 texts.append(txt)
         return " ".join(texts).strip()
+
+    @staticmethod
+    def _apply_calibration(
+        emo_logits: np.ndarray,
+        stress_logits: np.ndarray,
+        stress_index: int,
+        calibration: Optional[dict],
+    ) -> Tuple[np.ndarray, np.ndarray]:
+        """Apply Temperature Scaling + Logit Adjustment + Coupled Stress Calibration."""
+        if not calibration:
+            e_exp = np.exp(emo_logits - np.max(emo_logits))
+            emo_probs = e_exp / np.sum(e_exp)
+            s_exp = np.exp(stress_logits - np.max(stress_logits))
+            st_probs = s_exp / np.sum(s_exp)
+            return emo_probs.astype(np.float32), st_probs.astype(np.float32)
+
+        t_emo = max(0.25, float(calibration.get("temp_mm_emo", 1.0)))
+        t_st = max(0.25, float(calibration.get("temp_mm_stress", 1.0)))
+        bias = np.asarray(calibration.get("emo_logit_bias", [0.0, 0.0, 0.0, 0.0]), dtype=np.float64)
+        w_st = np.asarray(calibration.get("stress_blend_weights", [1.0, 0.0]), dtype=np.float64)
+        delta = float(calibration.get("stress_logit_delta", 0.0))
+
+        scaled_e = emo_logits.astype(np.float64) / t_emo
+        scaled_e = scaled_e - np.max(scaled_e)
+        logp_e = scaled_e - np.log(np.sum(np.exp(scaled_e)))
+        adj_e = logp_e + bias
+        adj_e = adj_e - np.max(adj_e)
+        emo_probs = np.exp(adj_e) / np.sum(np.exp(adj_e))
+
+        scaled_s = stress_logits.astype(np.float64) / t_st
+        scaled_s = scaled_s - np.max(scaled_s)
+        s_probs_raw = np.exp(scaled_s) / np.sum(np.exp(scaled_s))
+        p_head = float(np.clip(s_probs_raw[stress_index], 1e-5, 1.0 - 1e-5))
+        p_imp = float(np.clip(emo_probs[1] + emo_probs[3], 1e-5, 1.0 - 1e-5))
+
+        logit_head = np.log(p_head / (1.0 - p_head))
+        logit_imp = np.log(p_imp / (1.0 - p_imp))
+        comb_logit = float(w_st[0] * logit_head + w_st[1] * logit_imp + delta)
+        p_stress = float(1.0 / (1.0 + np.exp(-np.clip(comb_logit, -30.0, 30.0))))
+
+        st_probs = np.zeros(2, dtype=np.float32)
+        st_probs[stress_index] = p_stress
+        st_probs[1 - stress_index] = 1.0 - p_stress
+        return emo_probs.astype(np.float32), st_probs
 
     @torch.inference_mode()
     def predict_multimodal(
@@ -380,18 +496,25 @@ class MultimodalEmotionStressModel:
         sample_rate: int = 16000,
         transcript_override: Optional[str] = None,
     ) -> Dict[str, Any]:
-        """Run single unified forward pass returning emotion, stress, and transcript."""
+        """Run single unified forward pass returning calibrated emotion, stress, and transcript."""
         wav = waveform.flatten().float().cpu()
         total_samples = int(wav.numel())
         if total_samples == 0:
             raise ValueError("Cannot run MultimodalEmotionStressModel on an empty waveform")
 
         chunks = self._chunk_waveform(wav, sample_rate)
+        need_live_asr = (
+            transcript_override is None
+            and self.asr_model is not None
+            and self.asr_processor is not None
+        )
 
-        # 1. Audio tower across all 30s chunks (duration-weighted pooling)
+        # 1. Audio tower (+ shared frozen prefix ASR on first 2 chunks when live ASR is active)
         pooled_list = []
         weights = []
-        for chunk in chunks:
+        live_texts: List[str] = []
+
+        for c_idx, chunk in enumerate(chunks):
             arr = chunk.numpy()
             actual_samples = min(int(arr.size), WHISPER_CHUNK_SAMPLES)
             feats = self.feature_extractor(
@@ -404,7 +527,24 @@ class MultimodalEmotionStressModel:
                 dtype=torch.float32,
                 device=self.device,
             )
-            pooled_list.append(self.net.encode_audio(feats, rel_len))
+
+            if need_live_asr and c_idx < 2:
+                asr_out = self.asr_model.model.encoder(
+                    feats, output_hidden_states=(self.shared_whisper_prefix > 0), return_dict=True
+                )
+                txt = self._decode_asr_from_encoder(asr_out.last_hidden_state)
+                if txt:
+                    live_texts.append(txt)
+                if self.shared_whisper_prefix > 0 and asr_out.hidden_states is not None:
+                    pooled = self.net.encode_audio_from_prefix(
+                        asr_out.hidden_states, self.shared_whisper_prefix, rel_len
+                    )
+                else:
+                    pooled = self.net.encode_audio(feats, rel_len)
+            else:
+                pooled = self.net.encode_audio(feats, rel_len)
+
+            pooled_list.append(pooled)
             weights.append(float(chunk.numel()))
 
         if len(pooled_list) == 1:
@@ -418,7 +558,7 @@ class MultimodalEmotionStressModel:
         transcript = (
             transcript_override.strip()
             if transcript_override is not None
-            else self._transcribe_chunks(chunks)
+            else (" ".join(live_texts).strip() if need_live_asr else self._transcribe_chunks(chunks))
         )
         if transcript and self.tokenizer is not None:
             tok = self.tokenizer(
@@ -448,10 +588,14 @@ class MultimodalEmotionStressModel:
         aux_norm = (aux_raw - self.aux_mean) / self.aux_std
         aux_t = torch.from_numpy(aux_norm).unsqueeze(0).to(self.device)
 
-        # 4. Gated Multimodal Fusion -> Dual heads
+        # 4. Gated Multimodal Fusion -> Dual heads + Post-hoc Calibration
         shared = self.net.fusion(audio_vec, text_vec, aux_t, has_text)
-        emo_probs = torch.softmax(self.net.emotion_head(shared), dim=-1)[0].cpu().numpy()
-        stress_probs = torch.softmax(self.net.stress_head(shared), dim=-1)[0].cpu().numpy()
+        emo_logits_np = self.net.emotion_head(shared)[0].float().cpu().numpy()
+        stress_logits_np = self.net.stress_head(shared)[0].float().cpu().numpy()
+
+        emo_probs, stress_probs = self._apply_calibration(
+            emo_logits_np, stress_logits_np, self.stress_index, self.calibration
+        )
 
         emo_idx = int(np.argmax(emo_probs))
         stress_pred_idx = int(np.argmax(stress_probs))
@@ -460,6 +604,8 @@ class MultimodalEmotionStressModel:
 
         return {
             "transcript": transcript,
+            "raw_emo_logits": emo_logits_np.tolist(),
+            "raw_stress_logits": stress_logits_np.tolist(),
             "emotion": {
                 "label": emo_label,
                 "standard_label": standard_map.get(emo_label, emo_label),
@@ -490,6 +636,6 @@ class MultimodalEmotionStressModel:
             waveform,
             acoustic_features=acoustic_features,
             sample_rate=sample_rate,
-            transcript_override="",  # fast audio-only path for synthetic stress_model.predict() unit tests
+            transcript_override="",
         )
         return res["stress"]

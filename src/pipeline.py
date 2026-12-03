@@ -1,5 +1,6 @@
 """Audio analysis, baseline management, and optional model inference."""
 
+import json
 import logging
 import os
 import re
@@ -44,6 +45,7 @@ class StressAnalysisPipeline:
         enable_emotion: bool = True,
         multimodal_checkpoint_path: Optional[str] = None,
         enable_multimodal_asr: bool = True,
+        enable_multimodal_ensemble: bool = True,
         emotion_pa1_checkpoint_path: Optional[str] = None,
         emotion_gpu_checkpoint_path: Optional[str] = None,
         emotion_checkpoint_path: Optional[str] = None,
@@ -90,6 +92,9 @@ class StressAnalysisPipeline:
         self.enable_emotion = bool(enable_emotion)
         self.multimodal_model: Optional[MultimodalEmotionStressModel] = None
         self.multimodal_load_error: Optional[str] = None
+        self.aux_emotion_model: Optional[VietnameseEmotionModel] = None
+        self.ensemble_lite_cfg: Optional[Dict[str, Any]] = None
+        self.standalone_calib_cfg: Optional[Dict[str, Any]] = None
         self.emotion_model = None
         self.emotion_backend: Optional[str] = None
         self.emotion_load_error = None
@@ -114,6 +119,28 @@ class StressAnalysisPipeline:
                 if self.enable_emotion:
                     self.emotion_model = self.multimodal_model
                     self.emotion_backend = self.multimodal_model.model_name
+
+                # Optional Late-Ensemble with lightweight Vietnamese Wav2Vec2 (361 MB) when calibration_config.json exists
+                calib_json = os.path.join(os.path.dirname(os.path.abspath(multimodal_checkpoint_path)), "calibration_config.json")
+                if enable_multimodal_ensemble and os.path.isfile(calib_json):
+                    try:
+                        with open(calib_json, "r", encoding="utf-8") as cf:
+                            c_data = json.load(cf)
+                        ens_lite = c_data.get("ensemble_lite")
+                        if (
+                            isinstance(ens_lite, dict)
+                            and emotion_gpu_checkpoint_path
+                            and os.path.isfile(emotion_gpu_checkpoint_path)
+                        ):
+                            self.aux_emotion_model = VietnameseEmotionModel(
+                                checkpoint_path=emotion_gpu_checkpoint_path,
+                                device=self.device,
+                            )
+                            self.ensemble_lite_cfg = ens_lite
+                            self.standalone_calib_cfg = c_data.get("standalone_1a") or self.multimodal_model.calibration
+                            self.stress_dataset_label = "Tổ hợp Đa phương thức + Wav2Vec2-VI (Đã hiệu chuẩn Valid)"
+                    except Exception:
+                        logger.exception("Could not initialize optional multimodal ensemble; continuing with standalone multimodal")
             except Exception as exc:
                 self.multimodal_load_error = str(exc)
                 logger.exception(
@@ -221,6 +248,7 @@ class StressAnalysisPipeline:
             enable_emotion=config.get("enable_emotion", True),
             multimodal_checkpoint_path=path_value("multimodal_checkpoint_path"),
             enable_multimodal_asr=config.get("enable_multimodal_asr", True),
+            enable_multimodal_ensemble=config.get("enable_multimodal_ensemble", True),
             emotion_pa1_checkpoint_path=path_value("emotion_pa1_checkpoint_path"),
             emotion_gpu_checkpoint_path=path_value("emotion_gpu_checkpoint_path"),
             emotion_checkpoint_path=path_value("emotion_checkpoint_path"),
@@ -599,6 +627,86 @@ class StressAnalysisPipeline:
             "model": self.emotion_backend or "iemocap_wav2vec2",
         }
 
+    def _blend_multimodal_with_aux(
+        self,
+        mm_res: Dict[str, Any],
+        waveform: torch.Tensor,
+        acoustic_features: Optional[np.ndarray],
+    ) -> Dict[str, Any]:
+        """Combine Multimodal logits with lightweight Vietnamese Wav2Vec2 using valid-fitted calibration."""
+        if self.aux_emotion_model is None or self.ensemble_lite_cfg is None:
+            return mm_res
+        raw_emo = mm_res.get("raw_emo_logits")
+        raw_st = mm_res.get("raw_stress_logits")
+        if raw_emo is None or raw_st is None:
+            return mm_res
+
+        aux_res = self.aux_emotion_model.predict(
+            waveform, acoustic_features=acoustic_features, sample_rate=self.sample_rate
+        )
+        labels = ["neu", "ang", "hap", "sad"]
+        aux_probs = np.array([max(1e-6, float(aux_res["probabilities"].get(k, 0.0))) for k in labels], dtype=np.float64)
+
+        cfg = self.ensemble_lite_cfg
+        c1a = self.standalone_calib_cfg or {}
+        t_mm_emo = max(0.25, float(c1a.get("temp_mm_emo", 1.0)))
+        t_mm_st = max(0.25, float(c1a.get("temp_mm_stress", 1.0)))
+        t_ew2v = max(0.25, float(cfg.get("temp_ew2v", 1.0)))
+        alpha = float(cfg.get("mm_emo_weight", 0.70))
+        bias = np.asarray(cfg.get("emo_logit_bias", [0.0, 0.0, 0.0, 0.0]), dtype=np.float64)
+        w_st = np.asarray(cfg.get("stress_blend_weights", [0.5, 0.3, 0.2]), dtype=np.float64)
+        delta_st = float(cfg.get("stress_logit_delta", 0.0))
+
+        mm_e = np.asarray(raw_emo, dtype=np.float64) / t_mm_emo
+        mm_e -= np.max(mm_e)
+        mm_logp = mm_e - np.log(np.sum(np.exp(mm_e)))
+
+        ax_e = np.log(aux_probs) / t_ew2v
+        ax_e -= np.max(ax_e)
+        ax_logp = ax_e - np.log(np.sum(np.exp(ax_e)))
+
+        comb_e = alpha * mm_logp + (1.0 - alpha) * ax_logp + bias
+        comb_e -= np.max(comb_e)
+        emo_probs = np.exp(comb_e) / np.sum(np.exp(comb_e))
+
+        mm_s = np.asarray(raw_st, dtype=np.float64) / t_mm_st
+        mm_s -= np.max(mm_s)
+        s_probs_mm = np.exp(mm_s) / np.sum(np.exp(mm_s))
+        s_idx = int(getattr(self.multimodal_model, "stress_index", 1))
+        p_mm_st = float(np.clip(s_probs_mm[s_idx], 1e-5, 1.0 - 1e-5))
+        p_imp_ens = float(np.clip(emo_probs[1] + emo_probs[3], 1e-5, 1.0 - 1e-5))
+        p_imp_aux = float(np.clip(aux_probs[1] + aux_probs[3], 1e-5, 1.0 - 1e-5))
+
+        def _lgt(p: float) -> float:
+            return float(np.log(p / (1.0 - p)))
+
+        if len(w_st) >= 3:
+            st_logit = float(w_st[0] * _lgt(p_mm_st) + w_st[1] * _lgt(p_imp_ens) + w_st[2] * _lgt(p_imp_aux) + delta_st)
+        else:
+            st_logit = float(w_st[0] * _lgt(p_mm_st) + w_st[1] * _lgt(p_imp_ens) + delta_st)
+        p_stress = float(1.0 / (1.0 + np.exp(-np.clip(st_logit, -30.0, 30.0))))
+
+        emo_idx = int(np.argmax(emo_probs))
+        emo_label = labels[emo_idx]
+        standard_map = {"neu": "neutral", "ang": "angry", "hap": "happy", "sad": "sad"}
+        is_stress = p_stress >= 0.5
+
+        out = dict(mm_res)
+        out["emotion"] = {
+            "label": emo_label,
+            "standard_label": standard_map[emo_label],
+            "confidence": round(float(emo_probs[emo_idx]), 4),
+            "probabilities": {k: round(float(p), 4) for k, p in zip(labels, emo_probs)},
+            "model": "multimodal_whisper_xlmr_gpu",
+        }
+        out["stress"] = {
+            **dict(mm_res["stress"]),
+            "stress_probability": p_stress,
+            "confidence": p_stress if is_stress else (1.0 - p_stress),
+            "predicted_label": "stress" if is_stress else "normal",
+        }
+        return out
+
     def analyze(
         self,
         audio_path: str,
@@ -674,6 +782,8 @@ class StressAnalysisPipeline:
                         acoustic_features=feature_vec,
                         sample_rate=self.sample_rate,
                     )
+                    if self.aux_emotion_model is not None and self.ensemble_lite_cfg is not None:
+                        mm_res = self._blend_multimodal_with_aux(mm_res, waveform, feature_vec)
                     if self.enable_emotion:
                         emotion = mm_res.get("emotion")
                     mm_prediction = mm_res.get("stress")

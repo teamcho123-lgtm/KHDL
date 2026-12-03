@@ -14,6 +14,7 @@ ecapa_savedir: pretrained_models/spkrec-ecapa-voxceleb
 # Priority Unified Multimodal Model (Whisper Audio Encoder + XLM-RoBERTa Text + 7D Acoustic GPU).
 # Automatically activated when the trained checkpoint exists; falls back seamlessly to separate emotion/stress models below otherwise.
 multimodal_checkpoint_path: results/multimodal_bilingual_gpu/1986/multimodal_classifier.pt
+enable_multimodal_ensemble: true
 
 enable_emotion: true
 # PA1 emotion (xlsr-53, 58.40% acc / 57.98% F1) under-converged at 12 epochs vs bilingual_gpu (63.53% acc / 64.05% F1, 81.94% RAVDESS).
