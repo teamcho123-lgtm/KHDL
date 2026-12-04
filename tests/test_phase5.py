@@ -269,6 +269,108 @@ def run_phase5_tests():
             assert res_corrupt.status_code == 400
             print("✅ Chặn tệp rỗng và tệp hỏng chuẩn xác (HTTP 400).")
 
+            # -------------------------------------------------------------
+            # 8. Kiểm tra Speech-to-Text, Cảm xúc Văn bản & Đối chiếu 3 lớp
+            # -------------------------------------------------------------
+            if api_main.pipeline.multimodal_model is not None:
+                print("\n" + "-" * 50)
+                print("8️⃣ KIỂM TRA SPEECH-TO-TEXT, TEXT EMOTION & BẤT BIẾN HỢP NHẤT")
+                print("-" * 50)
+
+                # A. Endpoint /api/v1/analyze-text (hợp lệ & chặn biên > 500 ký tự)
+                res_txt_empty = client.post("/api/v1/analyze-text", json={"text": ""})
+                assert res_txt_empty.status_code == 422
+                res_txt_long = client.post("/api/v1/analyze-text", json={"text": "a" * 505})
+                assert res_txt_long.status_code == 422
+
+                res_txt_vi = client.post(
+                    "/api/v1/analyze-text",
+                    json={"text": "Vậy mà anh cũng đủ can đảm nói câu đó!"},
+                )
+                assert res_txt_vi.status_code == 200
+                txt_vi_json = res_txt_vi.json()
+                assert txt_vi_json["detected_language"] == "vi"
+                if api_main.pipeline.multimodal_model.text_head is not None:
+                    assert txt_vi_json["text_emotion"] is not None
+                    p_sum = sum(txt_vi_json["text_emotion"]["probabilities"].values())
+                    assert abs(p_sum - 1.0) <= 1e-2, f"Tổng xác suất text_emotion lệch: {p_sum}"
+
+                # B. 1 mẫu RAVDESS EN + 1 mẫu ViSEC VI qua analyze-sample
+                res_en = client.post("/api/v1/analyze-sample/angry_male")
+                assert res_en.status_code == 200
+                en_data = res_en.json()
+                stt_en = en_data.get("speech_to_text")
+                assert isinstance(stt_en, dict), "Thiếu khối speech_to_text trong phản hồi!"
+                assert stt_en.get("transcript"), "Transcript RAVDESS không được rỗng!"
+                assert stt_en.get("detected_language") in ("en", "vi")
+                assert stt_en.get("audio_only_emotion") is not None
+                assert abs(sum(stt_en["audio_only_emotion"]["probabilities"].values()) - 1.0) <= 1e-2
+                if api_main.pipeline.multimodal_model.text_head is not None:
+                    assert stt_en.get("text_emotion") is not None
+                    assert abs(sum(stt_en["text_emotion"]["probabilities"].values()) - 1.0) <= 1e-2
+
+                vi_list = client.get("/api/v1/samples?language=vi").json().get("samples", [])
+                if vi_list:
+                    res_vi = client.post(f"/api/v1/analyze-sample/{vi_list[0]['id']}")
+                    assert res_vi.status_code == 200
+                    vi_data = res_vi.json()
+                    stt_vi = vi_data["speech_to_text"]
+                    assert stt_vi["detected_language"] == "vi"
+                    assert stt_vi["audio_only_emotion"] is not None
+
+                # C. Fallback an toàn khi thiếu text_emotion_head.pt & Bất biến kết quả hợp nhất
+                mm = api_main.pipeline.multimodal_model
+                saved_head = mm.text_head
+                saved_head_path = mm._text_head_path
+                try:
+                    mm.text_head = None
+                    mm._text_head_path = "/nonexistent/text_emotion_head.pt"
+                    res_no_head = client.post("/api/v1/analyze-sample/angry_male")
+                    assert res_no_head.status_code == 200
+                    nh_data = res_no_head.json()
+                    assert nh_data["speech_to_text"]["text_emotion"] is None
+                    # Kết quả hợp nhất (Multimodal Emotion & Stress) bất biến tuyệt đối (sai số <= 1e-4)
+                    for k, v in en_data["emotion"]["probabilities"].items():
+                        assert abs(nh_data["emotion"]["probabilities"][k] - v) <= 1e-4
+                    assert abs(nh_data["assessment"]["stress_score"] - en_data["assessment"]["stress_score"]) <= 1e-4
+                finally:
+                    mm.text_head = saved_head
+                    mm._text_head_path = saved_head_path
+
+                # D. Nhiễu trắng vô thanh (HTTP 400 có kiểm soát) & âm tuần hoàn không lời (HTTP 200, text_emotion=None, không lỗi 500)
+                with tempfile.NamedTemporaryFile(suffix=".wav", delete=False) as tmp_sil:
+                    sil_path = tmp_sil.name
+                with tempfile.NamedTemporaryFile(suffix=".wav", delete=False) as tmp_tone:
+                    tone_path = tmp_tone.name
+                try:
+                    _create_unvoiced_noise_wav(sil_path)
+                    with open(sil_path, "rb") as sf_in:
+                        res_sil = client.post(
+                            "/api/v1/analyze-stress",
+                            files={"file": ("white_noise.wav", sf_in, "audio/wav")},
+                        )
+                    assert res_sil.status_code == 400, f"Nhiễu trắng vô thanh phải bị chặn 400, nhận {res_sil.status_code}"
+
+                    t_axis = np.linspace(0.0, 2.0, 16000 * 2, endpoint=False, dtype=np.float32)
+                    pure_tone = (0.25 * np.sin(2.0 * np.pi * 140.0 * t_axis)).astype(np.float32)
+                    sf.write(tone_path, pure_tone, 16000)
+                    with open(tone_path, "rb") as tf_in:
+                        res_tone = client.post(
+                            "/api/v1/analyze-stress",
+                            data={"transcript_override": ""},
+                            files={"file": ("tone.wav", tf_in, "audio/wav")},
+                        )
+                    assert res_tone.status_code == 200, f"Âm tuần hoàn không lời phải trả 200, nhận {res_tone.status_code}"
+                    tone_json = res_tone.json()
+                    assert tone_json["speech_to_text"]["transcript"] is None
+                    assert tone_json["speech_to_text"]["text_emotion"] is None
+                finally:
+                    for p in (sil_path, tone_path):
+                        if os.path.exists(p):
+                            os.remove(p)
+
+                print("✅ Speech-to-Text, Text Emotion Head, Fallback & Bất biến Multimodal đạt 100%.")
+
             print("\n" + "=" * 68)
             print("🎉 TẤT CẢ CÁC BÀI KIỂM THỬ GIAI ĐOẠN 5 & BẢN VÁ P1/P2 ĐÃ VƯỢT QUA!")
             print("=" * 68)

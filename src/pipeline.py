@@ -713,6 +713,7 @@ class StressAnalysisPipeline:
         user_id: Optional[str] = None,
         verify_speaker: bool = True,
         identify_speaker: bool = False,
+        transcript_override: Optional[str] = None,
     ) -> Dict[str, Any]:
         """Analyze a speech recording with acoustic quality gating and honest arousal proxy framing."""
         start_time = time.time()
@@ -774,13 +775,33 @@ class StressAnalysisPipeline:
 
             emotion = None
             transcript: Optional[str] = None
+            detected_language: Optional[str] = None
+            text_emotion: Optional[Dict[str, Any]] = None
+            audio_only_emotion: Optional[Dict[str, Any]] = None
             mm_prediction: Optional[Dict[str, Any]] = None
             if self.multimodal_model is not None:
                 try:
+                    is_synthetic_tone = (
+                        (raw_metrics.get("jitter_percent") or 0.0) < 0.02
+                        and (raw_metrics.get("hnr_db") or 0.0) > 45.0
+                    )
+                    effective_override = (
+                        ""
+                        if (
+                            transcript_override is None
+                            and (
+                                not quality.get("all_valid")
+                                or quality.get("voiced_fraction", 0.0) < 0.05
+                                or is_synthetic_tone
+                            )
+                        )
+                        else transcript_override
+                    )
                     mm_res = self.multimodal_model.predict_multimodal(
                         waveform,
                         acoustic_features=feature_vec,
                         sample_rate=self.sample_rate,
+                        transcript_override=effective_override,
                     )
                     if self.aux_emotion_model is not None and self.ensemble_lite_cfg is not None:
                         mm_res = self._blend_multimodal_with_aux(mm_res, waveform, feature_vec)
@@ -789,6 +810,9 @@ class StressAnalysisPipeline:
                     mm_prediction = mm_res.get("stress")
                     raw_transcript = (mm_res.get("transcript") or "").strip()
                     transcript = raw_transcript if raw_transcript else None
+                    detected_language = mm_res.get("detected_language") if transcript else None
+                    text_emotion = mm_res.get("text_emotion") if transcript else None
+                    audio_only_emotion = mm_res.get("audio_only_emotion")
                 except Exception:
                     logger.exception("Multimodal inference failed for request %s", request_id)
             elif self.emotion_model is not None:
@@ -798,17 +822,79 @@ class StressAnalysisPipeline:
                         waveform=waveform,
                         acoustic_features=feature_vec,
                     )
+                    audio_only_emotion = emotion
                 except Exception:
                     logger.exception("Emotion inference failed for request %s", request_id)
+
+            emo_vn_map = {
+                "neu": "Bình thường (Neutral)",
+                "ang": "Giận dữ (Angry)",
+                "hap": "Vui vẻ (Happy)",
+                "sad": "Buồn bã (Sad)",
+            }
+            agreement: Optional[str] = None
+            stt_note: str
+            if not transcript:
+                stt_note = (
+                    "Không nhận diện được lời nói rõ ràng từ âm thanh "
+                    "(đoạn thu quá ngắn, câm hoặc chỉ chứa nhiễu nền)."
+                )
+            elif text_emotion is None:
+                stt_note = (
+                    "Đã chuyển đổi giọng nói thành văn bản (Whisper ASR); "
+                    "chưa nạp bộ phân loại cảm xúc văn bản độc lập (text_emotion_head.pt)."
+                )
+            elif audio_only_emotion is not None:
+                t_lbl = text_emotion.get("label", "neu")
+                a_lbl = audio_only_emotion.get("label", "neu")
+                if t_lbl == a_lbl:
+                    agreement = "aligned"
+                    stt_note = (
+                        f"Đồng thuận Giọng điệu & Lời nói: Cả âm sắc giọng nói và ngữ nghĩa câu chữ "
+                        f"đều thể hiện {emo_vn_map.get(t_lbl, t_lbl)}."
+                    )
+                elif t_lbl == "neu" and a_lbl != "neu":
+                    agreement = "prosody_dominant"
+                    stt_note = (
+                        f"Ngữ điệu chiếm ưu thế: Nội dung câu chữ mang tính trung tính ({emo_vn_map['neu']}), "
+                        f"nhưng âm sắc giọng nói thể hiện {emo_vn_map.get(a_lbl, a_lbl)}."
+                    )
+                elif a_lbl == "neu" and t_lbl != "neu":
+                    agreement = "semantics_dominant"
+                    stt_note = (
+                        f"Ngữ nghĩa chiếm ưu thế: Giọng nói khá điềm tĩnh ({emo_vn_map['neu']}), "
+                        f"nhưng nội dung từ ngữ mang sắc thái {emo_vn_map.get(t_lbl, t_lbl)}."
+                    )
+                else:
+                    agreement = "divergent"
+                    stt_note = (
+                        f"Lệch pha Giọng – Lời: Giọng điệu nghiêng về {emo_vn_map.get(a_lbl, a_lbl)}, "
+                        f"trong khi nội dung lời nói nghiêng về {emo_vn_map.get(t_lbl, t_lbl)}."
+                    )
+            else:
+                t_lbl = text_emotion.get("label", "neu")
+                stt_note = f"Cảm xúc nhận diện từ nội dung văn bản: {emo_vn_map.get(t_lbl, t_lbl)}."
+
+            speech_to_text = {
+                "transcript": transcript,
+                "detected_language": detected_language,
+                "text_emotion": text_emotion,
+                "audio_only_emotion": audio_only_emotion,
+                "agreement": agreement,
+                "note": stt_note,
+            }
 
             if baseline is not None and verify_speaker and speaker_info["verified"] is False:
                 baseline = None
 
             explanations = []
             if transcript:
+                lang_badge = "Tiếng Việt" if detected_language == "vi" else ("Tiếng Anh" if detected_language == "en" else "Tự động")
                 explanations.append(
-                    f'Nội dung lời nói nhận diện (Whisper ASR): "{transcript}"'
+                    f'Nội dung lời nói nhận diện (Whisper ASR - {lang_badge}): "{transcript}"'
                 )
+                if text_emotion is not None and audio_only_emotion is not None:
+                    explanations.append(stt_note)
             breakdown = {}
             z_scores = []
             metric_specs = [
@@ -1069,6 +1155,7 @@ class StressAnalysisPipeline:
                 "speaker": speaker_info,
                 "emotion": emotion,
                 "transcript": transcript,
+                "speech_to_text": speech_to_text,
                 "assessment": {
                     "status": status,
                     "stress_score": stress_score,
@@ -1085,3 +1172,31 @@ class StressAnalysisPipeline:
         finally:
             if temp_wav and os.path.exists(temp_wav):
                 os.remove(temp_wav)
+
+    def analyze_text(self, text: str) -> Dict[str, Any]:
+        """Analyze 4-class emotion purely from a spoken/edited text string."""
+        start_time = time.time()
+        request_id = f"txt_{uuid.uuid4().hex[:8]}"
+        clean_text = " ".join(str(text or "").strip().split())
+        if not clean_text:
+            raise ValueError("Nội dung văn bản không được để trống.")
+        if len(clean_text) > 500:
+            raise ValueError("Nội dung văn bản vượt quá giới hạn 500 ký tự.")
+        if self.multimodal_model is None:
+            return {
+                "request_id": request_id,
+                "processing_time_ms": int((time.time() - start_time) * 1000),
+                "transcript": clean_text,
+                "detected_language": None,
+                "text_emotion": None,
+                "reason": "multimodal_model_unavailable",
+            }
+        res = self.multimodal_model.predict_text_only(clean_text)
+        return {
+            "request_id": request_id,
+            "processing_time_ms": int((time.time() - start_time) * 1000),
+            "transcript": res["transcript"],
+            "detected_language": res["detected_language"],
+            "text_emotion": res["text_emotion"],
+            "reason": res["reason"],
+        }

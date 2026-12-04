@@ -26,8 +26,31 @@ const fileMeta = document.querySelector("#file-meta");
 // Tab elements
 const tabUpload = document.querySelector("#tab-upload");
 const tabRecord = document.querySelector("#tab-record");
+const tabText = document.querySelector("#tab-text");
 const uploadPanel = document.querySelector("#upload-panel");
 const recordPanel = document.querySelector("#record-panel");
+const textPanel = document.querySelector("#text-panel");
+const directTextInput = document.querySelector("#direct-text-input");
+const analyzeDirectTextBtn = document.querySelector("#analyze-direct-text-btn");
+
+// Speech-to-Text & Modality Comparison elements
+const sttSection = document.querySelector("#stt-section");
+const sttLangBadge = document.querySelector("#stt-lang-badge");
+const sttAgreementBadge = document.querySelector("#stt-agreement-badge");
+const sttTranscriptInput = document.querySelector("#stt-transcript-input");
+const sttCopyBtn = document.querySelector("#stt-copy-btn");
+const sttReanalyzeTextBtn = document.querySelector("#stt-reanalyze-text-btn");
+const sttRefuseAudioBtn = document.querySelector("#stt-refuse-audio-btn");
+const sttNoteBanner = document.querySelector("#stt-note-banner");
+const modAudioLabel = document.querySelector("#mod-audio-label");
+const modAudioConf = document.querySelector("#mod-audio-conf");
+const modAudioBars = document.querySelector("#mod-audio-bars");
+const modTextLabel = document.querySelector("#mod-text-label");
+const modTextConf = document.querySelector("#mod-text-conf");
+const modTextBars = document.querySelector("#mod-text-bars");
+const modFusedLabel = document.querySelector("#mod-fused-label");
+const modFusedConf = document.querySelector("#mod-fused-conf");
+const modFusedBars = document.querySelector("#mod-fused-bars");
 
 // Record elements
 const recordCanvas = document.querySelector("#record-canvas");
@@ -515,6 +538,9 @@ function renderResult(data) {
   barSad.style.width = `${Math.min(100, sadP)}%`;
   valSad.textContent = `${sadP.toFixed(1)}%`;
 
+  // Speech-to-Text & 3-Layer Modality Comparison
+  renderSpeechToText(data);
+
   // XAI Explanations (Safe DOM creation via textContent, no innerHTML)
   if (explanations.length > 0) {
     xaiSection.classList.remove("hidden");
@@ -526,6 +552,12 @@ function renderResult(data) {
       let typeClass = "info";
       if (expText.includes("Nội dung lời nói nhận diện")) {
         icon = "📝";
+        typeClass = "info";
+      } else if (expText.includes("Đồng thuận Giọng điệu")) {
+        icon = "✅";
+        typeClass = "safeguard";
+      } else if (expText.includes("Lệch pha") || expText.includes("chiếm ưu thế")) {
+        icon = "⚖️";
         typeClass = "info";
       } else if (expText.includes("ổn định") || expText.includes("điều chỉnh giảm")) {
         icon = "🛡️";
@@ -619,8 +651,279 @@ function renderResult(data) {
   jsonResult.textContent = JSON.stringify(data, null, 2);
 }
 
+const MODALITY_EMO_TITLE = {
+  neu: "😐 Bình thường (Neutral)",
+  ang: "😠 Giận dữ (Angry)",
+  hap: "😊 Vui vẻ (Happy)",
+  sad: "😢 Buồn bã (Sad)",
+};
+
+function renderModalityCard(labelEl, confEl, barsEl, emoObj, emptyMsg = "Không có dữ liệu") {
+  if (!labelEl || !confEl || !barsEl) return;
+  barsEl.replaceChildren();
+  if (!emoObj || !emoObj.label) {
+    labelEl.textContent = emptyMsg;
+    labelEl.className = "modality-main-label muted";
+    confEl.textContent = "--";
+    return;
+  }
+  labelEl.textContent = MODALITY_EMO_TITLE[emoObj.label] || emoObj.label;
+  labelEl.className = "modality-main-label";
+  confEl.textContent =
+    typeof emoObj.confidence === "number" ? `${(emoObj.confidence * 100).toFixed(1)}%` : "--";
+
+  const probs = emoObj.probabilities || {};
+  const specs = [
+    ["neu", "Neu"],
+    ["ang", "Ang"],
+    ["hap", "Hap"],
+    ["sad", "Sad"],
+  ];
+  for (const [k, shortName] of specs) {
+    const p = Math.max(0, Math.min(100, (probs[k] || 0) * 100));
+    const row = document.createElement("div");
+    row.className = "mini-prob-row";
+    const nameSpan = document.createElement("span");
+    nameSpan.className = "mini-prob-name";
+    nameSpan.textContent = shortName;
+    const track = document.createElement("div");
+    track.className = "mini-bar-track";
+    const fill = document.createElement("div");
+    fill.className = `bar-fill ${k}`;
+    fill.style.width = `${p}%`;
+    track.appendChild(fill);
+    const valSpan = document.createElement("span");
+    valSpan.className = "mini-prob-val";
+    valSpan.textContent = `${p.toFixed(0)}%`;
+    row.append(nameSpan, track, valSpan);
+    barsEl.appendChild(row);
+  }
+}
+
+function renderSpeechToText(data) {
+  if (!sttSection) return;
+  sttSection.classList.remove("hidden");
+
+  const stt = data?.speech_to_text || {};
+  const transcript = (stt.transcript ?? data?.transcript ?? "").trim();
+  const lang = stt.detected_language || null;
+  const textEmo = stt.text_emotion || null;
+  const audioOnlyEmo = stt.audio_only_emotion || null;
+  const fusedEmo = data?.emotion || null;
+  const agreement = stt.agreement || null;
+
+  if (sttTranscriptInput) {
+    sttTranscriptInput.value = transcript;
+  }
+  if (sttRefuseAudioBtn) {
+    sttRefuseAudioBtn.classList.toggle("hidden", !currentFile);
+  }
+
+  if (sttLangBadge) {
+    if (lang === "vi") {
+      sttLangBadge.textContent = "🇻🇳 Tiếng Việt";
+      sttLangBadge.className = "badge verified";
+      sttLangBadge.classList.remove("hidden");
+    } else if (lang === "en") {
+      sttLangBadge.textContent = "🇬🇧 Tiếng Anh";
+      sttLangBadge.className = "badge neutral";
+      sttLangBadge.classList.remove("hidden");
+    } else {
+      sttLangBadge.classList.add("hidden");
+    }
+  }
+
+  if (sttAgreementBadge) {
+    if (agreement === "aligned") {
+      sttAgreementBadge.textContent = "✓ Đồng thuận Giọng – Lời";
+      sttAgreementBadge.className = "badge calm";
+      sttAgreementBadge.classList.remove("hidden");
+    } else if (agreement === "prosody_dominant") {
+      sttAgreementBadge.textContent = "🎙️ Ngữ điệu chiếm ưu thế";
+      sttAgreementBadge.className = "badge warning";
+      sttAgreementBadge.classList.remove("hidden");
+    } else if (agreement === "semantics_dominant") {
+      sttAgreementBadge.textContent = "📝 Ngữ nghĩa chiếm ưu thế";
+      sttAgreementBadge.className = "badge verified";
+      sttAgreementBadge.classList.remove("hidden");
+    } else if (agreement === "divergent") {
+      sttAgreementBadge.textContent = "⚠ Lệch pha Giọng – Lời";
+      sttAgreementBadge.className = "badge danger";
+      sttAgreementBadge.classList.remove("hidden");
+    } else {
+      sttAgreementBadge.classList.add("hidden");
+    }
+  }
+
+  if (sttNoteBanner) {
+    let noteText = stt.note || "";
+    if (!transcript) {
+      noteText =
+        noteText ||
+        "Trạng thái rỗng: Không nhận diện được lời nói rõ ràng từ âm thanh (câm, quá ngắn hoặc chỉ có nhiễu).";
+      sttNoteBanner.className = "stt-note-banner empty";
+    } else if (
+      lang === "en" &&
+      (transcript.toLowerCase().includes("talking by the door") ||
+        transcript.toLowerCase().includes("sitting by the door"))
+    ) {
+      noteText = `${noteText} (Lưu ý: RAVDESS sử dụng câu tiếng Anh trung tính cố định, nên cảm xúc chủ yếu nằm ở ngữ điệu giọng nói).`;
+      sttNoteBanner.className = "stt-note-banner info";
+    } else if (agreement === "aligned") {
+      sttNoteBanner.className = "stt-note-banner ok";
+    } else {
+      sttNoteBanner.className = "stt-note-banner info";
+    }
+    sttNoteBanner.textContent = noteText;
+  }
+
+  renderModalityCard(modAudioLabel, modAudioConf, modAudioBars, audioOnlyEmo, "Chưa có Audio");
+  renderModalityCard(
+    modTextLabel,
+    modTextConf,
+    modTextBars,
+    textEmo,
+    transcript ? "Chưa nạp Text Head" : "Không có lời nói"
+  );
+  renderModalityCard(modFusedLabel, modFusedConf, modFusedBars, fusedEmo, "Chưa hợp nhất");
+}
+
+async function runTextOnlyAnalysis(rawText) {
+  const clean = (rawText || "").trim();
+  if (!clean) {
+    setMessage("Vui lòng nhập hoặc chọn nội dung văn bản cần phân tích cảm xúc.", true);
+    return;
+  }
+  if (sttNoteBanner) {
+    sttNoteBanner.textContent = "⏳ Đang phân tích cảm xúc ngữ nghĩa qua XLM-RoBERTa...";
+    sttNoteBanner.className = "stt-note-banner info";
+  }
+  if (analyzeDirectTextBtn) analyzeDirectTextBtn.disabled = true;
+  if (sttReanalyzeTextBtn) sttReanalyzeTextBtn.disabled = true;
+
+  try {
+    const base = getBaseUrl();
+    const res = await fetch(`${base}/api/v1/analyze-text`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        ...getAuthHeaders(),
+      },
+      body: JSON.stringify({ text: clean }),
+    });
+    const result = await res.json();
+    if (!res.ok) {
+      throw new Error(result.detail || `HTTP ${res.status}`);
+    }
+
+    emptyState?.classList.add("hidden");
+    resultsContent?.classList.remove("hidden");
+
+    const tEmo = result.text_emotion;
+    if (sttTranscriptInput) sttTranscriptInput.value = result.transcript || clean;
+    if (sttLangBadge) {
+      if (result.detected_language === "vi") {
+        sttLangBadge.textContent = "🇻🇳 Tiếng Việt";
+        sttLangBadge.className = "badge verified";
+        sttLangBadge.classList.remove("hidden");
+      } else if (result.detected_language === "en") {
+        sttLangBadge.textContent = "🇬🇧 Tiếng Anh";
+        sttLangBadge.className = "badge neutral";
+        sttLangBadge.classList.remove("hidden");
+      }
+    }
+
+    renderModalityCard(
+      modTextLabel,
+      modTextConf,
+      modTextBars,
+      tEmo,
+      result.reason === "text_head_unavailable" ? "Chưa nạp Text Head" : "Không có kết quả"
+    );
+
+    if (sttNoteBanner) {
+      if (tEmo) {
+        sttNoteBanner.textContent = `Kết quả phân tích thuần văn bản (${result.processing_time_ms} ms): ${MODALITY_EMO_TITLE[tEmo.label] || tEmo.label} (${(tEmo.confidence * 100).toFixed(1)}%).`;
+        sttNoteBanner.className = "stt-note-banner ok";
+      } else {
+        sttNoteBanner.textContent = "Chưa có bộ phân loại cảm xúc văn bản (text_emotion_head.pt) trên server.";
+        sttNoteBanner.className = "stt-note-banner error";
+      }
+    }
+
+    // If user ran standalone text tab without an audio result on screen, also update main emotion card
+    if (tEmo && (!currentFile || heading.textContent === "Sẵn sàng phân tích" || heading.textContent.startsWith("Phân tích Cảm xúc Văn bản"))) {
+      heading.textContent = "Phân tích Cảm xúc Văn bản (Text-Only Mode)";
+      statusBadge.classList.remove("hidden");
+      statusBadge.textContent = "TEXT SEMANTIC ONLY";
+      statusBadge.className = "badge verified";
+      updateGauge(null, "UNCALIBRATED");
+      methodText.textContent = "XLM-RoBERTa Text Emotion Head";
+
+      const emoMap = {
+        neu: { label: "Bình thường / Điềm đạm (Neutral)", icon: "😐" },
+        ang: { label: "Giận dữ / Căng thẳng (Anger)", icon: "😠" },
+        hap: { label: "Vui vẻ / Hào hứng (Happy)", icon: "😊" },
+        sad: { label: "Buồn bã / Trầm uất (Sadness)", icon: "😢" },
+      };
+      const cur = emoMap[tEmo.label] || { label: tEmo.label, icon: "📝" };
+      dominantEmotionLabel.textContent = cur.label;
+      emotionIcon.textContent = cur.icon;
+      emotionConfidenceText.textContent = `Độ tin cậy văn bản: ${(tEmo.confidence * 100).toFixed(1)}%`;
+      const probs = tEmo.probabilities || {};
+      barNeu.style.width = `${Math.min(100, (probs.neu || 0) * 100)}%`;
+      valNeu.textContent = `${((probs.neu || 0) * 100).toFixed(1)}%`;
+      barAng.style.width = `${Math.min(100, (probs.ang || 0) * 100)}%`;
+      valAng.textContent = `${((probs.ang || 0) * 100).toFixed(1)}%`;
+      barHap.style.width = `${Math.min(100, (probs.hap || 0) * 100)}%`;
+      valHap.textContent = `${((probs.hap || 0) * 100).toFixed(1)}%`;
+      barSad.style.width = `${Math.min(100, (probs.sad || 0) * 100)}%`;
+      valSad.textContent = `${((probs.sad || 0) * 100).toFixed(1)}%`;
+
+      renderModalityCard(modAudioLabel, modAudioConf, modAudioBars, null, "Không dùng Audio");
+      renderModalityCard(modFusedLabel, modFusedConf, modFusedBars, null, "Chế độ Văn bản thuần");
+      jsonResult.textContent = JSON.stringify(result, null, 2);
+    }
+
+    setMessage("Phân tích cảm xúc từ văn bản hoàn tất!");
+  } catch (err) {
+    if (sttNoteBanner) {
+      sttNoteBanner.textContent = `Lỗi phân tích văn bản: ${err.message}`;
+      sttNoteBanner.className = "stt-note-banner error";
+    }
+    setMessage(`Lỗi: ${err.message}`, true);
+  } finally {
+    if (analyzeDirectTextBtn) analyzeDirectTextBtn.disabled = false;
+    if (sttReanalyzeTextBtn) sttReanalyzeTextBtn.disabled = false;
+  }
+}
+
+sttCopyBtn?.addEventListener("click", () => {
+  const txt = sttTranscriptInput?.value || "";
+  if (!txt) return;
+  navigator.clipboard.writeText(txt).then(() => {
+    sttCopyBtn.textContent = "✓ Đã sao chép!";
+    setTimeout(() => {
+      sttCopyBtn.textContent = "📋 Sao chép lời nói";
+    }, 1800);
+  });
+});
+
+sttReanalyzeTextBtn?.addEventListener("click", () => {
+  runTextOnlyAnalysis(sttTranscriptInput?.value || "");
+});
+
+analyzeDirectTextBtn?.addEventListener("click", () => {
+  runTextOnlyAnalysis(directTextInput?.value || "");
+});
+
+sttRefuseAudioBtn?.addEventListener("click", () => {
+  const overrideTxt = (sttTranscriptInput?.value || "").trim();
+  sendAudio("/api/v1/analyze-stress", "Đã hợp nhất lại Audio với văn bản chỉnh sửa!", true, overrideTxt);
+});
+
 // Send Audio API Request
-async function sendAudio(endpoint, successMessage, render = true) {
+async function sendAudio(endpoint, successMessage, render = true, transcriptOverride = null) {
   if (!currentFile) {
     setMessage("Vui lòng chọn hoặc kéo thả tệp âm thanh trước.", true);
     return;
@@ -638,9 +941,16 @@ async function sendAudio(endpoint, successMessage, render = true) {
   if (endpoint === "/api/v1/analyze-stress" && !uid && identifyCheckbox?.checked) {
     formData.append("identify_speaker", "true");
   }
+  if (endpoint === "/api/v1/analyze-stress" && transcriptOverride !== null) {
+    formData.append("transcript_override", transcriptOverride || " ");
+  }
 
   analyzeButton.disabled = true;
   baselineButton.disabled = true;
+  if (sttNoteBanner && render) {
+    sttNoteBanner.textContent = "⏳ Đang giải mã giọng nói ra văn bản (Whisper ASR) & phân tích đa phương thức...";
+    sttNoteBanner.className = "stt-note-banner info";
+  }
   setMessage("Đang truyền và phân tích âm thanh qua SpeechBrain & Acoustic Physics (tệp dài có thể mất 15-35 giây)...");
 
   try {
@@ -741,24 +1051,26 @@ function checkMicrophoneEnvironment() {
   return isSecure;
 }
 
-tabUpload?.addEventListener("click", () => {
-  tabUpload.classList.add("active");
-  tabUpload.setAttribute("aria-selected", "true");
-  tabRecord?.classList.remove("active");
-  tabRecord?.setAttribute("aria-selected", "false");
-  uploadPanel?.classList.remove("hidden");
-  recordPanel?.classList.add("hidden");
-});
+function switchInputTab(mode) {
+  const tabs = [
+    [tabUpload, uploadPanel, "upload"],
+    [tabRecord, recordPanel, "record"],
+    [tabText, textPanel, "text"],
+  ];
+  for (const [btn, panel, name] of tabs) {
+    const active = name === mode;
+    btn?.classList.toggle("active", active);
+    btn?.setAttribute("aria-selected", active ? "true" : "false");
+    panel?.classList.toggle("hidden", !active);
+  }
+  if (mode === "record") {
+    checkMicrophoneEnvironment();
+  }
+}
 
-tabRecord?.addEventListener("click", () => {
-  tabRecord.classList.add("active");
-  tabRecord.setAttribute("aria-selected", "true");
-  tabUpload?.classList.remove("active");
-  tabUpload?.setAttribute("aria-selected", "false");
-  recordPanel?.classList.remove("hidden");
-  uploadPanel?.classList.add("hidden");
-  checkMicrophoneEnvironment();
-});
+tabUpload?.addEventListener("click", () => switchInputTab("upload"));
+tabRecord?.addEventListener("click", () => switchInputTab("record"));
+tabText?.addEventListener("click", () => switchInputTab("text"));
 
 // Recording state variables
 let isRecording = false;
@@ -1135,6 +1447,10 @@ submitBenchmarkBtn?.addEventListener("click", async () => {
 // ============================================================================
 const suiteTotalBadge = document.querySelector("#suite-total-badge");
 const suiteReloadBtn = document.querySelector("#suite-reload-btn");
+const suiteLangButtons = document.querySelectorAll(".suite-lang-btn");
+const langCountAll = document.querySelector("#lang-count-all");
+const langCountVi = document.querySelector("#lang-count-vi");
+const langCountEn = document.querySelector("#lang-count-en");
 const suiteCategorySelect = document.querySelector("#suite-category");
 const suiteLabelSelect = document.querySelector("#suite-label");
 const suiteSearchInput = document.querySelector("#suite-search");
@@ -1147,18 +1463,22 @@ const suiteRunBtnText = document.querySelector("#suite-run-btn-text");
 const suiteStopBtn = document.querySelector("#suite-stop-btn");
 const suiteSummary = document.querySelector("#suite-summary");
 const suiteProgressText = document.querySelector("#suite-progress-text");
+const suiteScopeBadge = document.querySelector("#suite-scope-badge");
 const suiteProgressBar = document.querySelector("#suite-progress-bar");
 const suiteStatDone = document.querySelector("#suite-stat-done");
 const suiteStatStress = document.querySelector("#suite-stat-stress");
 const suiteStatEmotion = document.querySelector("#suite-stat-emotion");
+const suiteStatTextEmotion = document.querySelector("#suite-stat-text-emotion");
 const suiteStatErrors = document.querySelector("#suite-stat-errors");
 const suiteStatusMsg = document.querySelector("#suite-status-msg");
 const suiteTbody = document.querySelector("#suite-tbody");
 
 let suiteAllSamples = [];
+let suiteAllCategories = [];
 let suiteFilteredSamples = [];
+let suiteActiveLang = "all"; // "all" | "vi" | "en"
 const suiteSelectedIds = new Set();
-const suiteResultsMap = new Map(); // sample_id -> { data, error, stressMatch, emoMatch }
+const suiteResultsMap = new Map(); // sample_id -> { data, error, stressMatch, emoMatch, textEmoMatch }
 let suiteIsRunning = false;
 let suiteStopRequested = false;
 
@@ -1206,6 +1526,7 @@ function updateSuiteSelectionUI() {
 function evaluateSampleMatch(sample, data) {
   const assessment = data?.assessment || {};
   const emotion = data?.emotion || {};
+  const textEmo = data?.speech_to_text?.text_emotion || null;
   const score = assessment.stress_score;
 
   let stressMatch = null;
@@ -1219,7 +1540,12 @@ function evaluateSampleMatch(sample, data) {
     emoMatch = String(emotion.label).toLowerCase() === String(sample.expected_emotion).toLowerCase();
   }
 
-  return { stressMatch, emoMatch };
+  let textEmoMatch = null;
+  if (sample.expected_emotion && textEmo?.label) {
+    textEmoMatch = String(textEmo.label).toLowerCase() === String(sample.expected_emotion).toLowerCase();
+  }
+
+  return { stressMatch, emoMatch, textEmoMatch };
 }
 
 function createBadgeEl(text, variant = "neutral") {
@@ -1232,12 +1558,14 @@ function createBadgeEl(text, variant = "neutral") {
 function updateSuiteRowResultCells(tr, sample) {
   const tdStress = tr.querySelector(".cell-stress");
   const tdEmotion = tr.querySelector(".cell-emotion");
+  const tdTextStt = tr.querySelector(".cell-text-stt");
   const tdVerdict = tr.querySelector(".cell-verdict");
   const viewBtn = tr.querySelector(".btn-view-result");
   if (!tdStress || !tdEmotion || !tdVerdict) return;
 
   tdStress.replaceChildren();
   tdEmotion.replaceChildren();
+  if (tdTextStt) tdTextStt.replaceChildren();
   tdVerdict.replaceChildren();
   tr.classList.remove("row-running", "row-pass", "row-fail");
 
@@ -1245,6 +1573,7 @@ function updateSuiteRowResultCells(tr, sample) {
   if (!entry) {
     tdStress.textContent = "--";
     tdEmotion.textContent = "--";
+    if (tdTextStt) tdTextStt.textContent = "--";
     tdVerdict.textContent = "Chưa test";
     if (viewBtn) viewBtn.disabled = true;
     return;
@@ -1254,6 +1583,7 @@ function updateSuiteRowResultCells(tr, sample) {
     tr.classList.add("row-running");
     tdStress.textContent = "Đang chạy...";
     tdEmotion.textContent = "Đang chạy...";
+    if (tdTextStt) tdTextStt.textContent = "Đang nghe...";
     tdVerdict.appendChild(createBadgeEl("⏳ Đang test", "verified"));
     if (viewBtn) viewBtn.disabled = true;
     return;
@@ -1263,6 +1593,7 @@ function updateSuiteRowResultCells(tr, sample) {
     tr.classList.add("row-fail");
     tdStress.textContent = "Lỗi";
     tdEmotion.textContent = "--";
+    if (tdTextStt) tdTextStt.textContent = "--";
     tdVerdict.appendChild(createBadgeEl(`✕ ${entry.error}`, "danger"));
     if (viewBtn) viewBtn.disabled = true;
     return;
@@ -1271,6 +1602,7 @@ function updateSuiteRowResultCells(tr, sample) {
   const data = entry.data;
   const a = data.assessment || {};
   const em = data.emotion || {};
+  const stt = data.speech_to_text || {};
   const scoreStr = typeof a.stress_score === "number" ? `${a.stress_score.toFixed(1)}` : "--";
   const stStatus = a.status || "UNKNOWN";
   const stressVariant =
@@ -1285,21 +1617,51 @@ function updateSuiteRowResultCells(tr, sample) {
     tdEmotion.textContent = "--";
   }
 
-  const verdictParts = [];
+  if (tdTextStt) {
+    const txt = (stt.transcript || data.transcript || "").trim();
+    const tEmo = stt.text_emotion;
+    const cellWrap = document.createElement("div");
+    cellWrap.className = "suite-stt-cell";
+    if (tEmo?.label) {
+      const tConf = typeof tEmo.confidence === "number" ? `${(tEmo.confidence * 100).toFixed(0)}%` : "";
+      const tName = EMO_SHORT_VN[tEmo.label] || tEmo.label;
+      cellWrap.appendChild(createBadgeEl(`📝 ${tName} ${tConf}`, "verified"));
+    }
+    if (txt) {
+      const snip = document.createElement("div");
+      snip.className = "suite-stt-snippet";
+      snip.textContent = txt.length > 42 ? `"${txt.slice(0, 42)}…"` : `"${txt}"`;
+      snip.title = txt;
+      cellWrap.appendChild(snip);
+    } else if (!tEmo?.label) {
+      cellWrap.textContent = "--";
+    }
+    tdTextStt.appendChild(cellWrap);
+  }
+
+  const verdictWrap = document.createElement("div");
+  verdictWrap.className = "verdict-pills";
+  let hasVerdict = false;
   let overallPass = true;
   if (entry.stressMatch !== null) {
-    verdictParts.push(entry.stressMatch ? "Stress ✓" : "Stress ✗");
+    hasVerdict = true;
+    verdictWrap.appendChild(
+      createBadgeEl(entry.stressMatch ? "Stress ✓" : "Stress ✗", entry.stressMatch ? "calm" : "danger")
+    );
     if (!entry.stressMatch) overallPass = false;
   }
   if (entry.emoMatch !== null) {
-    verdictParts.push(entry.emoMatch ? "Cảm xúc ✓" : "Cảm xúc ✗");
+    hasVerdict = true;
+    verdictWrap.appendChild(
+      createBadgeEl(entry.emoMatch ? "Cảm xúc ✓" : "Cảm xúc ✗", entry.emoMatch ? "calm" : "danger")
+    );
     if (!entry.emoMatch) overallPass = false;
   }
-  if (verdictParts.length === 0) {
+  if (!hasVerdict) {
     tdVerdict.appendChild(createBadgeEl("Đã chạy", "verified"));
   } else {
     tr.classList.add(overallPass ? "row-pass" : "row-fail");
-    tdVerdict.appendChild(createBadgeEl(verdictParts.join(" · "), overallPass ? "calm" : "danger"));
+    tdVerdict.appendChild(verdictWrap);
   }
 
   if (viewBtn) viewBtn.disabled = false;
@@ -1350,13 +1712,13 @@ async function runSingleSuiteSample(sample, renderImmediately = false) {
     if (!res.ok) {
       throw new Error(data.detail || `HTTP ${res.status}`);
     }
-    const { stressMatch, emoMatch } = evaluateSampleMatch(sample, data);
-    suiteResultsMap.set(sample.id, { data, stressMatch, emoMatch, error: null, running: false });
+    const { stressMatch, emoMatch, textEmoMatch } = evaluateSampleMatch(sample, data);
+    suiteResultsMap.set(sample.id, { data, stressMatch, emoMatch, textEmoMatch, error: null, running: false });
     if (existingRow) updateSuiteRowResultCells(existingRow, sample);
     if (renderImmediately) {
       renderResult(data);
     }
-    return { ok: true, stressMatch, emoMatch, data };
+    return { ok: true, stressMatch, emoMatch, textEmoMatch, data };
   } catch (err) {
     suiteResultsMap.set(sample.id, { error: err.message, running: false });
     if (existingRow) updateSuiteRowResultCells(existingRow, sample);
@@ -1371,7 +1733,7 @@ function renderSuiteTable() {
   if (suiteFilteredSamples.length === 0) {
     const tr = document.createElement("tr");
     const td = document.createElement("td");
-    td.colSpan = 8;
+    td.colSpan = 9;
     td.style.textAlign = "center";
     td.style.padding = "24px";
     td.style.color = "#64748b";
@@ -1449,15 +1811,17 @@ function renderSuiteTable() {
     const tdDur = document.createElement("td");
     tdDur.textContent = typeof sample.duration === "number" ? `${sample.duration.toFixed(1)}s` : "--";
 
-    // 5-7. Result cells
+    // 5-8. Result cells
     const tdStress = document.createElement("td");
     tdStress.className = "cell-stress";
     const tdEmotion = document.createElement("td");
     tdEmotion.className = "cell-emotion";
+    const tdTextStt = document.createElement("td");
+    tdTextStt.className = "cell-text-stt";
     const tdVerdict = document.createElement("td");
     tdVerdict.className = "cell-verdict";
 
-    // 8. Row actions
+    // 9. Row actions
     const tdActions = document.createElement("td");
     const actWrap = document.createElement("div");
     actWrap.className = "suite-row-actions";
@@ -1485,7 +1849,7 @@ function renderSuiteTable() {
     btnView.type = "button";
     btnView.className = "suite-action-btn btn-view-result";
     btnView.textContent = "🔍 Xem";
-    btnView.title = "Xem chi tiết Gauge, Cảm xúc, XAI & Âm học";
+    btnView.title = "Xem chi tiết Gauge, Cảm xúc, Lời nói, XAI & Âm học";
     btnView.disabled = true;
     btnView.addEventListener("click", () => {
       const entry = suiteResultsMap.get(sample.id);
@@ -1498,7 +1862,7 @@ function renderSuiteTable() {
     actWrap.append(btnPlay, btnRunOne, btnView);
     tdActions.appendChild(actWrap);
 
-    tr.append(tdCheck, tdName, tdGt, tdDur, tdStress, tdEmotion, tdVerdict, tdActions);
+    tr.append(tdCheck, tdName, tdGt, tdDur, tdStress, tdEmotion, tdTextStt, tdVerdict, tdActions);
     updateSuiteRowResultCells(tr, sample);
     fragment.appendChild(tr);
   }
@@ -1507,12 +1871,55 @@ function renderSuiteTable() {
   updateSuiteSelectionUI();
 }
 
+function rebuildSuiteCategoryOptions() {
+  if (!suiteCategorySelect) return;
+  const prevCat = suiteCategorySelect.value;
+  suiteCategorySelect.replaceChildren();
+
+  const matchingSamples =
+    suiteActiveLang === "all"
+      ? suiteAllSamples
+      : suiteAllSamples.filter((s) => (s.language || "").toLowerCase() === suiteActiveLang);
+
+  const optAll = document.createElement("option");
+  optAll.value = "all";
+  if (suiteActiveLang === "vi") {
+    optAll.textContent = `Tất cả nguồn Tiếng Việt (${matchingSamples.length})`;
+  } else if (suiteActiveLang === "en") {
+    optAll.textContent = `Tất cả nguồn Tiếng Anh (${matchingSamples.length})`;
+  } else {
+    optAll.textContent = `Tất cả nguồn dữ liệu (${matchingSamples.length})`;
+  }
+  suiteCategorySelect.appendChild(optAll);
+
+  const visibleCats = suiteAllCategories.filter((c) => {
+    if (suiteActiveLang === "all") return true;
+    return (c.language || "").toLowerCase() === suiteActiveLang;
+  });
+
+  for (const c of visibleCats) {
+    const opt = document.createElement("option");
+    opt.value = c.id;
+    opt.textContent = `${c.label} (${c.count})`;
+    suiteCategorySelect.appendChild(opt);
+  }
+
+  if ([...suiteCategorySelect.options].some((o) => o.value === prevCat)) {
+    suiteCategorySelect.value = prevCat;
+  } else {
+    suiteCategorySelect.value = "all";
+  }
+}
+
 function applySuiteFilters() {
   const cat = suiteCategorySelect?.value || "all";
   const lbl = (suiteLabelSelect?.value || "all").toLowerCase();
   const q = (suiteSearchInput?.value || "").trim().toLowerCase();
 
   suiteFilteredSamples = suiteAllSamples.filter((s) => {
+    if (suiteActiveLang !== "all" && (s.language || "").toLowerCase() !== suiteActiveLang) {
+      return false;
+    }
     if (cat !== "all" && s.category !== cat) return false;
     if (lbl !== "all") {
       if (lbl === "normal" || lbl === "stress") {
@@ -1528,8 +1935,14 @@ function applySuiteFilters() {
     return true;
   });
 
+  const langTag =
+    suiteActiveLang === "vi"
+      ? " [Chỉ Tiếng Việt]"
+      : suiteActiveLang === "en"
+        ? " [Chỉ Tiếng Anh]"
+        : "";
   setSuiteStatus(
-    `Đang hiển thị ${suiteFilteredSamples.length} / ${suiteAllSamples.length} mẫu thử. Tích chọn các mẫu muốn test rồi nhấn "Chạy Test".`
+    `Đang hiển thị ${suiteFilteredSamples.length} / ${suiteAllSamples.length} mẫu thử${langTag}. Tích chọn các mẫu muốn test rồi nhấn "Chạy Test".`
   );
   renderSuiteTable();
 }
@@ -1548,31 +1961,21 @@ async function loadAllSuiteSamples() {
     }
 
     suiteAllSamples = Array.isArray(data.samples) ? data.samples : [];
-    const categories = Array.isArray(data.categories) ? data.categories : [];
+    suiteAllCategories = Array.isArray(data.categories) ? data.categories : [];
+
+    // Compute VI / EN counts
+    const viCount = suiteAllSamples.filter((s) => (s.language || "").toLowerCase() === "vi").length;
+    const enCount = suiteAllSamples.filter((s) => (s.language || "").toLowerCase() === "en").length;
+    if (langCountAll) langCountAll.textContent = String(suiteAllSamples.length);
+    if (langCountVi) langCountVi.textContent = String(viCount);
+    if (langCountEn) langCountEn.textContent = String(enCount);
 
     if (suiteTotalBadge) {
       suiteTotalBadge.textContent = `${suiteAllSamples.length} mẫu thử`;
       suiteTotalBadge.className = "badge verified";
     }
 
-    if (suiteCategorySelect) {
-      const prevCat = suiteCategorySelect.value;
-      suiteCategorySelect.replaceChildren();
-      const optAll = document.createElement("option");
-      optAll.value = "all";
-      optAll.textContent = `Tất cả nguồn dữ liệu (${suiteAllSamples.length})`;
-      suiteCategorySelect.appendChild(optAll);
-      for (const c of categories) {
-        const opt = document.createElement("option");
-        opt.value = c.id;
-        opt.textContent = `${c.label} (${c.count})`;
-        suiteCategorySelect.appendChild(opt);
-      }
-      if ([...suiteCategorySelect.options].some((o) => o.value === prevCat)) {
-        suiteCategorySelect.value = prevCat;
-      }
-    }
-
+    rebuildSuiteCategoryOptions();
     applySuiteFilters();
   } catch (err) {
     if (suiteTotalBadge) {
@@ -1582,6 +1985,24 @@ async function loadAllSuiteSamples() {
     setSuiteStatus(`Không thể tải danh sách mẫu thử: ${err.message}`, true);
   }
 }
+
+// Language switcher tabs (All / VI only / EN only)
+suiteLangButtons.forEach((btn) => {
+  btn.addEventListener("click", () => {
+    const nextLang = btn.getAttribute("data-lang") || "all";
+    if (nextLang === suiteActiveLang) return;
+    suiteActiveLang = nextLang;
+    suiteLangButtons.forEach((b) => {
+      const active = b === btn;
+      b.classList.toggle("active", active);
+      b.setAttribute("aria-selected", active ? "true" : "false");
+    });
+    // Clear selection when switching dataset language so user tests one dataset cleanly at a time
+    suiteSelectedIds.clear();
+    rebuildSuiteCategoryOptions();
+    applySuiteFilters();
+  });
+});
 
 // Selection & Filter events
 suiteCategorySelect?.addEventListener("change", applySuiteFilters);
@@ -1633,6 +2054,18 @@ suiteRunBtn?.addEventListener("click", async () => {
   const queue = suiteAllSamples.filter((s) => suiteSelectedIds.has(s.id));
   if (queue.length === 0) return;
 
+  if (suiteScopeBadge) {
+    const langs = new Set(queue.map((s) => (s.language || "").toLowerCase()).filter(Boolean));
+    if (langs.size === 1 && langs.has("vi")) {
+      suiteScopeBadge.textContent = "🇻🇳 Chỉ Tiếng Việt (VI)";
+    } else if (langs.size === 1 && langs.has("en")) {
+      suiteScopeBadge.textContent = "🇬🇧 Chỉ Tiếng Anh (EN)";
+    } else {
+      suiteScopeBadge.textContent = "🌐 Song ngữ (VI + EN)";
+    }
+    suiteScopeBadge.classList.remove("hidden");
+  }
+
   suiteIsRunning = true;
   suiteStopRequested = false;
   updateSuiteSelectionUI();
@@ -1645,6 +2078,8 @@ suiteRunBtn?.addEventListener("click", async () => {
   let stressTotal = 0;
   let emoCorrect = 0;
   let emoTotal = 0;
+  let textEmoCorrect = 0;
+  let textEmoTotal = 0;
   let errors = 0;
 
   const updateSummaryStats = () => {
@@ -1658,6 +2093,12 @@ suiteRunBtn?.addEventListener("click", async () => {
     if (suiteStatEmotion) {
       suiteStatEmotion.textContent =
         emoTotal > 0 ? `${emoCorrect}/${emoTotal} (${((emoCorrect / emoTotal) * 100).toFixed(1)}%)` : "--";
+    }
+    if (suiteStatTextEmotion) {
+      suiteStatTextEmotion.textContent =
+        textEmoTotal > 0
+          ? `${textEmoCorrect}/${textEmoTotal} (${((textEmoCorrect / textEmoTotal) * 100).toFixed(1)}%)`
+          : "--";
     }
     if (suiteStatErrors) suiteStatErrors.textContent = String(errors);
   };
@@ -1681,6 +2122,10 @@ suiteRunBtn?.addEventListener("click", async () => {
       if (outcome.emoMatch !== null) {
         emoTotal += 1;
         if (outcome.emoMatch) emoCorrect += 1;
+      }
+      if (outcome.textEmoMatch !== null) {
+        textEmoTotal += 1;
+        if (outcome.textEmoMatch) textEmoCorrect += 1;
       }
     }
     updateSummaryStats();

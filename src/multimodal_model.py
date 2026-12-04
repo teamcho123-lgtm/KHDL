@@ -338,15 +338,19 @@ class MultimodalEmotionStressModel:
         )
 
         self.tokenizer = None
-        if enable_asr:
-            for local_only in (True, False):
-                try:
-                    self.tokenizer = AutoTokenizer.from_pretrained(
-                        self.text_hub, cache_dir=cache_dir, local_files_only=local_only
-                    )
-                    break
-                except Exception:
-                    continue
+        tokenizer_modes = (True, False) if enable_asr else (True,)
+        for local_only in tokenizer_modes:
+            try:
+                self.tokenizer = AutoTokenizer.from_pretrained(
+                    self.text_hub, cache_dir=cache_dir, local_files_only=local_only
+                )
+                break
+            except Exception:
+                continue
+
+        self._text_head_path = os.path.join(self.checkpoint_dir, "text_emotion_head.pt")
+        self.text_head: Optional[Dict[str, Any]] = None
+        self._load_text_head_if_available()
 
         self.asr_processor = None
         self.asr_model = None
@@ -389,6 +393,34 @@ class MultimodalEmotionStressModel:
                     else:
                         break
 
+    def _load_text_head_if_available(self) -> None:
+        if self.text_head is not None or not os.path.isfile(self._text_head_path):
+            return
+        try:
+            hp = torch.load(self._text_head_path, map_location=self.device, weights_only=False)
+            w = hp.get("weight")
+            b = hp.get("bias")
+            if isinstance(w, torch.Tensor) and isinstance(b, torch.Tensor):
+                self.text_head = {
+                    "weight": w.to(self.device, dtype=torch.float32),
+                    "bias": b.to(self.device, dtype=torch.float32),
+                    "feature_space": str(hp.get("feature_space", "text_vec_768")),
+                    "temperature": max(0.25, float(hp.get("temperature", 1.0))),
+                    "labels": list(hp.get("emotion_labels", self.emotion_labels)),
+                }
+        except Exception:
+            self.text_head = None
+
+    @staticmethod
+    def _infer_text_language(text: str) -> Optional[str]:
+        if not text or not text.strip():
+            return None
+        vi_chars = set("àáảãạăắằẳẵặâấầẩẫậèéẻẽẹêếềểễệìíỉĩịòóỏõọôốồổỗộơớờởỡợùúủũụưứừửữựỳýỷỹỵđ")
+        low = text.lower()
+        if any(ch in vi_chars for ch in low):
+            return "vi"
+        return "en"
+
     def _chunk_waveform(self, wav: torch.Tensor, sample_rate: int) -> List[torch.Tensor]:
         max_chunk = int(sample_rate * 30)
         min_tail = int(sample_rate * 1)
@@ -402,18 +434,22 @@ class MultimodalEmotionStressModel:
         return chunks
 
     @torch.inference_mode()
-    def _decode_asr_from_encoder(self, asr_last_hidden: torch.Tensor) -> str:
-        """Decode VI/EN constrained transcript from precomputed Whisper encoder hidden states."""
+    def _decode_asr_from_encoder_with_lang(
+        self, asr_last_hidden: torch.Tensor
+    ) -> Tuple[str, Optional[str]]:
+        """Decode VI/EN constrained transcript and detected language code ('vi'/'en')."""
         if self.asr_model is None or self.asr_processor is None:
-            return ""
+            return "", None
         enc_out = BaseModelOutput(last_hidden_state=asr_last_hidden)
         whisper_lang = None
+        lang_code: Optional[str] = None
         if self._vi_token_id is not None and self._en_token_id is not None:
             sot_id = self.asr_model.config.decoder_start_token_id
             dec_in = torch.full((1, 1), sot_id, dtype=torch.long, device=self.device)
             logits0 = self.asr_model(encoder_outputs=enc_out, decoder_input_ids=dec_in).logits[:, 0, :]
             is_vi = bool((logits0[0, self._vi_token_id] >= logits0[0, self._en_token_id]).item())
             whisper_lang = "vietnamese" if is_vi else "english"
+            lang_code = "vi" if is_vi else "en"
 
         gen_kwargs = {
             "encoder_outputs": enc_out,
@@ -428,21 +464,106 @@ class MultimodalEmotionStressModel:
 
         gen_ids = self.asr_model.generate(**gen_kwargs)
         txt = self.asr_processor.batch_decode(gen_ids, skip_special_tokens=True)[0]
-        return " ".join(str(txt).strip().split())
+        clean_txt = " ".join(str(txt).strip().split())
+        if not clean_txt:
+            return "", None
+        return clean_txt, (lang_code or self._infer_text_language(clean_txt))
 
     @torch.inference_mode()
-    def _transcribe_chunks(self, chunks: List[torch.Tensor]) -> str:
+    def _decode_asr_from_encoder(self, asr_last_hidden: torch.Tensor) -> str:
+        """Decode VI/EN constrained transcript from precomputed Whisper encoder hidden states."""
+        txt, _ = self._decode_asr_from_encoder_with_lang(asr_last_hidden)
+        return txt
+
+    @torch.inference_mode()
+    def _transcribe_chunks_with_lang(
+        self, chunks: List[torch.Tensor]
+    ) -> Tuple[str, Optional[str]]:
         if self.asr_model is None or self.asr_processor is None:
-            return ""
+            return "", None
         texts = []
+        detected_lang: Optional[str] = None
         for chunk in chunks[:2]:
             arr = chunk.detach().cpu().numpy()[:WHISPER_CHUNK_SAMPLES]
             feats = self.asr_processor(arr, sampling_rate=16000, return_tensors="pt").input_features.to(self.device)
             asr_out = self.asr_model.model.encoder(feats, return_dict=True)
-            txt = self._decode_asr_from_encoder(asr_out.last_hidden_state)
+            txt, lang_code = self._decode_asr_from_encoder_with_lang(asr_out.last_hidden_state)
             if txt:
                 texts.append(txt)
-        return " ".join(texts).strip()
+                if detected_lang is None and lang_code is not None:
+                    detected_lang = lang_code
+        full_txt = " ".join(texts).strip()
+        return full_txt, (detected_lang if full_txt else None)
+
+    @torch.inference_mode()
+    def _transcribe_chunks(self, chunks: List[torch.Tensor]) -> str:
+        txt, _ = self._transcribe_chunks_with_lang(chunks)
+        return txt
+
+    @torch.inference_mode()
+    def _score_text_vec(self, text_vec: torch.Tensor) -> Optional[Dict[str, Any]]:
+        """Score a precomputed XLM-RoBERTa text embedding via the calibrated Text Emotion Head."""
+        self._load_text_head_if_available()
+        if self.text_head is None:
+            return None
+        feat = (
+            self.net.fusion.text_proj(text_vec)
+            if self.text_head["feature_space"] == "text_proj_256"
+            else text_vec
+        )
+        logits = (
+            torch.matmul(feat, self.text_head["weight"].t()) + self.text_head["bias"]
+        ) / self.text_head["temperature"]
+        probs = torch.softmax(logits.float(), dim=-1)[0].cpu().numpy()
+        labels = self.text_head["labels"]
+        idx = int(np.argmax(probs))
+        emo_label = labels[idx]
+        standard_map = {"neu": "neutral", "ang": "angry", "hap": "happy", "sad": "sad"}
+        return {
+            "label": emo_label,
+            "standard_label": standard_map.get(emo_label, emo_label),
+            "confidence": round(float(probs[idx]), 4),
+            "probabilities": {name: round(float(p), 4) for name, p in zip(labels, probs)},
+            "model": "xlmr_text_emotion_head",
+        }
+
+    @torch.inference_mode()
+    def predict_text_only(self, text: str) -> Dict[str, Any]:
+        """Predict 4-class emotion purely from spoken/typed text using fine-tuned XLM-RoBERTa."""
+        clean_text = " ".join(str(text or "").strip().split())
+        if not clean_text:
+            return {
+                "transcript": "",
+                "detected_language": None,
+                "text_emotion": None,
+                "reason": "empty_transcript",
+            }
+        self._load_text_head_if_available()
+        detected_lang = self._infer_text_language(clean_text)
+        if self.tokenizer is None or self.text_head is None:
+            return {
+                "transcript": clean_text,
+                "detected_language": detected_lang,
+                "text_emotion": None,
+                "reason": "text_head_unavailable",
+            }
+        tok = self.tokenizer(
+            [clean_text],
+            padding=True,
+            truncation=True,
+            max_length=96,
+            return_tensors="pt",
+        )
+        text_vec = self.net.encode_text(
+            tok["input_ids"].to(self.device),
+            tok["attention_mask"].to(self.device),
+        )
+        return {
+            "transcript": clean_text,
+            "detected_language": detected_lang,
+            "text_emotion": self._score_text_vec(text_vec),
+            "reason": None,
+        }
 
     @staticmethod
     def _apply_calibration(
@@ -513,6 +634,7 @@ class MultimodalEmotionStressModel:
         pooled_list = []
         weights = []
         live_texts: List[str] = []
+        detected_lang: Optional[str] = None
 
         for c_idx, chunk in enumerate(chunks):
             arr = chunk.numpy()
@@ -532,9 +654,11 @@ class MultimodalEmotionStressModel:
                 asr_out = self.asr_model.model.encoder(
                     feats, output_hidden_states=(self.shared_whisper_prefix > 0), return_dict=True
                 )
-                txt = self._decode_asr_from_encoder(asr_out.last_hidden_state)
+                txt, chunk_lang = self._decode_asr_from_encoder_with_lang(asr_out.last_hidden_state)
                 if txt:
                     live_texts.append(txt)
+                    if detected_lang is None and chunk_lang is not None:
+                        detected_lang = chunk_lang
                 if self.shared_whisper_prefix > 0 and asr_out.hidden_states is not None:
                     pooled = self.net.encode_audio_from_prefix(
                         asr_out.hidden_states, self.shared_whisper_prefix, rel_len
@@ -555,11 +679,17 @@ class MultimodalEmotionStressModel:
             audio_vec = (torch.stack(pooled_list, dim=0) * w_t).sum(dim=0)
 
         # 2. Text tower via Whisper ASR + fine-tuned XLM-RoBERTa
-        transcript = (
-            transcript_override.strip()
-            if transcript_override is not None
-            else (" ".join(live_texts).strip() if need_live_asr else self._transcribe_chunks(chunks))
-        )
+        if transcript_override is not None:
+            transcript = " ".join(transcript_override.strip().split())
+            detected_lang = self._infer_text_language(transcript) if transcript else None
+        elif need_live_asr:
+            transcript = " ".join(live_texts).strip()
+            if not transcript:
+                detected_lang = None
+        else:
+            transcript, detected_lang = self._transcribe_chunks_with_lang(chunks)
+
+        text_emotion: Optional[Dict[str, Any]] = None
         if transcript and self.tokenizer is not None:
             tok = self.tokenizer(
                 [transcript],
@@ -573,6 +703,7 @@ class MultimodalEmotionStressModel:
                 tok["attention_mask"].to(self.device),
             )
             has_text = torch.ones((1, 1), dtype=torch.float32, device=self.device)
+            text_emotion = self._score_text_vec(text_vec)
         else:
             text_vec = torch.zeros((1, self.net.text_hidden), dtype=torch.float32, device=self.device)
             has_text = torch.zeros((1, 1), dtype=torch.float32, device=self.device)
@@ -588,7 +719,7 @@ class MultimodalEmotionStressModel:
         aux_norm = (aux_raw - self.aux_mean) / self.aux_std
         aux_t = torch.from_numpy(aux_norm).unsqueeze(0).to(self.device)
 
-        # 4. Gated Multimodal Fusion -> Dual heads + Post-hoc Calibration
+        # 4. Gated Multimodal Fusion -> Dual heads + Post-hoc Calibration (unchanged fused path)
         shared = self.net.fusion(audio_vec, text_vec, aux_t, has_text)
         emo_logits_np = self.net.emotion_head(shared)[0].float().cpu().numpy()
         stress_logits_np = self.net.stress_head(shared)[0].float().cpu().numpy()
@@ -597,13 +728,41 @@ class MultimodalEmotionStressModel:
             emo_logits_np, stress_logits_np, self.stress_index, self.calibration
         )
 
+        # 5. Audio-only branch (valid trained path: text_dropout=0.25 -> has_text=0)
+        if float(has_text.item()) > 0.5:
+            zero_text = torch.zeros_like(text_vec)
+            zero_has_text = torch.zeros((1, 1), dtype=torch.float32, device=self.device)
+            shared_ao = self.net.fusion(audio_vec, zero_text, aux_t, zero_has_text)
+            ao_emo_logits = self.net.emotion_head(shared_ao)[0].float().cpu().numpy()
+            ao_st_logits = self.net.stress_head(shared_ao)[0].float().cpu().numpy()
+            ao_emo_probs, _ = self._apply_calibration(
+                ao_emo_logits, ao_st_logits, self.stress_index, self.calibration
+            )
+        else:
+            ao_emo_probs = emo_probs
+
+        standard_map = {"neu": "neutral", "ang": "angry", "hap": "happy", "sad": "sad"}
+        ao_idx = int(np.argmax(ao_emo_probs))
+        ao_label = self.emotion_labels[ao_idx]
+        audio_only_emotion = {
+            "label": ao_label,
+            "standard_label": standard_map.get(ao_label, ao_label),
+            "confidence": round(float(ao_emo_probs[ao_idx]), 4),
+            "probabilities": {
+                name: round(float(p), 4) for name, p in zip(self.emotion_labels, ao_emo_probs)
+            },
+            "model": f"{self.model_name}_audio_only",
+        }
+
         emo_idx = int(np.argmax(emo_probs))
         stress_pred_idx = int(np.argmax(stress_probs))
         emo_label = self.emotion_labels[emo_idx]
-        standard_map = {"neu": "neutral", "ang": "angry", "hap": "happy", "sad": "sad"}
 
         return {
             "transcript": transcript,
+            "detected_language": detected_lang if transcript else None,
+            "text_emotion": text_emotion,
+            "audio_only_emotion": audio_only_emotion,
             "raw_emo_logits": emo_logits_np.tolist(),
             "raw_stress_logits": stress_logits_np.tolist(),
             "emotion": {

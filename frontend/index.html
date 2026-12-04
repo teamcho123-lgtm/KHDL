@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Phân tích Cảm xúc & Ước lượng Căng thẳng Giọng nói (Arousal Proxy)</title>
-    <link rel="stylesheet" href="style.css?v=2.6" />
+    <link rel="stylesheet" href="style.css?v=2.8" />
   </head>
   <body>
     <main class="shell">
@@ -37,10 +37,13 @@
           <!-- CHỌN PHƯƠNG THỨC ĐẦU VÀO -->
           <div class="input-tabs" role="tablist">
             <button id="tab-upload" type="button" class="tab-btn active" role="tab" aria-selected="true">
-              📁 Tải Tệp Lên
+              📁 Tải Tệp
             </button>
             <button id="tab-record" type="button" class="tab-btn" role="tab" aria-selected="false">
-              🎙️ Thu Âm Trực Tiếp
+              🎙️ Thu Âm
+            </button>
+            <button id="tab-text" type="button" class="tab-btn" role="tab" aria-selected="false">
+              ✍️ Văn Bản
             </button>
           </div>
 
@@ -92,6 +95,23 @@
             </div>
           </div>
 
+          <!-- PHẦN 3: NHẬP VĂN BẢN TRỰC TIẾP -->
+          <div id="text-panel" class="tab-panel hidden">
+            <div class="field">
+              <label for="direct-text-input">Nhập câu nói Tiếng Việt hoặc Tiếng Anh</label>
+              <textarea
+                id="direct-text-input"
+                rows="3"
+                maxlength="500"
+                placeholder="Ví dụ: Vậy mà anh cũng đủ can đảm nói câu đó à!"
+              ></textarea>
+              <button id="analyze-direct-text-btn" type="button" class="primary direct-text-btn">
+                <span>📝</span> Nhận diện Cảm xúc từ Văn bản
+              </button>
+              <p class="hint">Phân tích cảm xúc thuần ngữ nghĩa (XLM-RoBERTa Text Head, tối đa 500 ký tự).</p>
+            </div>
+          </div>
+
           <!-- AUDIO PLAYER TRỰC TIẾP -->
           <div id="player-container" class="player-container hidden">
             <label>Phát nghe lại âm thanh</label>
@@ -119,13 +139,13 @@
             <label for="user-id">Mã người dùng (User ID) <span class="optional">(Tùy chọn)</span></label>
             <input id="user-id" type="text" maxlength="64" placeholder="Ví dụ: driver_actor_01" autocomplete="off" />
             <p class="hint">Nhập User ID để xác minh người nói (ECAPA-TDNN) và chuẩn hóa Z-score theo baseline cá nhân.</p>
-            <label style="display:flex;align-items:center;gap:8px;margin-top:8px;font-weight:500;font-size:0.8rem;">
+            <label class="checkbox-row">
               <input id="overwrite-baseline" type="checkbox" />
-              Cho phép ghi đè khi đăng ký lại Baseline
+              <span>Cho phép ghi đè khi đăng ký lại Baseline</span>
             </label>
-            <label style="display:flex;align-items:center;gap:8px;margin-top:6px;font-weight:500;font-size:0.8rem;">
+            <label class="checkbox-row">
               <input id="identify-speaker" type="checkbox" />
-              Tự động khớp người nói nếu để trống User ID (Ngưỡng Cosine &ge; 0.70)
+              <span>Tự động khớp người nói nếu để trống User ID (Ngưỡng Cosine &ge; 0.70)</span>
             </label>
           </div>
 
@@ -139,8 +159,8 @@
             </button>
           </div>
           <p id="message" class="message" role="status" aria-live="polite"></p>
-          <div style="margin-top:8px;">
-            <button id="delete-baseline-button" class="secondary" type="button" style="width:100%;min-height:36px;font-size:0.8rem;">
+          <div class="delete-baseline-wrap">
+            <button id="delete-baseline-button" class="secondary delete-baseline-btn" type="button">
               🗑️ Xóa Baseline của User ID này
             </button>
           </div>
@@ -281,6 +301,77 @@
               </div>
             </div>
 
+            <!-- THẺ NHẬN DIỆN LỜI NÓI (SPEECH-TO-TEXT) & ĐỐI CHIẾU CẢM XÚC NGỮ NGHĨA -->
+            <div id="stt-section" class="stt-section">
+              <div class="stt-header">
+                <div>
+                  <span class="card-caption stt-caption">SPEECH-TO-TEXT (WHISPER ASR) &bull; SEMANTIC EMOTION (XLM-ROBERTA)</span>
+                  <h3>🗣️ Nhận diện Lời nói &amp; Cảm xúc qua Câu chữ</h3>
+                </div>
+                <div class="stt-badges">
+                  <span id="stt-lang-badge" class="badge neutral hidden">Ngôn ngữ: --</span>
+                  <span id="stt-agreement-badge" class="badge neutral hidden">Chưa đối chiếu</span>
+                </div>
+              </div>
+
+              <div class="stt-transcript-box">
+                <label for="stt-transcript-input" class="stt-box-label">
+                  Văn bản lời nói nhận diện (có thể chỉnh sửa nếu muốn thử lại):
+                </label>
+                <textarea
+                  id="stt-transcript-input"
+                  rows="2"
+                  maxlength="500"
+                  placeholder="Chưa có văn bản nhận diện..."
+                ></textarea>
+                <div class="stt-transcript-actions">
+                  <button type="button" id="stt-copy-btn" class="mini-btn">📋 Sao chép lời nói</button>
+                  <button type="button" id="stt-reanalyze-text-btn" class="mini-btn stt-primary-mini">
+                    📝 Phân tích cảm xúc từ văn bản này
+                  </button>
+                  <button type="button" id="stt-refuse-audio-btn" class="mini-btn hidden">
+                    🔄 Hợp nhất lại Audio + Văn bản
+                  </button>
+                </div>
+              </div>
+
+              <div id="stt-note-banner" class="stt-note-banner">
+                Chưa có dữ liệu lời nói để đối chiếu.
+              </div>
+
+              <div id="modality-compare-grid" class="modality-compare-grid">
+                <!-- Cột 1: Giọng điệu (Audio-Only) -->
+                <div class="modality-card" id="mod-card-audio">
+                  <div class="modality-card-head">
+                    <span class="modality-tag">🎙️ Giọng điệu (Audio-Only)</span>
+                    <span id="mod-audio-conf" class="modality-conf">--</span>
+                  </div>
+                  <div id="mod-audio-label" class="modality-main-label">--</div>
+                  <div id="mod-audio-bars" class="mini-prob-list"></div>
+                </div>
+
+                <!-- Cột 2: Lời nói (Text-Only) -->
+                <div class="modality-card modality-card-text" id="mod-card-text">
+                  <div class="modality-card-head">
+                    <span class="modality-tag">📝 Lời nói (Text-Only)</span>
+                    <span id="mod-text-conf" class="modality-conf">--</span>
+                  </div>
+                  <div id="mod-text-label" class="modality-main-label">--</div>
+                  <div id="mod-text-bars" class="mini-prob-list"></div>
+                </div>
+
+                <!-- Cột 3: Hợp nhất (Multimodal) -->
+                <div class="modality-card modality-card-fused" id="mod-card-fused">
+                  <div class="modality-card-head">
+                    <span class="modality-tag">🔗 Hợp nhất (Multimodal)</span>
+                    <span id="mod-fused-conf" class="modality-conf">--</span>
+                  </div>
+                  <div id="mod-fused-label" class="modality-main-label">--</div>
+                  <div id="mod-fused-bars" class="mini-prob-list"></div>
+                </div>
+              </div>
+            </div>
+
             <!-- BẢNG GIẢI THÍCH SINH LÝ HỌC (XAI EXPLANATIONS) -->
             <div id="xai-section" class="xai-section hidden">
               <h3>🔍 Ghi chú Phân tích &amp; Giải thích Âm học (XAI)</h3>
@@ -387,6 +478,25 @@
           </div>
         </div>
 
+        <!-- BỘ LỌC NGÔN NGỮ NHANH (TEST TỪNG BỘ DỮ LIỆU) -->
+        <div class="suite-lang-bar" role="tablist" aria-label="Chọn bộ dữ liệu theo ngôn ngữ">
+          <button type="button" class="suite-lang-btn active" data-lang="all" role="tab" aria-selected="true">
+            <span class="lang-flag">🌐</span>
+            <span>Tất cả dữ liệu</span>
+            <span id="lang-count-all" class="lang-count">0</span>
+          </button>
+          <button type="button" class="suite-lang-btn" data-lang="vi" role="tab" aria-selected="false">
+            <span class="lang-flag">🇻🇳</span>
+            <span>Chỉ Tiếng Việt (VI)</span>
+            <span id="lang-count-vi" class="lang-count">0</span>
+          </button>
+          <button type="button" class="suite-lang-btn" data-lang="en" role="tab" aria-selected="false">
+            <span class="lang-flag">🇬🇧</span>
+            <span>Chỉ Tiếng Anh (EN)</span>
+            <span id="lang-count-en" class="lang-count">0</span>
+          </button>
+        </div>
+
         <div class="suite-filters">
           <div class="suite-filter-group">
             <label for="suite-category">Nguồn dữ liệu</label>
@@ -433,25 +543,32 @@
         <!-- THANH TIẾN ĐỘ & TỔNG KẾT ĐỘ CHÍNH XÁC -->
         <div id="suite-summary" class="suite-summary hidden">
           <div class="suite-progress-row">
-            <span id="suite-progress-text">Sẵn sàng kiểm thử...</span>
+            <div class="suite-progress-head">
+              <span id="suite-progress-text">Sẵn sàng kiểm thử...</span>
+              <span id="suite-scope-badge" class="badge verified hidden"></span>
+            </div>
             <div class="suite-progress-track">
               <div id="suite-progress-bar" class="suite-progress-bar" style="width: 0%"></div>
             </div>
           </div>
-          <div class="suite-metrics-grid">
+          <div class="suite-metrics-grid suite-metrics-5">
             <div class="suite-metric-box">
               <span class="suite-metric-label">Tiến độ</span>
               <strong id="suite-stat-done">0 / 0</strong>
             </div>
-            <div class="suite-metric-box">
+            <div class="suite-metric-box metric-stress">
               <span class="suite-metric-label">Độ chính xác Stress</span>
               <strong id="suite-stat-stress">--</strong>
             </div>
-            <div class="suite-metric-box">
-              <span class="suite-metric-label">Độ chính xác Cảm xúc</span>
+            <div class="suite-metric-box metric-emotion">
+              <span class="suite-metric-label">Cảm xúc Hợp nhất</span>
               <strong id="suite-stat-emotion">--</strong>
             </div>
-            <div class="suite-metric-box">
+            <div class="suite-metric-box metric-text-emo">
+              <span class="suite-metric-label">Cảm xúc Lời nói (Text)</span>
+              <strong id="suite-stat-text-emotion">--</strong>
+            </div>
+            <div class="suite-metric-box metric-errors">
               <span class="suite-metric-label">Lỗi / Bỏ qua</span>
               <strong id="suite-stat-errors">0</strong>
             </div>
@@ -469,7 +586,8 @@
                 <th>Nhãn gốc</th>
                 <th>Thời lượng</th>
                 <th>Dự đoán Stress</th>
-                <th>Dự đoán Cảm xúc</th>
+                <th>Cảm xúc Hợp nhất</th>
+                <th>Lời nói (ASR) &amp; Text</th>
                 <th>Đối chiếu</th>
                 <th>Thao tác</th>
               </tr>
@@ -484,6 +602,6 @@
       </footer>
     </main>
 
-    <script src="app.js?v=2.6" defer></script>
+    <script src="app.js?v=2.8" defer></script>
   </body>
 </html>

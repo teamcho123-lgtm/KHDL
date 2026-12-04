@@ -22,6 +22,7 @@ from fastapi import Depends, FastAPI, File, Form, Header, HTTPException, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
+from pydantic import BaseModel, Field
 from starlette.concurrency import run_in_threadpool
 
 from src.acoustic_extractor import AcousticExtractor
@@ -321,14 +322,42 @@ def delete_baseline_profile(user_id: str):
         raise HTTPException(status_code=400, detail=str(exc)) from exc
 
 
+class AnalyzeTextRequest(BaseModel):
+    text: str = Field(..., min_length=1, max_length=500)
+
+
+@app.post("/api/v1/analyze-text", dependencies=[Depends(verify_api_access)])
+async def analyze_text_emotion(payload: AnalyzeTextRequest):
+    """Analyze 4-class emotion purely from a spoken/edited transcript string."""
+    if pipeline is None:
+        raise HTTPException(status_code=503, detail="Pipeline not initialized")
+    try:
+        return await _run_bounded_inference(pipeline.analyze_text, text=payload.text)
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
+    except HTTPException:
+        raise
+    except Exception as exc:
+        logger.exception("Text emotion analysis failed")
+        raise HTTPException(status_code=500, detail="Text emotion analysis failed") from exc
+
+
 @app.post("/api/v1/analyze-stress", dependencies=[Depends(verify_api_access)])
 async def analyze_stress(
     file: UploadFile = File(...),
     user_id: Optional[str] = Form(None),
     identify_speaker: bool = Form(False),
+    transcript_override: Optional[str] = Form(None),
 ):
     if pipeline is None:
         raise HTTPException(status_code=503, detail="Pipeline not initialized")
+
+    clean_override: Optional[str] = None
+    if transcript_override is not None:
+        stripped = transcript_override.strip()
+        if len(stripped) > 500:
+            raise HTTPException(status_code=400, detail="transcript_override vượt quá 500 ký tự")
+        clean_override = stripped
 
     tmp_path = await _save_upload(file)
     try:
@@ -338,6 +367,7 @@ async def analyze_stress(
             user_id=user_id,
             verify_speaker=bool(user_id),
             identify_speaker=bool(identify_speaker and not user_id),
+            transcript_override=clean_override,
         )
     except (FileNotFoundError, ValueError) as exc:
         raise HTTPException(status_code=400, detail=str(exc)) from exc
@@ -512,6 +542,7 @@ def _build_sample_catalog() -> tuple[list[dict], dict[str, dict]]:
 @app.get("/api/v1/samples", dependencies=[Depends(verify_api_access)])
 def list_samples(
     category: Optional[str] = None,
+    language: Optional[str] = None,
     label: Optional[str] = None,
     q: Optional[str] = None,
 ):
@@ -519,17 +550,30 @@ def list_samples(
     all_samples, _ = _build_sample_catalog()
 
     cat_counts: dict[str, dict] = {}
+    lang_counts: dict[str, int] = {"vi": 0, "en": 0}
     for s in all_samples:
         c = s["category"]
+        lang = str(s.get("language", "")).lower()
+        if lang in lang_counts:
+            lang_counts[lang] += 1
         if c not in cat_counts:
-            cat_counts[c] = {"id": c, "label": s["category_label"], "count": 0}
+            cat_counts[c] = {
+                "id": c,
+                "label": s["category_label"],
+                "language": lang or None,
+                "count": 0,
+            }
         cat_counts[c]["count"] += 1
 
     filtered = []
     q_low = q.strip().lower() if q else ""
     label_low = label.strip().lower() if label else ""
+    lang_low = language.strip().lower() if language else ""
 
     for s in all_samples:
+        if lang_low and lang_low != "all":
+            if str(s.get("language", "")).lower() != lang_low:
+                continue
         if category and category != "all" and s["category"] != category:
             continue
         if label_low and label_low != "all":
@@ -551,6 +595,7 @@ def list_samples(
     return {
         "total": len(filtered),
         "total_all": len(all_samples),
+        "languages": lang_counts,
         "categories": list(cat_counts.values()),
         "samples": filtered,
     }
